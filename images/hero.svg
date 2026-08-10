@@ -27,14 +27,17 @@
   <text x="60" y="150" font-family="Arial, Helvetica, sans-serif" font-size="60" font-weight="700" fill="#ffffff" letter-spacing="-0.02em">Cloudflare OS</text>
   <text x="60" y="205" font-family="Arial, Helvetica, sans-serif" font-size="40" font-weight="700" fill="#f6821f" letter-spacing="-0.01em">Gadget Showcase</text>
   <text x="60" y="245" font-family="Arial, Helvetica, sans-serif" font-size="17" fill="#b8c0cc">
-    セットアップ · 運用 · 障害対応 · 保守 — を 1 ページ 1 トピックで切り出した 54 枚の活用ガイド。
+    セットアップ・運用・障害対応・保守を「1 ページ 1 トピック」で切り出した
   </text>
   <text x="60" y="272" font-family="Arial, Helvetica, sans-serif" font-size="17" fill="#b8c0cc">
-    Cloudflare OS を自分のデバイス（macOS / QNAP NAS）で使い倒すための「Gadget」を集めた公開サイト。
+    54 枚の Gadget（活用ガイド）を集めた公開サイトです。
+  </text>
+  <text x="60" y="299" font-family="Arial, Helvetica, sans-serif" font-size="17" fill="#b8c0cc">
+    macOS / QNAP NAS で Cloudflare OS を使い倒すための実践メモ集。
   </text>
 
   <!-- accent underline -->
-  <rect x="60" y="292" width="150" height="4" rx="2" fill="url(#accent)"/>
+  <rect x="60" y="318" width="150" height="4" rx="2" fill="url(#accent)"/>
 
   <!-- footer hint -->
   <text x="60" y="395" font-family="Menlo, Consolas, monospace" font-size="13" fill="#6b7280">cfos-showcase · CC BY 4.0 · Quarto×Cloudflare OS</text>
