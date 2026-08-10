@@ -132,7 +132,7 @@ quarto render     # _site/ を生成
 - [x] `_quarto.yml` / styles / favicon
 - [x] `quarto render --clean` で全ページ生成（警告・エラーなし）
 - [x] 内部リンクの整合（相対リンク実ファイル存在を確認）
-- [ ] リポジトリ作成 → push → Pages デプロイ成功（全ページ HTTP 200）
+- [x] リポジトリ作成 → push → Pages デプロイ成功（全ページ HTTP 200）
 
 ## ビルド検証ノート（2026-08-10）
 
@@ -161,3 +161,4 @@ quarto render --clean     # _site を消してゼロからビルド（警告・�
 
 - 2026-08-10: 初版作成（設計決定・構成・guide 一覧・実装手順を記録）。
 - 2026-08-10: 全 24 guide 実装、`quarto render --clean` ビルド検証（警告・エラーなし、リンク整合 0 件）。
+- 2026-08-10: `gh repo create` で公開、Pages を workflow 方式に設定しデプロイ成功（index＋guide 24 枚を HTTP 200 確認）。
