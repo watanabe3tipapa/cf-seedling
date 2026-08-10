@@ -1,0 +1,109 @@
+---
+title: "Cloudflare OS Gadget Showcase"
+description: "Cloudflare OS の運用に使える Gadget（活用ガイド）を 1 トピック 1 ページで大量に集めた公開サイト"
+---
+# Cloudflare OS Gadget Showcase
+
+**Cloudflare OS を「自分のデバイス（macOS / QNAP NAS）」で運用するための
+Gadget（活用ガイド）詰め合わせサイト。**
+
+[Cloudflare OS](https://github.com/cloudflare/cloudflare-os) は、AI エージェントや
+自作アプリ（Gadget）をサンドボックスで安全に動かすためのオペレーティングシステムです。
+本サイトは、`cfos-sandbox` の知見を発展させ、**セットアップ → 運用 → 障害対応 → 保守** まで
+用途別に切り取った 24 枚の Gadget として公開しています。
+
+::: {.callout-tip title="このサイトの特徴"}
+- **1 トピック 1 ページ** … 知りたいことだけを最短で読める
+- **検索しやすい症状 → 原因 → 対処** … トラブル対応を早める
+- **共通テンプレ** … どのページも「目的 / 前提条件 / 手順 / よくある失敗 / 確認 / 次に読む」で統一
+- **随時ページ増強** … `guides/*.qmd` を足すだけで全 Gadget が増殖します
+:::
+
+## まず読むべき Gadget（最短ルート）
+
+| 目的 | 読むページ |
+|---|---|
+| 今日中に起動する | [00-quickstart](guides/00-quickstart.qmd) |
+| 何かハマったら | [04-troubleshoot-guide](guides/04-troubleshoot-guide.qmd) |
+| 壊しても戻せるようにする | [07-backup-restore](guides/07-backup-restore.qmd) |
+| 質問したい | [10-faq](guides/10-faq.qmd) |
+
+## 目次：全 Gadget（24 枚）
+
+### 基本セットアップ
+| # | Gadget | 内容 |
+|---|---|---|
+| 00 | [00-quickstart](guides/00-quickstart.qmd) | 起動まで最短（macOS / QNAP の分岐） |
+| 01 | [01-macos-setup](guides/01-macos-setup.qmd) | macOS 前提・権限・セットアップの罠 |
+| 02 | [02-qnap-basics](guides/02-qnap-basics.qmd) | QNAP 前提・永続化・常駐の考え方 |
+
+### 連携・アクセス制御
+| # | Gadget | 内容 |
+|---|---|---|
+| 03 | [03-gatekeeper-integration](guides/03-gatekeeper-integration.qmd) | Gatekeeper 連携と“やってはいけない設定” |
+| 08 | [08-access-control-recipes](guides/08-access-control-recipes.qmd) | 目的別アクセス制御レシピ |
+| 09 | [09-common-misconfigurations](guides/09-common-misconfigurations.qmd) | 典型設定ミス一覧（再発防止） |
+| 11 | [11-security-hardening](guides/11-security-hardening.qmd) | 最小権限・FW・不要機能の切り方 |
+
+### ネットワーク・TLS
+| # | Gadget | 内容 |
+|---|---|---|
+| 12 | [12-networking-basics](guides/12-networking-basics.qmd) | DNS・ポート・プロキシ・NAT/ブリッジ |
+| 13 | [13-certificates-and-tls](guides/13-certificates-and-tls.qmd) | 証明書・TLS・期限切れ対策 |
+
+### トラブル・ログ
+| # | Gadget | 内容 |
+|---|---|---|
+| 04 | [04-troubleshoot-guide](guides/04-troubleshoot-guide.qmd) | エラー症状 → 原因 → 対処 |
+| 05 | [05-logs-cheatsheet](guides/05-logs-cheatsheet.qmd) | ログの場所・読み方・よくある誤読 |
+
+### 運用・保守
+| # | Gadget | 内容 |
+|---|---|---|
+| 06 | [06-updates-strategy](guides/06-updates-strategy.qmd) | 更新タイミング・復旧・戻し方 |
+| 07 | [07-backup-restore](guides/07-backup-restore.qmd) | バックアップ対象 / 復元手順 / 検証 |
+| 14 | [14-performance-tuning](guides/14-performance-tuning.qmd) | 遅い/遅延：原因候補と優先度 |
+| 15 | [15-resource-sizing](guides/15-resource-sizing.qmd) | メモリ/ストレージの見積り |
+| 16 | [16-storage-persistence](guides/16-storage-persistence.qmd) | 永続化：どこに何を置くべきか |
+
+### 監視・障害対応
+| # | Gadget | 内容 |
+|---|---|---|
+| 17 | [17-startup-and-healthchecks](guides/17-startup-and-healthchecks.qmd) | 自動起動・再起動・ヘルスチェック設計 |
+| 18 | [18-monitoring-and-alerting](guides/18-monitoring-and-alerting.qmd) | メトリクス・監視・閾値・通知 |
+| 19 | [19-incident-playbook](guides/19-incident-playbook.qmd) | 障害対応手順書 |
+| 20 | [20-rollback-procedure](guides/20-rollback-procedure.qmd) | 更新失敗時の復帰フロー |
+
+### リファレンス
+| # | Gadget | 内容 |
+|---|---|---|
+| 21 | [21-environment-variables](guides/21-environment-variables.qmd) | 環境変数一覧・意味・落とし穴 |
+| 22 | [22-sample-configs](guides/22-sample-configs.qmd) | コピペ設定例（注意書きつき） |
+| 23 | [23-checklists-before-change](guides/23-checklists-before-change.qmd) | 変更前チェックリスト |
+| 10 | [10-faq](guides/10-faq.qmd) | 頻出 Q&A |
+
+---
+
+## 背景知識（3 分で理解する）
+
+Cloudflare OS は、Cloudflare Workers 上に構築された「AI 生産性環境」です。
+中心となる概念:
+
+- **Gadget（ガジェット）**: AI が「あなた専用」に作る小さなアプリ。文書・スライド・アプリなど。
+- **Gatekeeper（ゲートキーパー）**: 外部サービスとの接続を中継する「ドライバ」。承認・拒否・監査を一手に担う。
+- **Blueprint（ブループリント）**: Gadget を再利用可能なテンプレート（コードごと）として共有する仕組み。
+- **workerd / Durable Objects**: 各 Gadget を独立サンドボックスで実行し、リアルタイム共同編集を実現する基盤。
+
+## このサイトの裏側（どうやって作ったか）
+
+Quarto（ウェブサイト型）で作られた静的サイトです。ソース・ビルド・デプロイ手順は
+[リポジトリの README](https://github.com/watanabe3tipapa/cfos-showcase) と
+`DEV-MEMO.md` に記録しています。
+
+- **元ネタ**: [cfos-sandbox](https://github.com/watanabe3tipapa/cfos-sandbox)（Quarto サイト、ガイド 4 本）
+- **Cloudflare OS 本体**: https://github.com/cloudflare/cloudflare-os
+
+---
+
+*このサイトは、Cloudflare OS の運用メモを「Gadget」として公開するオープンノートです。*
+*本文: CC BY 4.0*

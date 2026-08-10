@@ -1,0 +1,79 @@
+project:
+  type: website
+  render:
+    - index.qmd
+    - guides/*.qmd
+
+title: "Cloudflare OS Gadget Showcase"
+description: "Cloudflare OS を自分のデバイスで運用するための Gadget（運用ガイド）詰め合わせ"
+site-url: https://watanabe3tipapa.github.io/cfos-showcase/
+
+website:
+  title: "Cloudflare OS Gadget Showcase"
+  favicon: images/favicon.svg
+  page-footer:
+    left: "CC BY 4.0 — cfos-showcase"
+    right: "Quarto × Cloudflare OS"
+  navbar:
+    title: "cfos-showcase"
+    left:
+      - text: "ホーム"
+        file: index.qmd
+    right:
+      - text: "GitHub"
+        href: https://github.com/watanabe3tipapa/cfos-showcase
+  sidebar:
+    style: "docked"
+    title: "Gadget 一覧"
+    contents:
+      - section: "基本セットアップ"
+        contents:
+          - guides/00-quickstart.qmd
+          - guides/01-macos-setup.qmd
+          - guides/02-qnap-basics.qmd
+      - section: "連携・アクセス制御"
+        contents:
+          - guides/03-gatekeeper-integration.qmd
+          - guides/08-access-control-recipes.qmd
+          - guides/09-common-misconfigurations.qmd
+          - guides/11-security-hardening.qmd
+      - section: "ネットワーク・TLS"
+        contents:
+          - guides/12-networking-basics.qmd
+          - guides/13-certificates-and-tls.qmd
+      - section: "トラブル・ログ"
+        contents:
+          - guides/04-troubleshoot-guide.qmd
+          - guides/05-logs-cheatsheet.qmd
+      - section: "運用・保守"
+        contents:
+          - guides/06-updates-strategy.qmd
+          - guides/07-backup-restore.qmd
+          - guides/14-performance-tuning.qmd
+          - guides/15-resource-sizing.qmd
+          - guides/16-storage-persistence.qmd
+      - section: "監視・障害対応"
+        contents:
+          - guides/17-startup-and-healthchecks.qmd
+          - guides/18-monitoring-and-alerting.qmd
+          - guides/19-incident-playbook.qmd
+          - guides/20-rollback-procedure.qmd
+      - section: "リファレンス"
+        contents:
+          - guides/21-environment-variables.qmd
+          - guides/22-sample-configs.qmd
+          - guides/23-checklists-before-change.qmd
+          - guides/10-faq.qmd
+
+format:
+  html:
+    theme:
+      - cosmo
+      - styles/custom.scss
+    toc: true
+    code-copy: true
+    smooth-scroll: true
+
+resources:
+  - images
+  - styles
