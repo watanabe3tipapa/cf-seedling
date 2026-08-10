@@ -12,7 +12,7 @@ Gadget（活用ガイド）詰め合わせサイト。**
 [Cloudflare OS](https://github.com/cloudflare/cloudflare-os) は、AI エージェントや
 自作アプリ（Gadget）をサンドボックスで安全に動かすためのオペレーティングシステムです。
 本サイトは、`cfos-sandbox` の知見を発展させ、**セットアップ → 運用 → 障害対応 → 保守** まで
-用途別に切り取った 54 枚の Gadget として公開しています。
+用途別に切り取った 55 枚の Gadget として公開しています。
 
 ::: {.callout-tip title="このサイトの特徴"}
 - **1 トピック 1 ページ** … 知りたいことだけを最短で読める
@@ -30,7 +30,7 @@ Gadget（活用ガイド）詰め合わせサイト。**
 | 壊しても戻せるようにする | [07-backup-restore](guides/07-backup-restore.qmd) |
 | 質問したい | [10-faq](guides/10-faq.qmd) |
 
-## 目次：全 Gadget（54 枚）
+## 目次：全 Gadget（55 枚）
 
 ### 基本セットアップ
 | # | Gadget | 内容 |
@@ -121,6 +121,7 @@ Gadget（活用ガイド）詰め合わせサイト。**
 | 51 | [51-headless-automation](guides/51-headless-automation.qmd) | CLI / cron でヘッドレス運用 |
 | 52 | [52-debugging-hacks](guides/52-debugging-hacks.qmd) | DevTools / tail でデバッグ上級 |
 | 53 | [53-workerd-runtime](guides/53-workerd-runtime.qmd) | workerd ランタイムを素振り |
+| 54 | [54-chrome-v8](guides/54-chrome-v8.qmd) | What is Chrome V8?（エンジン深掘り） |
 
 ---
 

@@ -6,7 +6,7 @@ Cloudflare OS の「Gadget（運用ガイド）」を大量に公開するため
 ## 目的
 
 `cfos-sandbox`（Quarto サイト、ガイド4本）をベースに、**有用な Gadget
-（= 1トピック1ページの運用ガイド）を 54 枚**一括公開するサイトとして独立させる。
+（= 1トピック1ページの運用ガイド）を 55 枚**一括公開するサイトとして独立させる。
 
 - **公開先**: https://github.com/watanabe3tipapa/cfos-showcase
 - **サイトURL**: https://watanabe3tipapa.github.io/cfos-showcase/
@@ -18,7 +18,7 @@ Cloudflare OS の「Gadget（運用ガイド）」を大量に公開するため
 |---|---|---|
 | 1 | サイト種別 | Quarto `type: website` |
 | 2 | 公開方式 | **GitHub Actions Pages 方式**（`deploy-pages` で `_site` を直接デプロイ。cfos-sandbox と同一） |
-| 3 | ページ数 | 54 枚（20 枚超え） |
+| 3 | ページ数 | 55 枚（20 枚超え） |
 | 8 | 深掘り・裏技シリーズ | Cloudflare 深掘り（34〜43）＋ 裏技シリーズ（44〜53） |
 | 4 | PAGE テンプレ | 目的 / 前提条件 / 手順 / よくある失敗 / 確認 / 次に読む |
 | 5 | PLAN.md の扱い | `DEV-MEMO.md` に統合のうえ削除 |
@@ -31,7 +31,7 @@ Cloudflare OS の「Gadget（運用ガイド）」を大量に公開するため
 cfos-showcase/
 ├── _quarto.yml                  # サイト設定（テーマ / ナビゲーション / リソース）
 ├── index.qmd                    # LP（トピック一覧表つき）
-├── guides/                      # Gadget 本体（00〜53 の 54 ファイル）
+├── guides/                      # Gadget 本体（00〜54 の 55 ファイル）
 ├── styles/custom.scss           # Cloudflare オレンジのブランドテーマ
 ├── images/favicon.svg           # ファビコン
 ├── .github/workflows/deploy.yml # GitHub Pages デプロイ CI
@@ -41,7 +41,7 @@ cfos-showcase/
 └── LICENSE                      # CC BY 4.0
 ```
 
-## Guides 一覧（54 枚）
+## Guides 一覧（55 枚）
 
 | # | ファイル | トピック | グループ |
 |---|---|---|---|
@@ -99,6 +99,7 @@ cfos-showcase/
 | 51 | `51-headless-automation.qmd` | CLI / cron でヘッドレス運用 | 裏技シリーズ |
 | 52 | `52-debugging-hacks.qmd` | DevTools / tail でデバッグ上級 | 裏技シリーズ |
 | 53 | `53-workerd-runtime.qmd` | workerd ランタイムを素振り | 裏技シリーズ |
+| 54 | `54-chrome-v8.qmd` | What is Chrome V8?（JS エンジン深掘り） | 裏技シリーズ |
 
 ## 共通ページ・テンプレ（全 Gadget で統一）
 
@@ -134,7 +135,7 @@ description: ...
 - **監視・障害対応**: 17 / 18 / 19 / 20
 - **リファレンス**: 21 / 22 / 23 / 30 / 31 / 32 / 33 / 10
 - **Cloudflare 深掘り**: 34 / 35 / 36 / 37 / 38 / 39 / 40 / 41 / 42 / 43
-- **裏技シリーズ**: 44 / 45 / 46 / 47 / 48 / 49 / 50 / 51 / 52 / 53
+- **裏技シリーズ**: 44 / 45 / 46 / 47 / 48 / 49 / 50 / 51 / 52 / 53 / 54
 
 ## デプロイ方式（GitHub Actions Pages）
 
@@ -161,7 +162,7 @@ quarto render     # _site/ を生成
 
 ## 実装チェックリスト
 
-- [x] Quarto サイト（LP ＋ guide 54 枚）
+- [x] Quarto サイト（LP ＋ guide 55 枚）
 - [x] `_quarto.yml` / styles / favicon
 - [x] `quarto render --clean` で全ページ生成（警告・エラーなし）
 - [x] 内部リンクの整合（相対リンク実ファイル存在を確認）
@@ -179,8 +180,8 @@ quarto render --clean     # _site を消してゼロからビルド（警告・�
 
 | # | トピック | 確認結果 |
 |---|---|---|
-| 1 | **クリーンビルドで警告ゼロ** | `quarto render --clean` で index＋guide 54 枚の計 55 ファイルを生成、警告・エラーなし |
-| 2 | **全ページ生成** | `_site/index.html` と `_site/guides/*.html`（54 枚）の存在を確認 |
+| 1 | **クリーンビルドで警告ゼロ** | `quarto render --clean` で index＋guide 55 枚の計 56 ファイルを生成、警告・エラーなし |
+| 2 | **全ページ生成** | `_site/index.html` と `_site/guides/*.html`（55 枚）の存在を確認 |
 | 3 | **内部リンク整合性** | 全 HTML の相対リンク（href/src）を実ファイル存在で検証 → 壊れ 0 件 |
 | 4 | **SCSS テーマ反映** | `styles/custom.scss` は HTML 生成時にコンパイルされ、navbar・リンクに `#f6821f` が反映される |
 
@@ -198,3 +199,4 @@ quarto render --clean     # _site を消してゼロからビルド（警告・�
 - 2026-08-10: guide 24〜33 の 10 枚を追加して計 34 枚へ拡充（config 管理 / 費用 / 自動化 / 保守カレンダー / 特殊ケース / DNS / 互換性 / 変更後チェック / バグ報告 / 更新ログ）。
 - 2026-08-10: 「Cloudflare 深掘り」シリーズ guide 34〜43 の 10 枚を追加して計 44 枚へ拡充（全体像 / Workers / DO / Workers AI / D1 / R2 / KV・CDN / Tunnel・Access / DNS・WAF / Vectorize）。
 - 2026-08-10: 「裏技シリーズ」guide 44〜53 の 10 枚を追加して計 54 枚へ拡充（カタログ / run-local 解剖 / 自作 Gatekeeper / Blueprint / データ調査 / マルチインスタンス / dev.vars / ヘッドレス / デバッグ / workerd）。
+- 2026-08-10: guide 54「What is Chrome V8?」を追加して計 55 枚へ拡充（JS エンジン・workerd との関係・isolate / JIT / GC の深掘り）。

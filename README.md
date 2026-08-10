@@ -9,7 +9,7 @@ Gadget（活用ガイド）詰め合わせサイト**です。
 
 ```
 セットアップ・運用・障害対応・保守を「1 ページ 1 トピック」で切り出した
-54 枚の Gadget（活用ガイド）を集めた公開サイトです。
+55 枚の Gadget（活用ガイド）を集めた公開サイトです。
 macOS / QNAP NAS で Cloudflare OS を使い倒すための実践メモ集。
 ```
 
@@ -37,7 +37,7 @@ macOS / QNAP NAS で Cloudflare OS を使い倒すための実践メモ集。
 
 ## 構成
 
-Quarto（`type: website`）製の静的サイトです。**1 ページ = 1 トピック**で 54 枚の Gadget を公開。
+Quarto（`type: website`）製の静的サイトです。**1 ページ = 1 トピック**で 55 枚の Gadget を公開。
 
 - **LP**: `index.qmd`（ヒーロー画像＋全 Gadget 一覧）
 - **Gadget**: `guides/*.qmd`（00〜53）
@@ -52,7 +52,7 @@ Quarto（`type: website`）製の静的サイトです。**1 ページ = 1 ト�
 | 監視・障害 | 自動起動 / 監視 / 障害対応 / ロールバック |
 | リファレンス | env / config 集 / チェックリスト / 互換性 / バグ報告 / 更新ログ / FAQ |
 | Cloudflare 深掘り | 全体像 / Workers / Durable Objects / Workers AI / D1 / R2 / KV・CDN / Tunnel・Access / DNS・WAF / Vectorize |
-| 裏技シリーズ（ギーク向け） | カタログ / run-local 解剖 / 自作 Gatekeeper / Blueprint / データ調査 / マルチインスタンス / .dev.vars / ヘッドレス / デバッグ / workerd |
+| 裏技シリーズ（ギーク向け） | カタログ / run-local 解剖 / 自作 Gatekeeper / Blueprint / データ調査 / マルチインスタンス / .dev.vars / ヘッドレス / デバッグ / workerd / Chrome V8 |
 
 ## 全部の Read 順（おすすめルート）
 
@@ -94,7 +94,7 @@ GitHub Pages へデプロイします。
 1. `guides/` に `NN-topic.qmd` を追加（テンプレに沿って作成）
 2. ナビに追加: `_quarto.yml` の `website.sidebar.contents`
 3. 一覧に追加: `index.qmd` の該当グループ表
-4. 件数を更新: README / DEV-MEMO.md の「54 枚」表記
+4. 件数を更新: README / DEV-MEMO.md の「55 枚」表記
 5. `quarto render --clean` で検証 → push → CI が自動デプロイ
 
 > 詳細な記録は [`DEV-MEMO.md`](DEV-MEMO.md) にあります。

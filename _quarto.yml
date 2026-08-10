@@ -98,6 +98,7 @@ website:
           - guides/51-headless-automation.qmd
           - guides/52-debugging-hacks.qmd
           - guides/53-workerd-runtime.qmd
+          - guides/54-chrome-v8.qmd
 
 format:
   html:
