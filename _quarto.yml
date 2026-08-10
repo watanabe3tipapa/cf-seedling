@@ -41,6 +41,8 @@ website:
         contents:
           - guides/12-networking-basics.qmd
           - guides/13-certificates-and-tls.qmd
+          - guides/28-edge-cases.qmd
+          - guides/29-dns-debugging.qmd
       - section: "トラブル・ログ"
         contents:
           - guides/04-troubleshoot-guide.qmd
@@ -52,6 +54,10 @@ website:
           - guides/14-performance-tuning.qmd
           - guides/15-resource-sizing.qmd
           - guides/16-storage-persistence.qmd
+          - guides/24-config-management.qmd
+          - guides/25-quotas-and-spend-control.qmd
+          - guides/26-automation-scripts.qmd
+          - guides/27-maintenance-schedule.qmd
       - section: "監視・障害対応"
         contents:
           - guides/17-startup-and-healthchecks.qmd
@@ -63,7 +69,35 @@ website:
           - guides/21-environment-variables.qmd
           - guides/22-sample-configs.qmd
           - guides/23-checklists-before-change.qmd
+          - guides/30-compatibility-matrix.qmd
+          - guides/31-checklists-after-change.qmd
+          - guides/32-template-bug-report.qmd
+          - guides/33-upgrade-notes-styleguide.qmd
           - guides/10-faq.qmd
+      - section: "Cloudflare 深掘り"
+        contents:
+          - guides/34-cloudflare-overview.qmd
+          - guides/35-workers-basics.qmd
+          - guides/36-durable-objects.qmd
+          - guides/37-workers-ai.qmd
+          - guides/38-d1-database.qmd
+          - guides/39-r2-storage.qmd
+          - guides/40-kv-and-cache.qmd
+          - guides/41-tunnel-and-access.qmd
+          - guides/42-dns-and-security.qmd
+          - guides/43-vectorize-and-ai.qmd
+      - section: "裏技シリーズ"
+        contents:
+          - guides/44-pro-tips-catalog.qmd
+          - guides/45-internals-run-local.qmd
+          - guides/46-custom-gatekeeper.qmd
+          - guides/47-blueprint-crafting.qmd
+          - guides/48-data-mining-wrangler.qmd
+          - guides/49-multi-instance.qmd
+          - guides/50-dev-vars-mastery.qmd
+          - guides/51-headless-automation.qmd
+          - guides/52-debugging-hacks.qmd
+          - guides/53-workerd-runtime.qmd
 
 format:
   html:

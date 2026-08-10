@@ -6,7 +6,7 @@ Cloudflare OS の「Gadget（運用ガイド）」を大量に公開するため
 ## 目的
 
 `cfos-sandbox`（Quarto サイト、ガイド4本）をベースに、**有用な Gadget
-（= 1トピック1ページの運用ガイド）を 24 枚**一括公開するサイトとして独立させる。
+（= 1トピック1ページの運用ガイド）を 54 枚**一括公開するサイトとして独立させる。
 
 - **公開先**: https://github.com/watanabe3tipapa/cfos-showcase
 - **サイトURL**: https://watanabe3tipapa.github.io/cfos-showcase/
@@ -18,7 +18,8 @@ Cloudflare OS の「Gadget（運用ガイド）」を大量に公開するため
 |---|---|---|
 | 1 | サイト種別 | Quarto `type: website` |
 | 2 | 公開方式 | **GitHub Actions Pages 方式**（`deploy-pages` で `_site` を直接デプロイ。cfos-sandbox と同一） |
-| 3 | ページ数 | 24 枚（20 枚超え） |
+| 3 | ページ数 | 54 枚（20 枚超え） |
+| 8 | 深掘り・裏技シリーズ | Cloudflare 深掘り（34〜43）＋ 裏技シリーズ（44〜53） |
 | 4 | PAGE テンプレ | 目的 / 前提条件 / 手順 / よくある失敗 / 確認 / 次に読む |
 | 5 | PLAN.md の扱い | `DEV-MEMO.md` に統合のうえ削除 |
 | 6 | Python 依存 | CI から uv を省略（Py 依存ゼロのため）。quarto-actions のみで最小化 |
@@ -30,7 +31,7 @@ Cloudflare OS の「Gadget（運用ガイド）」を大量に公開するため
 cfos-showcase/
 ├── _quarto.yml                  # サイト設定（テーマ / ナビゲーション / リソース）
 ├── index.qmd                    # LP（トピック一覧表つき）
-├── guides/                      # Gadget 本体（00〜23 の 24 ファイル）
+├── guides/                      # Gadget 本体（00〜53 の 54 ファイル）
 ├── styles/custom.scss           # Cloudflare オレンジのブランドテーマ
 ├── images/favicon.svg           # ファビコン
 ├── .github/workflows/deploy.yml # GitHub Pages デプロイ CI
@@ -40,7 +41,7 @@ cfos-showcase/
 └── LICENSE                      # CC BY 4.0
 ```
 
-## Guides 一覧（24 枚）
+## Guides 一覧（54 枚）
 
 | # | ファイル | トピック | グループ |
 |---|---|---|---|
@@ -68,6 +69,36 @@ cfos-showcase/
 | 21 | `21-environment-variables.qmd` | 環境変数一覧・意味・落とし穴 | リファレンス |
 | 22 | `22-sample-configs.qmd` | コピペ設定例（注意書きつき） | リファレンス |
 | 23 | `23-checklists-before-change.qmd` | 変更前チェックリスト | リファレンス |
+| 24 | `24-config-management.qmd` | 設定を壊さない運用（差分・管理・レビュー） | 運用・保守 |
+| 25 | `25-quotas-and-spend-control.qmd` | 費用・上限を意識した運用チェック | 運用・保守 |
+| 26 | `26-automation-scripts.qmd` | 日次・週次の運用タスク自動化 | 運用・保守 |
+| 27 | `27-maintenance-schedule.qmd` | 保守カレンダー例 | 運用・保守 |
+| 28 | `28-edge-cases.qmd` | 特殊ケース（企業 LAN・VPN・プロキシ） | ネットワーク・TLS |
+| 29 | `29-dns-debugging.qmd` | 名前解決が壊れたときの切り分け | ネットワーク・TLS |
+| 30 | `30-compatibility-matrix.qmd` | macOS / QNAP / バージョン差の互換性 | リファレンス |
+| 31 | `31-checklists-after-change.qmd` | 変更後チェックリスト | リファレンス |
+| 32 | `32-template-bug-report.qmd` | 切り分け用のバグ報告フォーマット | リファレンス |
+| 33 | `33-upgrade-notes-styleguide.qmd` | 更新ログ（CHANGELOG）の書き方 | リファレンス |
+| 34 | `34-cloudflare-overview.qmd` | Cloudflare 全体像・製品マップ | Cloudflare 深掘り |
+| 35 | `35-workers-basics.qmd` | Workers ランタイム・バインディングの基本 | Cloudflare 深掘り |
+| 36 | `36-durable-objects.qmd` | 強整合の状態を持つ Durable Objects | Cloudflare 深掘り |
+| 37 | `37-workers-ai.qmd` | Workers AI の活用法（推論・Embedding） | Cloudflare 深掘り |
+| 38 | `38-d1-database.qmd` | サーバーレス SQLite（D1） | Cloudflare 深掘り |
+| 39 | `39-r2-storage.qmd` | S3 互換の R2 オブジェクトストレージ | Cloudflare 深掘り |
+| 40 | `40-kv-and-cache.qmd` | KV と CDN キャッシュの使い分け | Cloudflare 深掘り |
+| 41 | `41-tunnel-and-access.qmd` | Tunnel＋Access で安全に公開 | Cloudflare 深掘り |
+| 42 | `42-dns-and-security.qmd` | DNS のフル活用と WAF | Cloudflare 深掘り |
+| 43 | `43-vectorize-and-ai.qmd` | Vectorize で RAG を構成 | Cloudflare 深掘り |
+| 44 | `44-pro-tips-catalog.qmd` | 裏技カタログ（入口） | 裏技シリーズ |
+| 45 | `45-internals-run-local.qmd` | `run-local` を解剖して挙動を操る | 裏技シリーズ |
+| 46 | `46-custom-gatekeeper.qmd` | 自作 Gatekeeper で外部サービスを拡張 | 裏技シリーズ |
+| 47 | `47-blueprint-crafting.qmd` | Gadget を Blueprint 化・配布 | 裏技シリーズ |
+| 48 | `48-data-mining-wrangler.qmd` | `.wrangler` を直接読んで調査 | 裏技シリーズ |
+| 49 | `49-multi-instance.qmd` | 本番/検証を分離して同時運用 | 裏技シリーズ |
+| 50 | `50-dev-vars-mastery.qmd` | `.dev.vars` を極める | 裏技シリーズ |
+| 51 | `51-headless-automation.qmd` | CLI / cron でヘッドレス運用 | 裏技シリーズ |
+| 52 | `52-debugging-hacks.qmd` | DevTools / tail でデバッグ上級 | 裏技シリーズ |
+| 53 | `53-workerd-runtime.qmd` | workerd ランタイムを素振り | 裏技シリーズ |
 
 ## 共通ページ・テンプレ（全 Gadget で統一）
 
@@ -97,11 +128,13 @@ description: ...
 
 - **基本セットアップ**: 00 / 01 / 02
 - **連携・アクセス制御**: 03 / 08 / 09 / 11
-- **ネットワーク・TLS**: 12 / 13
+- **ネットワーク・TLS**: 12 / 13 / 28 / 29
 - **トラブル・ログ**: 04 / 05
-- **運用・保守**: 06 / 07 / 14 / 15 / 16
+- **運用・保守**: 06 / 07 / 14 / 15 / 16 / 24 / 25 / 26 / 27
 - **監視・障害対応**: 17 / 18 / 19 / 20
-- **リファレンス**: 21 / 22 / 23 / 10
+- **リファレンス**: 21 / 22 / 23 / 30 / 31 / 32 / 33 / 10
+- **Cloudflare 深掘り**: 34 / 35 / 36 / 37 / 38 / 39 / 40 / 41 / 42 / 43
+- **裏技シリーズ**: 44 / 45 / 46 / 47 / 48 / 49 / 50 / 51 / 52 / 53
 
 ## デプロイ方式（GitHub Actions Pages）
 
@@ -128,7 +161,7 @@ quarto render     # _site/ を生成
 
 ## 実装チェックリスト
 
-- [x] Quarto サイト（LP ＋ guide 24 枚）
+- [x] Quarto サイト（LP ＋ guide 54 枚）
 - [x] `_quarto.yml` / styles / favicon
 - [x] `quarto render --clean` で全ページ生成（警告・エラーなし）
 - [x] 内部リンクの整合（相対リンク実ファイル存在を確認）
@@ -146,8 +179,8 @@ quarto render --clean     # _site を消してゼロからビルド（警告・�
 
 | # | トピック | 確認結果 |
 |---|---|---|
-| 1 | **クリーンビルドで警告ゼロ** | `quarto render --clean` で index＋guide 24 枚の計 25 ファイルを生成、警告・エラーなし |
-| 2 | **全ページ生成** | `_site/index.html` と `_site/guides/*.html`（24 枚）の存在を確認 |
+| 1 | **クリーンビルドで警告ゼロ** | `quarto render --clean` で index＋guide 54 枚の計 55 ファイルを生成、警告・エラーなし |
+| 2 | **全ページ生成** | `_site/index.html` と `_site/guides/*.html`（54 枚）の存在を確認 |
 | 3 | **内部リンク整合性** | 全 HTML の相対リンク（href/src）を実ファイル存在で検証 → 壊れ 0 件 |
 | 4 | **SCSS テーマ反映** | `styles/custom.scss` は HTML 生成時にコンパイルされ、navbar・リンクに `#f6821f` が反映される |
 
@@ -162,3 +195,6 @@ quarto render --clean     # _site を消してゼロからビルド（警告・�
 - 2026-08-10: 初版作成（設計決定・構成・guide 一覧・実装手順を記録）。
 - 2026-08-10: 全 24 guide 実装、`quarto render --clean` ビルド検証（警告・エラーなし、リンク整合 0 件）。
 - 2026-08-10: `gh repo create` で公開、Pages を workflow 方式に設定しデプロイ成功（index＋guide 24 枚を HTTP 200 確認）。
+- 2026-08-10: guide 24〜33 の 10 枚を追加して計 34 枚へ拡充（config 管理 / 費用 / 自動化 / 保守カレンダー / 特殊ケース / DNS / 互換性 / 変更後チェック / バグ報告 / 更新ログ）。
+- 2026-08-10: 「Cloudflare 深掘り」シリーズ guide 34〜43 の 10 枚を追加して計 44 枚へ拡充（全体像 / Workers / DO / Workers AI / D1 / R2 / KV・CDN / Tunnel・Access / DNS・WAF / Vectorize）。
+- 2026-08-10: 「裏技シリーズ」guide 44〜53 の 10 枚を追加して計 54 枚へ拡充（カタログ / run-local 解剖 / 自作 Gatekeeper / Blueprint / データ調査 / マルチインスタンス / dev.vars / ヘッドレス / デバッグ / workerd）。

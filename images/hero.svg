@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 420" role="img" aria-label="Cloudflare OS Gadget Showcase">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#1f2430"/>
+      <stop offset="1" stop-color="#131720"/>
+    </linearGradient>
+    <linearGradient id="accent" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#f6821f"/>
+      <stop offset="1" stop-color="#ff9d3c"/>
+    </linearGradient>
+  </defs>
+
+  <!-- background -->
+  <rect width="1200" height="420" fill="url(#bg)"/>
+  <g stroke="#ffffff" stroke-opacity="0.05" stroke-width="1">
+    <path d="M0 60H1200M0 120H1200M0 180H1200M0 240H1200M0 300H1200M0 360H1200"/>
+    <path d="M80 0V420M160 0V420M240 0V420M320 0V420M400 0V420M480 0V420M560 0V420M640 0V420M720 0V420M800 0V420M880 0V420M960 0V420M1040 0V420M1120 0V420"/>
+  </g>
+
+  <!-- orange accent bar (top) -->
+  <rect x="0" y="0" width="1200" height="6" fill="url(#accent)"/>
+
+  <!-- decorative blob top-right -->
+  <circle cx="1130" cy="50" r="90" fill="#f6821f" fill-opacity="0.08"/>
+
+  <!-- title block -->
+  <text x="60" y="150" font-family="Arial, Helvetica, sans-serif" font-size="60" font-weight="700" fill="#ffffff" letter-spacing="-0.02em">Cloudflare OS</text>
+  <text x="60" y="205" font-family="Arial, Helvetica, sans-serif" font-size="40" font-weight="700" fill="#f6821f" letter-spacing="-0.01em">Gadget Showcase</text>
+  <text x="60" y="245" font-family="Arial, Helvetica, sans-serif" font-size="17" fill="#b8c0cc">
+    セットアップ · 運用 · 障害対応 · 保守 — を 1 ページ 1 トピックで切り出した 54 枚の活用ガイド。
+  </text>
+  <text x="60" y="272" font-family="Arial, Helvetica, sans-serif" font-size="17" fill="#b8c0cc">
+    Cloudflare OS を自分のデバイス（macOS / QNAP NAS）で使い倒すための「Gadget」を集めた公開サイト。
+  </text>
+
+  <!-- accent underline -->
+  <rect x="60" y="292" width="150" height="4" rx="2" fill="url(#accent)"/>
+
+  <!-- footer hint -->
+  <text x="60" y="395" font-family="Menlo, Consolas, monospace" font-size="13" fill="#6b7280">cfos-showcase · CC BY 4.0 · Quarto×Cloudflare OS</text>
+
+  <!-- gadget tiles (right) -->
+  <g font-family="Arial, Helvetica, sans-serif">
+    <!-- row 1 -->
+    <rect x="780" y="80" width="110" height="96" rx="14" fill="#0d9488"/>
+    <circle cx="835" cy="116" r="10" fill="#ffffff" fill-opacity="0.25"/>
+    <text x="835" y="158" font-size="15" font-weight="600" fill="#ffffff" text-anchor="middle">QNAP</text>
+
+    <rect x="905" y="80" width="110" height="96" rx="14" fill="#f6821f"/>
+    <circle cx="960" cy="116" r="10" fill="#ffffff" fill-opacity="0.3"/>
+    <text x="960" y="158" font-size="15" font-weight="600" fill="#ffffff" text-anchor="middle">Tunnel</text>
+
+    <rect x="1030" y="80" width="110" height="96" rx="14" fill="#60a5fa"/>
+    <circle cx="1085" cy="116" r="10" fill="#ffffff" fill-opacity="0.3"/>
+    <text x="1085" y="158" font-size="15" font-weight="600" fill="#ffffff" text-anchor="middle">D1</text>
+
+    <!-- row 2 -->
+    <rect x="780" y="192" width="110" height="96" rx="14" fill="#a78bfa"/>
+    <circle cx="835" cy="228" r="10" fill="#ffffff" fill-opacity="0.3"/>
+    <text x="835" y="270" font-size="15" font-weight="600" fill="#ffffff" text-anchor="middle">AI</text>
+
+    <rect x="905" y="192" width="110" height="96" rx="14" fill="#38bdf8"/>
+    <circle cx="960" cy="228" r="10" fill="#ffffff" fill-opacity="0.3"/>
+    <text x="960" y="270" font-size="15" font-weight="600" fill="#ffffff" text-anchor="middle">KV</text>
+
+    <rect x="1030" y="192" width="110" height="96" rx="14" fill="#f472b6"/>
+    <circle cx="1085" cy="228" r="10" fill="#ffffff" fill-opacity="0.3"/>
+    <text x="1085" y="270" font-size="15" font-weight="600" fill="#ffffff" text-anchor="middle">R2</text>
+
+    <!-- row 3 -->
+    <rect x="780" y="304" width="110" height="96" rx="14" fill="#14b8a6"/>
+    <circle cx="835" cy="340" r="10" fill="#ffffff" fill-opacity="0.3"/>
+    <text x="835" y="382" font-size="15" font-weight="600" fill="#ffffff" text-anchor="middle">DO</text>
+
+    <rect x="905" y="304" width="110" height="96" rx="14" fill="#ff9d3c"/>
+    <circle cx="960" cy="340" r="10" fill="#ffffff" fill-opacity="0.3"/>
+    <text x="960" y="382" font-size="15" font-weight="600" fill="#ffffff" text-anchor="middle">WAF</text>
+
+    <rect x="1030" y="304" width="110" height="96" rx="14" fill="#64748b"/>
+    <circle cx="1085" cy="340" r="10" fill="#ffffff" fill-opacity="0.3"/>
+    <text x="1085" y="382" font-size="15" font-weight="600" fill="#ffffff" text-anchor="middle">local</text>
+  </g>
+</svg>

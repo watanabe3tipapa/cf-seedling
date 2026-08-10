@@ -4,13 +4,15 @@ description: "Cloudflare OS の運用に使える Gadget（活用ガイド）を
 ---
 # Cloudflare OS Gadget Showcase
 
+![](images/hero.svg){width="100%" .rounded}
+
 **Cloudflare OS を「自分のデバイス（macOS / QNAP NAS）」で運用するための
 Gadget（活用ガイド）詰め合わせサイト。**
 
 [Cloudflare OS](https://github.com/cloudflare/cloudflare-os) は、AI エージェントや
 自作アプリ（Gadget）をサンドボックスで安全に動かすためのオペレーティングシステムです。
 本サイトは、`cfos-sandbox` の知見を発展させ、**セットアップ → 運用 → 障害対応 → 保守** まで
-用途別に切り取った 24 枚の Gadget として公開しています。
+用途別に切り取った 54 枚の Gadget として公開しています。
 
 ::: {.callout-tip title="このサイトの特徴"}
 - **1 トピック 1 ページ** … 知りたいことだけを最短で読める
@@ -28,7 +30,7 @@ Gadget（活用ガイド）詰め合わせサイト。**
 | 壊しても戻せるようにする | [07-backup-restore](guides/07-backup-restore.qmd) |
 | 質問したい | [10-faq](guides/10-faq.qmd) |
 
-## 目次：全 Gadget（24 枚）
+## 目次：全 Gadget（54 枚）
 
 ### 基本セットアップ
 | # | Gadget | 内容 |
@@ -50,6 +52,8 @@ Gadget（活用ガイド）詰め合わせサイト。**
 |---|---|---|
 | 12 | [12-networking-basics](guides/12-networking-basics.qmd) | DNS・ポート・プロキシ・NAT/ブリッジ |
 | 13 | [13-certificates-and-tls](guides/13-certificates-and-tls.qmd) | 証明書・TLS・期限切れ対策 |
+| 28 | [28-edge-cases](guides/28-edge-cases.qmd) | 特殊ケース（企業 LAN・VPN・プロキシ） |
+| 29 | [29-dns-debugging](guides/29-dns-debugging.qmd) | 名前解決が壊れたときの切り分け |
 
 ### トラブル・ログ
 | # | Gadget | 内容 |
@@ -65,6 +69,10 @@ Gadget（活用ガイド）詰め合わせサイト。**
 | 14 | [14-performance-tuning](guides/14-performance-tuning.qmd) | 遅い/遅延：原因候補と優先度 |
 | 15 | [15-resource-sizing](guides/15-resource-sizing.qmd) | メモリ/ストレージの見積り |
 | 16 | [16-storage-persistence](guides/16-storage-persistence.qmd) | 永続化：どこに何を置くべきか |
+| 24 | [24-config-management](guides/24-config-management.qmd) | 設定を壊さない運用（差分・管理・レビュー） |
+| 25 | [25-quotas-and-spend-control](guides/25-quotas-and-spend-control.qmd) | 費用・上限を意識した運用チェック |
+| 26 | [26-automation-scripts](guides/26-automation-scripts.qmd) | 日次・週次の運用タスク自動化 |
+| 27 | [27-maintenance-schedule](guides/27-maintenance-schedule.qmd) | 保守カレンダー例 |
 
 ### 監視・障害対応
 | # | Gadget | 内容 |
@@ -80,7 +88,39 @@ Gadget（活用ガイド）詰め合わせサイト。**
 | 21 | [21-environment-variables](guides/21-environment-variables.qmd) | 環境変数一覧・意味・落とし穴 |
 | 22 | [22-sample-configs](guides/22-sample-configs.qmd) | コピペ設定例（注意書きつき） |
 | 23 | [23-checklists-before-change](guides/23-checklists-before-change.qmd) | 変更前チェックリスト |
+| 30 | [30-compatibility-matrix](guides/30-compatibility-matrix.qmd) | macOS / QNAP / バージョン差の互換性 |
+| 31 | [31-checklists-after-change](guides/31-checklists-after-change.qmd) | 変更後チェックリスト |
+| 32 | [32-template-bug-report](guides/32-template-bug-report.qmd) | バグ報告テンプレート |
+| 33 | [33-upgrade-notes-styleguide](guides/33-upgrade-notes-styleguide.qmd) | 更新ログの書き方ガイド |
 | 10 | [10-faq](guides/10-faq.qmd) | 頻出 Q&A |
+
+### Cloudflare 深掘り
+| # | Gadget | 内容 |
+|---|---|---|
+| 34 | [34-cloudflare-overview](guides/34-cloudflare-overview.qmd) | Cloudflare 全体像・製品マップ |
+| 35 | [35-workers-basics](guides/35-workers-basics.qmd) | Workers ランタイム・バインディングの基本 |
+| 36 | [36-durable-objects](guides/36-durable-objects.qmd) | 強整合の状態を持つ Durable Objects |
+| 37 | [37-workers-ai](guides/37-workers-ai.qmd) | Workers AI の活用法（推論・Embedding） |
+| 38 | [38-d1-database](guides/38-d1-database.qmd) | サーバーレス SQLite（D1） |
+| 39 | [39-r2-storage](guides/39-r2-storage.qmd) | S3 互換の R2 オブジェクトストレージ |
+| 40 | [40-kv-and-cache](guides/40-kv-and-cache.qmd) | KV と CDN キャッシュの使い分け |
+| 41 | [41-tunnel-and-access](guides/41-tunnel-and-access.qmd) | Tunnel＋Access で安全に公開 |
+| 42 | [42-dns-and-security](guides/42-dns-and-security.qmd) | DNS のフル活用と WAF |
+| 43 | [43-vectorize-and-ai](guides/43-vectorize-and-ai.qmd) | Vectorize で RAG を構成 |
+
+### 裏技シリーズ（ギーク向け）
+| # | Gadget | 内容 |
+|---|---|---|
+| 44 | [44-pro-tips-catalog](guides/44-pro-tips-catalog.qmd) | 裏技カタログ（入口） |
+| 45 | [45-internals-run-local](guides/45-internals-run-local.qmd) | `run-local` を解剖して挙動を操る |
+| 46 | [46-custom-gatekeeper](guides/46-custom-gatekeeper.qmd) | 自作 Gatekeeper で外部サービスを拡張 |
+| 47 | [47-blueprint-crafting](guides/47-blueprint-crafting.qmd) | Gadget を Blueprint 化・配布 |
+| 48 | [48-data-mining-wrangler](guides/48-data-mining-wrangler.qmd) | `.wrangler` を直接読んで調査 |
+| 49 | [49-multi-instance](guides/49-multi-instance.qmd) | 本番/検証を分離して同時運用 |
+| 50 | [50-dev-vars-mastery](guides/50-dev-vars-mastery.qmd) | `.dev.vars` を極める |
+| 51 | [51-headless-automation](guides/51-headless-automation.qmd) | CLI / cron でヘッドレス運用 |
+| 52 | [52-debugging-hacks](guides/52-debugging-hacks.qmd) | DevTools / tail でデバッグ上級 |
+| 53 | [53-workerd-runtime](guides/53-workerd-runtime.qmd) | workerd ランタイムを素振り |
 
 ---
 
