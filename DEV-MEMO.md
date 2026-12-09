@@ -28,6 +28,10 @@ cf-seedling は、次の 2 リポジトリを統合したものです。
 - 除外したガイド: `17-startup-and-healthchecks.qmd` / `18-monitoring-and-alerting.qmd`
   - 番号は再利用せず、意図的な欠番として残す
   - 参照していた 22 箇所は、ログ・障害対応・保守の既存ガイドへ張り替えた
+- 移行元の 2 リポジトリは、2026-12-09 に **Private + Archived** へ変更した
+  - `watanabe3tipapa/cfos-showcase`
+  - `watanabe3tipapa/cfos-sandbox`
+  - 説明欄に cf-seedling へ統合済みであることを明記
 
 ## v0.1.0 の決定事項
 
