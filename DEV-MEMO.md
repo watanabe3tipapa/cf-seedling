@@ -350,6 +350,14 @@ description: ...
 - 公開リポジトリ `watanabe3tipapa/cf-seedling` と GitHub Pages（Actions）を有効化済み
 - 初回デプロイは 2026-12-09 に成功し、`https://watanabe3tipapa.github.io/cf-seedling/` で公開中
 
+### GitHub リポジトリ設定
+
+- **About**: Cloudflare OS と Cloudflare プラットフォームの「使い方」「自分なりの付き合い方」を育てる知識ベース＋実装環境。58 の Gadget、CLI 入門、config.ts 特集、インタラクティブ図鑑。
+- **Homepage**: `https://watanabe3tipapa.github.io/cf-seedling/`
+- **Topics**: `cf-cli`, `cloudflare`, `cloudflare-os`, `cloudflare-workers`, `d1`,
+  `durable-objects`, `edge-computing`, `github-pages`, `homelab`, `japanese`,
+  `knowledge-base`, `qnap`, `quarto`, `r2`, `self-hosted`, `static-site`, `tutorial`, `wrangler`
+
 ```bash
 quarto preview        # ローカルプレビュー
 quarto render --clean # _site/ をゼロから生成
