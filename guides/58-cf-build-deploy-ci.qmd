@@ -139,6 +139,7 @@ jobs:
 ## 次に読む
 
 - 設定ファイル → [Gadget 56：cloudflare.config.ts](56-cloudflare-config-ts.qmd)
+- 設定を順に読み解く → [config.ts 特集](../config/index.qmd)
 - Wrangler からの移行 → [Gadget 57：cf migrate](57-cf-migrate-wrangler.qmd)
 - エージェントからの利用 → [Gadget 59：コーディングエージェントと cf](59-cf-for-agents.qmd)
 - このサイト自体の CI → リポジトリの `README.md` と `.github/workflows/deploy.yml`

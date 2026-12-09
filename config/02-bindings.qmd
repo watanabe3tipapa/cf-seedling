@@ -1,0 +1,156 @@
+---
+title: "バインディングを宣言する"
+description: "cloudflare.config.ts の env に、文字列や D1 をどう宣言するか。ビルダーの探し方と、設定に書いてはいけないものを整理する"
+---
+
+`cloudflare.config.ts` の `env` は、単なる環境変数の置き場ではありません。
+Worker から使う **リソースへのつなぎ目（バインディング）** を宣言する場所です。
+
+このページでは、基本の `bindings.text()` と `bindings.d1()` を軸に、
+何を設定に書き、何を書かないかを整理します。
+
+::: {.callout-note title="このページの実例の範囲"}
+実例は、2026-12-09 時点の公式ドキュメントで確認できた `bindings.text()` と
+`bindings.d1()` に絞っています。KV / R2 / Durable Objects / AI などの
+ビルダー名は、環境の補完と Configuration explorer で確認してください。
+:::
+
+## 目的
+
+- `env` が「変数」ではなく「バインディング」だと説明できる
+- 文字列と D1 の宣言を、コピペできる形で書ける
+- 秘密情報を設定ファイルに置かない判断ができる
+
+## 前提条件
+
+- [1：config.ts の基本形](01-anatomy.qmd) を読んでいる
+- `cf` 1.0 系と、対象リソース（D1 など）の ID を用意している
+- 秘密情報の置き場所（`.dev.vars*` / シークレット）を決めている
+
+## env は「つなぎ目」
+
+```ts
+import { bindings, defineConfig } from "cf/config";
+import * as entrypoint from "./src/index.ts" with { type: "cf-worker" };
+
+export default defineConfig({
+  worker: {
+    name: "api",
+    entrypoint,
+    compatibilityDate: "2026-12-09",
+    env: {
+      WORLD: bindings.text("World"),
+    },
+  },
+});
+```
+
+`env` のキー（ここでは `WORLD`）が、そのまま Worker 側のプロパティ名になります。
+
+```ts
+import { env } from "cloudflare:workers";
+
+export default {
+  fetch() {
+    return new Response(`Hello ${env.WORLD}!`);
+  },
+} satisfies ExportedHandler;
+```
+
+値を直接書くのではなく、`bindings.text()` のような **ビルダー** を通すのが
+`cloudflare.config.ts` の作法です。ビルダーが、型と実行時の両方に情報を渡します。
+
+## D1 をつなぐ
+
+```ts
+import { bindings, defineConfig } from "cf/config";
+import * as entrypoint from "./src/index.ts" with { type: "cf-worker" };
+
+export default defineConfig({
+  worker: {
+    name: "api",
+    entrypoint,
+    compatibilityDate: "2026-12-09",
+    env: {
+      DB: bindings.d1({ id: "<D1_DATABASE_ID>" }),
+      LOG_LEVEL: bindings.text("info"),
+    },
+  },
+});
+```
+
+`bindings.d1()` には D1 データベースの ID を渡します。
+Worker 側では `env.DB.prepare(...)` のように使えます。
+
+## バインディングの探し方
+
+すべてのビルダー名を暗記する必要はありません。次の 3 つで確認できます。
+
+1. **エディタの補完**: `bindings.` まで打つと候補が出る
+2. **Configuration explorer**: [公式の設定エクスプローラ](https://developers.cloudflare.com/cf/projects/config-explorer/)
+3. **生成された型**: `cf workers types` の出力と `env` の型を見比べる
+
+```bash
+cf workers types
+```
+
+## 値の出し分け
+
+`false` / `null` / `undefined` を渡したバインディングは省略されます。
+条件付きのリソースに向いています。
+
+```ts
+const enableDebugLog = true;
+
+env: {
+  DEBUG_LOG: enableDebugLog ? bindings.text("1") : undefined,
+}
+```
+
+実際の条件は、次のページで扱う `mode` や `isPreview` から作るのが自然です。
+
+## 秘密情報は設定に書かない
+
+`env` に書くのは「どのリソースにつなぐか」です。API トークンやパスワードの
+**実値** は書きません。
+
+| 置き場所 | 用途 |
+|---|---|
+| `.dev.vars*` | ローカル開発用。gitignore 対象 |
+| `cf workers secrets update` | デプロイ先のシークレット |
+| CI のシークレット機能 | CI からのデプロイ用 |
+
+```bash
+# ローカル: .dev.vars に書く（コミットしない）
+# リモート: CLI から登録する
+cf workers secrets update API_TOKEN --worker my-worker --type secret_text
+```
+
+詳しくは [CLI 入門 4：デプロイと運用](../cli/04-deploy.qmd) と
+[Gadget 50：.dev.vars を極める](../guides/50-dev-vars-mastery.qmd) を参照してください。
+
+## よくある失敗
+
+| 症状 | 原因 | 対処 |
+|---|---|---|
+| `env.WORLD` が `undefined` | `env` のキー名とコードの参照名が違う | キー名を揃える |
+| D1 に接続できない | ID が別アカウントのもの | アカウントと D1 の ID を確認する |
+| 型が効かない | 型生成前、または `include` 漏れ | `cf workers types` と `tsconfig.json` を確認する |
+| 秘密情報が履歴に残った | 設定ファイルに実値を書いた | 値をローテーションし、シークレットへ移す |
+| 本番だけ動かない | ローカルの `.dev.vars` に依存している | デプロイ先にもシークレットを登録する |
+| ビルダー名が分からない | 記憶に頼っている | 補完 / explorer / 生成型で確認する |
+
+## 確認
+
+- [ ] `env` のキー名と Worker 側の参照名が一致している
+- [ ] 文字列は `bindings.text()`、D1 は `bindings.d1()` で宣言している
+- [ ] 秘密情報の実値を `cloudflare.config.ts` に書いていない
+- [ ] `.dev.vars*` が gitignore されている
+- [ ] `cf workers types` で型が更新される
+
+## 次に読む
+
+- 環境を分ける → [3：mode と isPreview](03-modes.qmd)
+- シークレットの扱い → [CLI 入門 4：デプロイと運用](../cli/04-deploy.qmd)
+- 設定のリファレンス → [Gadget 56：cloudflare.config.ts](../guides/56-cloudflare-config-ts.qmd)
+- データサービスの選び方 → [Gadget 38：D1](../guides/38-d1-database.qmd) / [Gadget 39：R2](../guides/39-r2-storage.qmd)

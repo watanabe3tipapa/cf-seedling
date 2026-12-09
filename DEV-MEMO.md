@@ -44,6 +44,7 @@ cf-seedling は、次の 2 リポジトリを統合したものです。
 | 9 | cf CLI 1.0 | 自前の Worker / Gadget 実験でのみ使う |
 | 10 | README | okf-seedling の構成・文体を踏襲した日英 2 版。連絡先 / 公開サイト / コントリビューションは載せない |
 | 11 | ライセンス | 本文 CC BY 4.0、コード Apache-2.0 |
+| 12 | config.ts 特集 | `cloudflare.config.ts` を基本形・バインディング・モード・移行・レシピの 5 本で掘り下げる |
 
 ## Cloudflare OS と cf CLI 1.0 の切り分け
 
@@ -82,6 +83,13 @@ cf-seedling/
 │   ├── 03-first-worker.qmd
 │   ├── 04-deploy.qmd
 │   └── 05-ci-agents.qmd
+├── config/                       # config.ts 特集（cloudflare.config.ts、5 本）
+│   ├── index.qmd
+│   ├── 01-anatomy.qmd
+│   ├── 02-bindings.qmd
+│   ├── 03-modes.qmd
+│   ├── 04-migration.qmd
+│   └── 05-recipes.qmd
 ├── zukan/                        # Cloudflare 図鑑（6 枚）
 │   ├── index.qmd
 │   ├── 01-platform.qmd
@@ -362,6 +370,19 @@ python3 scripts/check-content.py
 | 7 | `scripts/check-content.py` の追加 | 完了 |
 | 8 | README / DEV-MEMO の更新 | 完了 |
 | 9 | `quarto render --clean` | 下記の実行結果を参照 |
+
+### 2026-12-09（config.ts 特集追加時）
+
+| # | 項目 | 結果 |
+|---|---|---|
+| 1 | `config/` の 6 ページを追加 | 完了 |
+| 2 | `_quarto.yml` のナビ・サイドバー・render に追加 | 完了 |
+| 3 | LP / 日英 README / DEV-MEMO に導線を追加 | 完了 |
+| 4 | `scripts/check-content.py` の検査対象に `cli/`、`config/`、`zukan/` を追加 | 完了 |
+| 5 | `quarto render --clean` と内部リンク検査 | 下記の実行結果を参照 |
+
+`quarto render --clean` で 89 HTML（Quarto 83 ページ＋図鑑 6 図）を生成し、
+内部リンク切れは 0 件だった。
 
 ### 2026-12-09（図鑑追加時）
 

@@ -1,0 +1,84 @@
+---
+title: "cloudflare.config.ts 特集"
+description: "cf 1.0 の設定ファイル cloudflare.config.ts を、基本形・バインディング・モード分離・移行・レシピの 5 つの切り口で読み解く"
+---
+
+`cloudflare.config.ts` は、cf 1.0 の Worker プロジェクト設定を 1 つの
+TypeScript ファイルに集約する仕組みです。`wrangler.toml` / `wrangler.jsonc` の
+後継にあたりますが、JSON ではなく **実行可能な TypeScript** である点が大きく違います。
+
+この特集は、[Gadget 56](../guides/56-cloudflare-config-ts.qmd) のリファレンスを入口にしつつ、
+「読める」「書ける」「移行できる」を分けて掘り下げるコーナーです。
+
+::: {.callout-note title="検証状態"}
+2026-12-09 時点の公式ドキュメントと `cf` 1.0.0 の型情報を基準にしています。
+実験用プロジェクト `experiments/hello-worker` は
+同じ形で用意していますが、この執筆環境には `cf` が入っていないため、
+実機でのビルドはこれから確認します。
+:::
+
+## 3 行でいうと
+
+- Worker の設計図を TypeScript で書く
+- モードごとに「完全な設定 1 つ」を返す
+- 秘密情報は書かない（`.dev.vars` とシークレットへ逃がす）
+
+## この特集の読み方
+
+| # | ページ | 内容 |
+|---|---|---|
+| 0 | [はじめに](index.qmd) | 特集の全体像と 3 つのルール |
+| 1 | [基本形を読む](01-anatomy.qmd) | 最小構成を 1 行ずつ解剖する |
+| 2 | [バインディング](02-bindings.qmd) | `env` に何をどう宣言するか |
+| 3 | [mode と isPreview](03-modes.qmd) | 環境分離の考え方と落とし穴 |
+| 4 | [Wrangler から移行する](04-migration.qmd) | `cf migrate` と手動対応の切り分け |
+| 5 | [レシピとつまずき](05-recipes.qmd) | よく使う形と失敗の直し方 |
+
+**読み方の目安**:
+
+- これから `cf init` する → 1 → 2 → 3
+- 既存プロジェクトを移行する → 4 → 1 → 5
+- 設定レビューをしたい → 1 → 3 → 5
+
+## まず押さえる 3 つのルール
+
+### 1. `package.json` に `"type": "module"` を入れる
+
+`cloudflare.config.ts` は ES モジュールとして読み込まれます。
+`"type": "commonjs"` のままだと、設定の読み込みで失敗します。
+
+### 2. Wrangler の `env` 継承はない
+
+Wrangler では `env.staging` がトップレベルの設定を継承・マージしました。
+`cloudflare.config.ts` は違います。**モードごとに完全な設定を 1 つ返します**。
+共通化したいときは、TypeScript の関数やオブジェクト分割で自分で組み立てます。
+
+### 3. 秘密情報は設定ファイルに書かない
+
+`env` に書くのはバインディングの宣言です。API トークンやパスワードの実値は
+書かず、ローカルは `.dev.vars*`、リモートは `cf workers secrets` に置きます。
+
+## config.ts と付き合うときの地図
+
+```text
+cloudflare.config.ts
+├── import         cf/config と entrypoint
+├── defineConfig   設定オブジェクト、または (ctx) => 設定
+└── worker
+    ├── name
+    ├── entrypoint
+    ├── compatibilityDate
+    └── env（バインディングの宣言）
+```
+
+設定ファイルは「1 枚の設計図」ですが、すべてを 1 ファイルに詰め込む必要はありません。
+モード分岐が増えてきたら、関数に切り出して読みやすさを優先します。
+
+## 関連ページ
+
+- 1 ページのリファレンス → [Gadget 56：cloudflare.config.ts](../guides/56-cloudflare-config-ts.qmd)
+- cf 1.0 の全体像 → [Gadget 55：cf CLI 1.0 概要](../guides/55-cf-cli-1.0.qmd)
+- Wrangler からの移行 → [Gadget 57：cf migrate](../guides/57-cf-migrate-wrangler.qmd)
+- ビルド・デプロイ・CI → [Gadget 58：cf のビルドとデプロイ](../guides/58-cf-build-deploy-ci.qmd)
+- 手を動かして作る → [CLI 入門 3：最初の Worker を作る](../cli/03-first-worker.qmd)
+- 最小プロジェクト → `experiments/hello-worker`

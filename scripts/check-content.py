@@ -17,7 +17,13 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-TARGET_DIRS = [ROOT / "guides", ROOT / "tutorials"]
+TARGET_DIRS = [
+    ROOT / "guides",
+    ROOT / "tutorials",
+    ROOT / "cli",
+    ROOT / "config",
+    ROOT / "zukan",
+]
 SINGLE_FILES = [ROOT / "index.qmd"]
 
 FRONTMATTER = re.compile(r"\A---\n(.*?)\n---\n", re.S)

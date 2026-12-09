@@ -35,6 +35,7 @@ Cloudflare は、サービスも用語も多く、文章だけを追うと全体
 - データ → [Gadget 38：D1](../guides/38-d1-database.qmd) / [Gadget 39：R2](../guides/39-r2-storage.qmd) / [Gadget 40：KV とキャッシュ](../guides/40-kv-and-cache.qmd)
 - AI → [Gadget 37：Workers AI](../guides/37-workers-ai.qmd) / [Gadget 43：Vectorize と AI](../guides/43-vectorize-and-ai.qmd)
 - cf CLI → [CLI 入門](../cli/index.qmd) / [Gadget 55：cf CLI 1.0 概要](../guides/55-cf-cli-1.0.qmd)
+- 設定ファイル → [config.ts 特集](../config/index.qmd)
 
 ## 図の再生成
 

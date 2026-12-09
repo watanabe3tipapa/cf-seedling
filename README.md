@@ -27,6 +27,7 @@ Cloudflare OS を一通り動かすための入門チュートリアルを同居
 
 - **Cloudflare OS 入門**: macOS / QNAP で起動し、Gatekeeper と連携し、トラブルに対処するまで
 - **CLI 入門**: cf CLI 1.0 の導入から最初の Worker、デプロイ、CI・エージェント連携まで
+- **config.ts 特集**: `cloudflare.config.ts` の基本形、バインディング、モード分離、移行、レシピ
 - **Cloudflare 図鑑**: 全体像、リクエスト、Cloudflare OS、cf CLI、ライフサイクル、データを図で眺める
 - **Gadget 58 本**: セットアップ、運用、障害対応、Cloudflare プラットフォーム、cf CLI 1.0、裏技
 - **experiments/**: cf CLI 1.0 で動かす最小の Worker
@@ -118,6 +119,13 @@ cf-seedling/
 │   ├── 03-first-worker.qmd
 │   ├── 04-deploy.qmd
 │   └── 05-ci-agents.qmd
+├── config/                      # config.ts 特集（cloudflare.config.ts、5 本）
+│   ├── index.qmd
+│   ├── 01-anatomy.qmd
+│   ├── 02-bindings.qmd
+│   ├── 03-modes.qmd
+│   ├── 04-migration.qmd
+│   └── 05-recipes.qmd
 ├── zukan/                       # Cloudflare 図鑑（6 枚）
 │   ├── index.qmd
 │   ├── 01-platform.qmd
@@ -157,6 +165,8 @@ cf-seedling/
 
 cf CLI 1.0 を触る場合は、別系統の [CLI 入門](cli/index.qmd) から始めます。
 インストール、コマンド探索、最初の Worker、デプロイ、CI・エージェント連携の 5 本です。
+設定ファイルを深く知りたいときは、[config.ts 特集](config/index.qmd) が
+基本形から移行までを 5 本で掘り下げます。
 
 全体像を先に眺めたい場合は [Cloudflare 図鑑](zukan/index.qmd) を使います。
 プラットフォーム、リクエスト、Cloudflare OS、cf CLI、ライフサイクル、データサービスの
@@ -169,6 +179,7 @@ cf CLI 1.0 を触る場合は、別系統の [CLI 入門](cli/index.qmd) から�
 - Cloudflare 全体を知る → [Gadget 34：Cloudflare 概観](guides/34-cloudflare-overview.qmd)
 - 全体像を図で眺める → [Cloudflare 図鑑](zukan/index.qmd)
 - cf CLI 1.0 を一通り試す → [CLI 入門](cli/index.qmd)
+- `cloudflare.config.ts` を深く知る → [config.ts 特集](config/index.qmd)
 - cf CLI 1.0 を使う → [Gadget 55：cf CLI 1.0 概要](guides/55-cf-cli-1.0.qmd)
 - もっと使い倒す → [Gadget 44：裏技カタログ](guides/44-pro-tips-catalog.qmd)
 
@@ -195,7 +206,7 @@ Wrangler + `pnpm run-local` のまま運用し、cf 1.0 は自前の Worker 実�
 設計決定、実装手順、ビルド検証の記録は [DEV-MEMO.md](DEV-MEMO.md) にあります。
 サイトを更新するときは、次の流れを推奨します。
 
-1. `guides/`、`tutorials/`、`cli/`、`zukan/` のいずれかを編集
+1. `guides/`、`tutorials/`、`cli/`、`config/`、`zukan/` のいずれかを編集
 2. `python3 scripts/check-content.py`
 3. `quarto render --clean`
 4. 必要に応じて `_quarto.yml` のサイドバーと `index.qmd` の一覧を更新

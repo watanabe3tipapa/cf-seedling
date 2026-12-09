@@ -153,6 +153,7 @@ cf deploy --dry-run
 ## 次に読む
 
 - デプロイと運用 → [CLI 入門 4：デプロイと運用](04-deploy.qmd)
+- 設定ファイルを深く知る → [config.ts 特集：基本形を読む](../config/01-anatomy.qmd)
 - 設定ファイルの詳細 → [Gadget 56：cloudflare.config.ts](../guides/56-cloudflare-config-ts.qmd)
 - 最小プロジェクトの例 → `experiments/hello-worker`
 - ビルドと CI → [Gadget 58：cf のビルドとデプロイ](../guides/58-cf-build-deploy-ci.qmd)

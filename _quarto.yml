@@ -4,6 +4,7 @@ project:
     - index.qmd
     - tutorials/*.qmd
     - cli/*.qmd
+    - config/*.qmd
     - zukan/*.qmd
     - guides/*.qmd
   resources:
@@ -34,6 +35,8 @@ website:
         file: tutorials/index.qmd
       - text: "CLI 入門"
         file: cli/index.qmd
+      - text: "config.ts 特集"
+        file: config/index.qmd
       - text: "Cloudflare 図鑑"
         file: zukan/index.qmd
       - text: "cf CLI 1.0 リファレンス"
@@ -60,6 +63,14 @@ website:
           - cli/03-first-worker.qmd
           - cli/04-deploy.qmd
           - cli/05-ci-agents.qmd
+      - section: "config.ts 特集"
+        contents:
+          - config/index.qmd
+          - config/01-anatomy.qmd
+          - config/02-bindings.qmd
+          - config/03-modes.qmd
+          - config/04-migration.qmd
+          - config/05-recipes.qmd
       - section: "Cloudflare 図鑑"
         contents:
           - zukan/index.qmd

@@ -1,0 +1,145 @@
+---
+title: "レシピとつまずき"
+description: "cloudflare.config.ts のよく使う形をレシピとしてまとめ、設定まわりの失敗を症状から引けるようにする"
+---
+
+ここまでの 4 ページを踏まえて、実際に使い回せる形をレシピとしてまとめます。
+最後に、設定まわりのつまずきを症状から引ける表を置きます。
+
+## 目的
+
+- 最小 Worker・環境分離・シークレット・CI の型を、そのまま使える形で持つ
+- 設定レビューで見るポイントを揃える
+- 失敗したときに、どこを疑うかをすぐ引ける
+
+## 前提条件
+
+- [1：config.ts の基本形](01-anatomy.qmd) から [4：移行](04-migration.qmd) まで読んでいる
+- `cf` 1.0 系
+
+## レシピ 1：最小の Worker
+
+```ts
+import { bindings, defineConfig } from "cf/config";
+import * as entrypoint from "./src/index.ts" with { type: "cf-worker" };
+
+export default defineConfig({
+  worker: {
+    name: "hello-worker",
+    entrypoint,
+    compatibilityDate: "2026-12-09",
+    env: {
+      WORLD: bindings.text("World"),
+    },
+  },
+});
+```
+
+`src/index.ts` は次の 1 ファイルで動きます。
+
+```ts
+import { env } from "cloudflare:workers";
+
+export default {
+  fetch() {
+    return new Response(`Hello ${env.WORLD}!`);
+  },
+} satisfies ExportedHandler;
+```
+
+同じ形のプロジェクトが `experiments/hello-worker` にあります。
+
+## レシピ 2：staging と production
+
+```ts
+export default defineConfig(({ mode, isPreview }) => {
+  const staging = mode === "staging";
+
+  return {
+    worker: {
+      name: staging ? "api-staging" : "api",
+      entrypoint,
+      compatibilityDate: "2026-12-09",
+      env: {
+        LOG_LEVEL: bindings.text(isPreview ? "debug" : staging ? "debug" : "info"),
+      },
+    },
+  };
+});
+```
+
+```bash
+cf build --mode staging
+cf deploy --prebuilt --mode staging
+cf build --mode production
+cf deploy --prebuilt --mode production
+```
+
+Worker 名を分けておくと、ステージングが本番を上書きする事故を防げます。
+
+## レシピ 3：秘密情報を設定から追い出す
+
+```bash
+# ローカル: .dev.vars に書く（gitignore 対象）
+# API_TOKEN=...
+
+# リモート: CLI から登録する
+cf workers secrets update API_TOKEN --worker api --type secret_text
+```
+
+`cloudflare.config.ts` には、キーとバインディングの宣言だけを残します。
+実値を書いたことに気づいたら、値をローテーションしてから履歴を確認します。
+
+## レシピ 4：CI で設定を守る
+
+```bash
+cf workers types
+pnpm exec tsc --noEmit
+cf build
+cf deploy --prebuilt --dry-run
+```
+
+- 型生成と型チェックで、`env` のキーとコードのズレを検出する
+- `cf build` で設定の読み込みとビルドを通す
+- `cf deploy --prebuilt --dry-run` は認証なしで検証できる
+- 本番デプロイは `--mode` を build と揃える
+
+CI の全体像は [Gadget 58：cf のビルドとデプロイ](../guides/58-cf-build-deploy-ci.qmd) を参照してください。
+
+## レシピ 5：設定レビューの観点
+
+- `package.json` が `"type": "module"` になっているか
+- `entrypoint` の import に `with { type: "cf-worker" }` があるか
+- `compatibilityDate` を意図せず下げていないか
+- `env` に秘密情報の実値が入っていないか
+- `mode` ごとに完全な設定を返しているか
+- build と deploy の `--mode` が揃っているか
+- `.cloudflare/` がコミットされていないか
+
+## つまずき早見表
+
+| 症状 | まず疑うところ | 対処 |
+|---|---|---|
+| 設定を読み込めない | `package.json` の `"type"`、実行が Bun でないか | `"type": "module"` にする / Node.js で実行する |
+| `env` の値が `undefined` | キー名の不一致、型生成前 | キー名を揃える / `cf workers types` |
+| 型補完が効かない | `.cloudflare/types` が `include` にない | `tsconfig.json` を見直す |
+| モード分岐が効かない | `--env` を使っている | `--mode` に置き換える |
+| デプロイがモード不一致で止まる | build と deploy の指定が違う | 同じ `--mode` を揃える |
+| 本番だけ秘密情報が読めない | ローカルの `.dev.vars` に依存 | デプロイ先にもシークレットを登録する |
+| 移行後にビルドが失敗する | `TODO` が残っている | 生成ファイルの `TODO` を解消する |
+| 意図しない Worker が出る | Build Output に複数 Worker がある | `--worker <NAME>` を指定する |
+
+## 確認
+
+- [ ] 最小 Worker の設定を、説明なしで書ける
+- [ ] staging / production を Worker 名ごと分けている
+- [ ] 秘密情報を `.dev.vars*` とシークレットに置いている
+- [ ] CI に型チェックと dry-run を入れている
+- [ ] レビュー観点を PR のテンプレートにできる
+
+## 次に読む
+
+- 1 ページのリファレンス → [Gadget 56：cloudflare.config.ts](../guides/56-cloudflare-config-ts.qmd)
+- 移行の詳細 → [Gadget 57：cf migrate](../guides/57-cf-migrate-wrangler.qmd)
+- ビルドと CI → [Gadget 58：cf のビルドとデプロイ](../guides/58-cf-build-deploy-ci.qmd)
+- エージェントと cf → [Gadget 59：コーディングエージェントと cf](../guides/59-cf-for-agents.qmd)

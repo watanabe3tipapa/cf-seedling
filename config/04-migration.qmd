@@ -1,0 +1,156 @@
+---
+title: "Wrangler 設定から移行する"
+description: "cf migrate で wrangler.jsonc / wrangler.toml を cloudflare.config.ts へ移す手順と、自動変換される項目・手動で直す項目の対応表"
+---
+
+既存の Wrangler プロジェクトを cf 1.0 に移すときは、`cf migrate` を使います。
+設定ファイルを読み、`cloudflare.config.ts` を生成してくれます。ただし、
+**すべてが自動で終わるわけではありません**。移行後に手で直す項目を知っておくと、
+「ビルドが通らない」で止まりにくくなります。
+
+このページは、[Gadget 57](../guides/57-cf-migrate-wrangler.qmd) の手順を、
+設定ファイルの対応関係に焦点を当てて整理したものです。
+
+::: {.callout-warning title="Cloudflare OS には実行しない"}
+このリポジトリの `cloudflare-os` は Wrangler + `pnpm run-local` のまま運用します。
+`cf migrate` の対象は、自分で管理している通常の Wrangler プロジェクトだけです。
+:::
+
+## 目的
+
+- 移行前に `--dry-run` で変更範囲を確認する
+- Wrangler のどの設定が、config.ts のどこへ移るかを把握する
+- 自動変換と手動対応を切り分け、移行後の検証まで通す
+
+## 前提条件
+
+| 項目 | 要件 |
+|---|---|
+| Git | 作業ツリーが clean。移行前のコミットがある |
+| Wrangler | 設定ファイルが 1 つに特定できる |
+| Node.js | cf が対応するバージョン |
+| バックアップ | ブランチまたは退避コミット |
+
+## 手順の全体像
+
+```bash
+git switch -c migrate-to-cf
+cf migrate --dry-run
+cf migrate
+cf dev
+cf build
+cf deploy --dry-run
+```
+
+## 1. 移行内容をプレビューする
+
+```bash
+cf migrate --dry-run
+```
+
+設定ファイルがカレントディレクトリにない場合は、パスを渡します。
+
+```bash
+cf migrate packages/api/wrangler.jsonc --dry-run
+```
+
+`--dry-run` は、変更予定のファイルと手動対応が必要な項目を表示します。
+ファイルの中身までは表示されません。差分の全体像は、実行後に Git で確認します。
+
+## 2. 移行を実行する
+
+```bash
+cf migrate
+```
+
+主に次のファイルが変わります。
+
+| ファイル | 変更 |
+|---|---|
+| `cloudflare.config.ts` | 新規作成 |
+| `wrangler.config.ts` | Wrangler バンドラを使う場合のみ作成 |
+| `package.json` | `cf` の追加、スクリプト調整 |
+| lockfile | パッケージマネージャに応じて更新 |
+
+`cloudflare.config.ts` が既にある場合は上書きされません。
+過去の自動生成が残っているときは、中身を確認してから手で統合します。
+
+## Wrangler との対応表
+
+| Wrangler | cloudflare.config.ts | 備考 |
+|---|---|---|
+| `name` | `worker.name` | Worker の識別子 |
+| `main` | `worker.entrypoint` | `with { type: "cf-worker" }` 付きで import |
+| `compatibility_date` | `worker.compatibilityDate` | 必須 |
+| `vars` | `worker.env` + `bindings.text()` | 文字列はビルダー経由 |
+| `d1_databases` | `bindings.d1({ id })` | ID を渡す |
+| `env.<NAME>` | `mode` による分岐 | 継承・マージはない |
+| `previews` | `isPreview` による分岐 | 必須の置き換え |
+| `routes` / triggers | `cf migrate` が変換 | 生成後に内容を確認 |
+| `site` | Workers Static Assets | `site` は非対応 |
+| `durable_objects` | `exports` のライフサイクル | 手動調整 |
+| Workflows / Containers | 公式の移行手順 | 手動 |
+| D1 migrations | `cf d1 migrations apply` の `--dir` など | 手動 |
+
+**注意**: この表は 2026-12-09 時点の移行ガイドと生成例を整理したものです。
+最終的な正解は、実際に生成された `cloudflare.config.ts` と公式ドキュメントです。
+移行後は必ず `git diff` を読み、意図しない変換がないか確認してください。
+
+## 3. 手動対応を解消する
+
+生成された設定には、対応が必要な箇所に `TODO` コメントが残ることがあります。
+必須項目が残っている間は、ビルドが失敗します。
+
+代表的な手動対応:
+
+- **Durable Objects**: migration を `exports` のライフサイクル宣言へ置き換える
+- **Durable Object バインディング**: 生成された設定を確認して調整する
+- **Workflows / Containers**: 公式の移行手順に従う
+- **`env.<NAME>`**: `mode` の分岐へ書き換える
+- **`previews`**: `isPreview` の分岐へ書き換える
+- **`site`**: Workers Static Assets へ移す（`site` は非対応）
+- **D1 migrations**: `--dir` / `--pattern` / `--table` へ移す
+
+## 4. 移行後の検証
+
+```bash
+cf dev
+cf build
+cf deploy --dry-run
+```
+
+`cf deploy --dry-run` は認証なしで動き、アップロードも API リクエストも行いません。
+ステージングがある場合は、モードごとにも確認します。
+
+```bash
+cf build --mode staging
+cf deploy --dry-run --mode staging
+```
+
+## よくある失敗
+
+| 症状 | 原因 | 対処 |
+|---|---|---|
+| 移行が中止される | Git 作業ツリーが clean でない | コミットまたは stash する |
+| `cloudflare.config.ts already exists` | 過去の自動生成が残っている | 中身を確認し、TODO を解消して統合する |
+| ビルドが TODO で失敗する | 必須の手動対応が残っている | 生成ファイルの TODO をすべて解消する |
+| 環境切り替えが効かない | `--env` を使っている | `--mode` に置き換える |
+| 本番のルートが消えた | `routes` の変換結果を確認していない | 生成後の差分と `cf deploy --dry-run` を見る |
+| `cf dev` が Wrangler 設定を無視した | 移行前に `cf dev` を実行した | 変更を戻し、先に `cf migrate` を通す |
+
+## 確認
+
+- [ ] `git status` で意図したファイルだけが変わっている
+- [ ] `cloudflare.config.ts` に `TODO` が残っていない
+- [ ] `worker.name` / `entrypoint` / `compatibilityDate` が入っている
+- [ ] `env.<NAME>` が `mode` 分岐になっている
+- [ ] `previews` が `isPreview` 分岐になっている
+- [ ] `cf build` と `cf deploy --dry-run` が通る
+- [ ] Cloudflare OS 側には `cf migrate` を実行していない
+
+## 次に読む
+
+- よく使う形 → [5：レシピとつまずき](05-recipes.qmd)
+- 移行の詳細 → [Gadget 57：cf migrate](../guides/57-cf-migrate-wrangler.qmd)
+- 設定の基本形 → [1：config.ts の基本形](01-anatomy.qmd)
+- ビルドと CI → [Gadget 58：cf のビルドとデプロイ](../guides/58-cf-build-deploy-ci.qmd)

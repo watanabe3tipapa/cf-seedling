@@ -28,6 +28,7 @@ Current structure:
 
 - **Cloudflare OS tutorials**: from launching on macOS / QNAP, through Gatekeeper integration, to troubleshooting
 - **CLI tutorial**: installing cf CLI 1.0, finding commands, building a first Worker, deploying, and wiring up CI and agents
+- **config.ts corner**: `cloudflare.config.ts` from the basic shape through bindings, modes, migration, and recipes
 - **Cloudflare illustrated guide**: six interactive diagrams covering the platform, request path, Cloudflare OS, cf CLI, lifecycle, and data services
 - **58 Gadgets**: setup, operations, incident response, the Cloudflare platform, cf CLI 1.0, and advanced tricks
 - **experiments/**: a minimal Worker built with cf CLI 1.0
@@ -119,6 +120,13 @@ cf-seedling/
 │   ├── 03-first-worker.qmd
 │   ├── 04-deploy.qmd
 │   └── 05-ci-agents.qmd
+├── config/                      # cloudflare.config.ts corner (5 + index)
+│   ├── index.qmd
+│   ├── 01-anatomy.qmd
+│   ├── 02-bindings.qmd
+│   ├── 03-modes.qmd
+│   ├── 04-migration.qmd
+│   └── 05-recipes.qmd
 ├── zukan/                       # Cloudflare illustrated guide (6 diagrams)
 │   ├── index.qmd
 │   ├── 01-platform.qmd
@@ -158,6 +166,8 @@ Reading in this order gives the best overview:
 
 For cf CLI 1.0, start from the separate [CLI tutorial](cli/index.qmd). Its five pages cover
 installation, command discovery, a first Worker, deployment, and CI/agent integration.
+To go deeper on the configuration file, the [config.ts corner](config/index.qmd) spends five
+pages on the basic shape, bindings, modes, migration, and recipes.
 
 To start with the big picture, use the [Cloudflare illustrated guide](zukan/index.qmd).
 It contains six interactive diagrams: the platform, the request path, Cloudflare OS,
@@ -170,6 +180,7 @@ Entry points by goal:
 - Understand Cloudflare as a whole → [Gadget 34: Cloudflare overview](guides/34-cloudflare-overview.qmd)
 - See the big picture as diagrams → [Cloudflare illustrated guide](zukan/index.qmd)
 - Try cf CLI 1.0 end to end → [CLI tutorial](cli/index.qmd)
+- Understand `cloudflare.config.ts` → [config.ts corner](config/index.qmd)
 - Use cf CLI 1.0 → [Gadget 55: cf CLI 1.0 overview](guides/55-cf-cli-1.0.qmd)
 - Go deeper → [Gadget 44: Pro tips catalog](guides/44-pro-tips-catalog.qmd)
 
@@ -196,7 +207,7 @@ The reasoning and decision criteria are summarized in [Gadget 55](guides/55-cf-c
 Design decisions, implementation steps, and build verification records live in
 [DEV-MEMO.md](DEV-MEMO.md). When updating the site, the recommended flow is:
 
-1. Edit `guides/`, `tutorials/`, `cli/`, or `zukan/`
+1. Edit `guides/`, `tutorials/`, `cli/`, `config/`, or `zukan/`
 2. Run `python3 scripts/check-content.py`
 3. Run `quarto render --clean`
 4. Update the sidebar in `_quarto.yml` and the index in `index.qmd` if needed

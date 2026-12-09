@@ -33,6 +33,7 @@ Cloudflare OS は Wrangler と `pnpm run-local` で動く別系統のプロジ�
 - **手元で試しながら読みたい**: 1 → 3 → 4 の順
 - **API 操作だけ知りたい**: 1 → 2
 - **CI に組み込みたい**: 1 → 3 → 4 → 5
+- **設定ファイルを深く知りたい**: 1 → 3 → [config.ts 特集](../config/index.qmd)
 - **既存の Wrangler プロジェクトを移行したい**: 1 → [Gadget 57](../guides/57-cf-migrate-wrangler.qmd)
 
 ## 前提条件

@@ -13,3 +13,4 @@ Quarto のレンダリング対象には含めていません。
 - 認証情報はコミットしない（`.dev.vars*` / `.env*` は gitignore）
 - Cloudflare OS 本体には `cf migrate` を適用しない
 - 実験で得た知見は `guides/` の該当ページに還元する
+- 設定ファイルの読み方・書き方は [config.ts 特集](../config/index.qmd) にまとめる

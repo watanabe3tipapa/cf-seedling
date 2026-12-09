@@ -137,6 +137,7 @@ cf deploy
 ## 次に読む
 
 - 設定ファイルの詳細 → [Gadget 56：cloudflare.config.ts](56-cloudflare-config-ts.qmd)
+- 設定を順に読み解く → [config.ts 特集](../config/index.qmd)
 - デプロイと CI → [Gadget 58：cf のビルドとデプロイ](58-cf-build-deploy-ci.qmd)
 - cf の全体像 → [Gadget 55：cf CLI 1.0 概要](55-cf-cli-1.0.qmd)
 - Wrangler 時代の運用 → [Gadget 06：更新戦略](06-updates-strategy.qmd)

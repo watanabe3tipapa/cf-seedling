@@ -18,3 +18,11 @@ dist/
 
 # archify visual-check sidecars
 zukan/diagrams/*.visual-check.*
+
+# stray individual renders
+/index.html
+/site_libs/
+/cli/*.html
+/config/*.html
+/tutorials/*.html
+/guides/*.html

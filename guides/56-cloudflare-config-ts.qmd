@@ -8,6 +8,8 @@ description: "cf 1.0 の型付き設定ファイル cloudflare.config.ts の最�
 **TypeScript のモジュール**として書きます。
 
 このページでは、最小構成からバインディング、環境ごとのモード分岐までを整理します。
+基本形から移行までを順に読みたい場合は、[config.ts 特集](../config/index.qmd) が
+5 本のページで掘り下げています。
 
 ::: {.callout-note title="検証状態"}
 2026-12-09 時点の公式ドキュメントと `cf` 1.0.0 の型定義情報を基準にしています。
@@ -188,6 +190,7 @@ cf deploy --dry-run --mode staging
 ## 次に読む
 
 - cf の全体像 → [Gadget 55：cf CLI 1.0 概要](55-cf-cli-1.0.qmd)
+- 設定を順に読み解く → [config.ts 特集](../config/index.qmd)
 - Wrangler からの移行 → [Gadget 57：cf migrate](57-cf-migrate-wrangler.qmd)
 - デプロイと CI → [Gadget 58：cf のビルドとデプロイ](58-cf-build-deploy-ci.qmd)
 - 実際の最小プロジェクト → `experiments/hello-worker`

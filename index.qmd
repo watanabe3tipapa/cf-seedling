@@ -27,6 +27,7 @@ Cloudflare OS と Cloudflare プラットフォームを、自分のデバイス
 | 何かハマったら | [Gadget 04：トラブルシューティング](guides/04-troubleshoot-guide.qmd) |
 | 全体像を図で眺める | [Cloudflare 図鑑](zukan/index.qmd) |
 | cf CLI 1.0 を一通り試す | [CLI 入門](cli/index.qmd) |
+| 設定ファイルを深く知る | [config.ts 特集](config/index.qmd) |
 | cf CLI 1.0 の全体像を知る | [Gadget 55：cf CLI 1.0 概要](guides/55-cf-cli-1.0.qmd) |
 | 壊しても戻せるようにする | [Gadget 07：バックアップと復元](guides/07-backup-restore.qmd) |
 | よくある質問を引く | [Gadget 10：FAQ](guides/10-faq.qmd) |
@@ -58,6 +59,21 @@ Cloudflare OS とは別系統のため、混同しないよう注意してくだ
 | 3 | [最初の Worker を作る](cli/03-first-worker.qmd) | `cf init`、`cloudflare.config.ts`、`cf dev` |
 | 4 | [デプロイと運用](cli/04-deploy.qmd) | `cf deploy`、ログ、シークレット、バージョン |
 | 5 | [CI とエージェント](cli/05-ci-agents.qmd) | API トークン、GitHub Actions、安全ルール |
+
+## config.ts 特集（6 本）
+
+`cloudflare.config.ts` は、cf 1.0 の Worker プロジェクト設定を 1 つの
+TypeScript ファイルに集約する仕組みです。基本形からバインディング、モード分離、
+Wrangler からの移行までを、専用コーナーで掘り下げます。
+
+| # | ページ | 内容 |
+|---|---|---|
+| 0 | [はじめに](config/index.qmd) | 特集の全体像と 3 つのルール |
+| 1 | [基本形を読む](config/01-anatomy.qmd) | 最小構成を 1 行ずつ解剖する |
+| 2 | [バインディング](config/02-bindings.qmd) | `env` に何をどう宣言するか |
+| 3 | [mode と isPreview](config/03-modes.qmd) | 環境分離の考え方と落とし穴 |
+| 4 | [Wrangler から移行する](config/04-migration.qmd) | `cf migrate` と手動対応 |
+| 5 | [レシピとつまずき](config/05-recipes.qmd) | よく使う形と失敗の直し方 |
 
 ## Cloudflare 図鑑（6 枚）
 
