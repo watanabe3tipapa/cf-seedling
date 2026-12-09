@@ -1,0 +1,31 @@
+---
+title: "cf CLI 1.0 のデプロイ"
+description: "cloudflare.config.ts から cf build、dry-run、cf deploy、Worker Version、観測までの流れをワークフローで追う"
+---
+
+cf CLI 1.0 で Worker を公開するまでの流れを、**設定 → ビルド → 検証 →
+デプロイ → 観測** の順で整理した図です。どの段階で止まるのか、どこから
+戻るのかを確認するために使います。
+
+```{=html}
+<iframe src="diagrams/04-cf-deploy.html" title="cf CLI 1.0 のデプロイ" style="width:100%;height:760px;border:0;border-radius:12px;background:#0b1220;" loading="lazy"></iframe>
+```
+
+[別タブで大きく開く](diagrams/04-cf-deploy.html){target="_blank"}
+
+## この図で見ること
+
+- 設定は `cloudflare.config.ts` に集約する
+- `cf build` が Build Output を生成する
+- `cf deploy --dry-run` はアップロードも API リクエストも行わない
+- `cf deploy` が Worker Version を送信し、デプロイに反映する
+- 反映後は `cf observability tail` でログを見る
+- 検証失敗は設定へ、本番異常は直前の Version へ戻る
+
+## 次に読む
+
+- CLI 入門 3：最初の Worker → [CLI 入門 3](../cli/03-first-worker.qmd)
+- CLI 入門 4：デプロイと運用 → [CLI 入門 4](../cli/04-deploy.qmd)
+- 設定ファイル → [Gadget 56：cloudflare.config.ts](../guides/56-cloudflare-config-ts.qmd)
+- ビルドと CI → [Gadget 58：cf のビルドとデプロイ](../guides/58-cf-build-deploy-ci.qmd)
+- ロールバック → [Gadget 20：ロールバック手順](../guides/20-rollback-procedure.qmd)

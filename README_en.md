@@ -22,11 +22,13 @@ Rather than copying official documentation, it focuses on **what actually happen
 
 cf-seedling is a static site built with Quarto (`type: website`), together with the practical
 guides and experimental projects that support it. It combines one-topic-per-page Gadgets
-(practical guides) with tutorials that walk through Cloudflare OS from start to finish.
+(practical guides) with tutorials that walk through Cloudflare OS and cf CLI 1.0 from start to finish.
 
 Current structure:
 
 - **Cloudflare OS tutorials**: from launching on macOS / QNAP, through Gatekeeper integration, to troubleshooting
+- **CLI tutorial**: installing cf CLI 1.0, finding commands, building a first Worker, deploying, and wiring up CI and agents
+- **Cloudflare illustrated guide**: six interactive diagrams covering the platform, request path, Cloudflare OS, cf CLI, lifecycle, and data services
 - **58 Gadgets**: setup, operations, incident response, the Cloudflare platform, cf CLI 1.0, and advanced tricks
 - **experiments/**: a minimal Worker built with cf CLI 1.0
 - **scripts/**: content checks for links, frontmatter, image alt text, and more
@@ -110,6 +112,23 @@ cf-seedling/
 │   ├── 02-qnap.qmd
 │   ├── 03-gatekeeper.qmd
 │   └── 04-troubleshoot.qmd
+├── cli/                         # CLI tutorial for cf CLI 1.0 (5 + index)
+│   ├── index.qmd
+│   ├── 01-install.qmd
+│   ├── 02-explore.qmd
+│   ├── 03-first-worker.qmd
+│   ├── 04-deploy.qmd
+│   └── 05-ci-agents.qmd
+├── zukan/                       # Cloudflare illustrated guide (6 diagrams)
+│   ├── index.qmd
+│   ├── 01-platform.qmd
+│   ├── 02-request-sequence.qmd
+│   ├── 03-cloudflare-os.qmd
+│   ├── 04-cf-deploy.qmd
+│   ├── 05-worker-lifecycle.qmd
+│   ├── 06-data-services.qmd
+│   ├── diagrams/                # Generated interactive HTML
+│   └── specs/                   # Diagram specification JSON
 ├── guides/                      # Gadgets (58 files, 00–59)
 ├── experiments/                 # cf CLI 1.0 experimental projects
 │   └── hello-worker/
@@ -137,11 +156,20 @@ Reading in this order gives the best overview:
 4. [Tutorial 3: Gatekeeper integration](tutorials/03-gatekeeper.qmd) — connecting external services
 5. [Tutorial 4: Troubleshooting](tutorials/04-troubleshoot.qmd) — fixing common blockers
 
+For cf CLI 1.0, start from the separate [CLI tutorial](cli/index.qmd). Its five pages cover
+installation, command discovery, a first Worker, deployment, and CI/agent integration.
+
+To start with the big picture, use the [Cloudflare illustrated guide](zukan/index.qmd).
+It contains six interactive diagrams: the platform, the request path, Cloudflare OS,
+cf CLI deployment, the Worker lifecycle, and data services.
+
 Entry points by goal:
 
 - Get it running today → [Gadget 00: Quickstart](guides/00-quickstart.qmd)
 - Make it recoverable → [Gadget 07: Backup and restore](guides/07-backup-restore.qmd)
 - Understand Cloudflare as a whole → [Gadget 34: Cloudflare overview](guides/34-cloudflare-overview.qmd)
+- See the big picture as diagrams → [Cloudflare illustrated guide](zukan/index.qmd)
+- Try cf CLI 1.0 end to end → [CLI tutorial](cli/index.qmd)
 - Use cf CLI 1.0 → [Gadget 55: cf CLI 1.0 overview](guides/55-cf-cli-1.0.qmd)
 - Go deeper → [Gadget 44: Pro tips catalog](guides/44-pro-tips-catalog.qmd)
 
@@ -168,7 +196,7 @@ The reasoning and decision criteria are summarized in [Gadget 55](guides/55-cf-c
 Design decisions, implementation steps, and build verification records live in
 [DEV-MEMO.md](DEV-MEMO.md). When updating the site, the recommended flow is:
 
-1. Edit `guides/` or `tutorials/`
+1. Edit `guides/`, `tutorials/`, `cli/`, or `zukan/`
 2. Run `python3 scripts/check-content.py`
 3. Run `quarto render --clean`
 4. Update the sidebar in `_quarto.yml` and the index in `index.qmd` if needed

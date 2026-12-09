@@ -1,0 +1,30 @@
+---
+title: "プラットフォームの全体像"
+description: "Cloudflare のエッジ、Workers、データサービス、AI を 1 枚のアーキテクチャ図で眺める"
+---
+
+Cloudflare の主要なサービスを、**エッジ → Compute → データ / AI** の順で
+1 枚にまとめた図です。細かい製品名に入る前に、どこで何が起きるのかを
+把握するために使います。
+
+```{=html}
+<iframe src="diagrams/01-platform.html" title="Cloudflare プラットフォームの全体像" style="width:100%;height:820px;border:0;border-radius:12px;background:#0b1220;" loading="lazy"></iframe>
+```
+
+[別タブで大きく開く](diagrams/01-platform.html){target="_blank"}
+
+## この図で見ること
+
+- 利用者のリクエストは、DNS と anycast を経て最寄りのエッジへ届く
+- エッジの WAF / CDN が、アプリケーションの手前で守る
+- Workers はオリジンの前でも後でも動き、処理の置き場所を変えられる
+- KV / R2 / D1 / Durable Objects は、保存するデータの性質で選ぶ
+- Vectorize と Workers AI は、検索拡張生成の部品として組み合わせられる
+- Dashboard / API は、設定とデプロイの入口になる
+
+## 次に読む
+
+- 用語とサービス一覧 → [Gadget 34：Cloudflare 概観](../guides/34-cloudflare-overview.qmd)
+- Workers の基本 → [Gadget 35：Workers の基本](../guides/35-workers-basics.qmd)
+- データサービスの選び方 → [データサービスの使い分け](06-data-services.qmd)
+- リクエストの順番 → [リクエストが届くまで](02-request-sequence.qmd)

@@ -1,0 +1,216 @@
+{
+  "schema_version": 1,
+  "diagram_type": "lifecycle",
+  "meta": {
+    "title": "Worker のデプロイと復帰",
+    "viewBox": [
+      1040,
+      566
+    ],
+    "quality_profile": "showcase",
+    "views": [
+      {
+        "id": "main-rail",
+        "label": "公開までの流れ",
+        "focus": [
+          "init",
+          "dev",
+          "build",
+          "verify",
+          "live"
+        ],
+        "note": "cf init からローカル実行、ビルド、検証、公開までの主経路"
+      },
+      {
+        "id": "failure",
+        "label": "検証失敗",
+        "focus": [
+          "verify",
+          "failed",
+          "build"
+        ],
+        "note": "dry-run で問題が見つかったときに設定へ戻る"
+      },
+      {
+        "id": "recovery",
+        "label": "公開後の復帰",
+        "focus": [
+          "live",
+          "rolledback"
+        ],
+        "note": "公開後に異常が出たとき、直前の Version へ戻す"
+      }
+    ]
+  },
+  "lanes": [
+    {
+      "id": "main",
+      "label": "デプロイの流れ"
+    },
+    {
+      "id": "terminal",
+      "label": "終了状態"
+    }
+  ],
+  "states": [
+    {
+      "id": "init",
+      "type": "start",
+      "label": "設定",
+      "sublabel": "cloudflare.config.ts",
+      "lane": "main",
+      "col": 0,
+      "step": "01",
+      "tag": "cf init"
+    },
+    {
+      "id": "dev",
+      "type": "active",
+      "label": "ローカル実行",
+      "sublabel": "cf dev",
+      "lane": "main",
+      "col": 1,
+      "step": "02",
+      "tag": "開発"
+    },
+    {
+      "id": "build",
+      "type": "active",
+      "label": "ビルド",
+      "sublabel": "Build Output",
+      "lane": "main",
+      "col": 2,
+      "step": "03",
+      "tag": "cf build"
+    },
+    {
+      "id": "verify",
+      "type": "decision",
+      "label": "検証",
+      "sublabel": "cf deploy --dry-run",
+      "lane": "main",
+      "col": 3,
+      "step": "04",
+      "tag": "ゲート"
+    },
+    {
+      "id": "live",
+      "type": "success",
+      "label": "公開",
+      "sublabel": "デプロイ済み",
+      "lane": "main",
+      "col": 4,
+      "step": "05",
+      "tag": "live"
+    },
+    {
+      "id": "failed",
+      "type": "failure",
+      "label": "検証失敗",
+      "sublabel": "設定を見直す",
+      "lane": "terminal",
+      "col": 1,
+      "tag": "terminal",
+      "yOffset": -80
+    },
+    {
+      "id": "rolledback",
+      "type": "success",
+      "label": "復旧済み",
+      "sublabel": "サービス継続",
+      "lane": "terminal",
+      "col": 2,
+      "tag": "terminal",
+      "yOffset": -80
+    }
+  ],
+  "transitions": [
+    {
+      "from": "init",
+      "to": "dev",
+      "variant": "emphasis"
+    },
+    {
+      "from": "dev",
+      "to": "build",
+      "variant": "emphasis"
+    },
+    {
+      "from": "build",
+      "to": "verify",
+      "variant": "emphasis"
+    },
+    {
+      "from": "verify",
+      "to": "live",
+      "variant": "emphasis"
+    },
+    {
+      "from": "verify",
+      "to": "failed",
+      "label": "差分あり",
+      "variant": "security",
+      "route": "straight",
+      "fromSide": "bottom",
+      "toSide": "top",
+      "labelDy": 24
+    },
+    {
+      "from": "failed",
+      "to": "build",
+      "label": "修正",
+      "variant": "dashed",
+      "route": "bottom-channel",
+      "fromSide": "bottom",
+      "toSide": "bottom"
+    },
+    {
+      "from": "live",
+      "to": "rolledback",
+      "label": "ロールバック",
+      "variant": "security",
+      "route": "straight",
+      "fromSide": "bottom",
+      "toSide": "top",
+      "labelDy": 24
+    },
+    {
+      "from": "rolledback",
+      "to": "live",
+      "label": "監視を再開",
+      "variant": "dashed",
+      "route": "right-channel",
+      "fromSide": "right",
+      "toSide": "right"
+    }
+  ],
+  "cards": [
+    {
+      "dot": "cyan",
+      "title": "公開までの主経路",
+      "items": [
+        "設定、ローカル実行、ビルド、検証、公開の順に進む",
+        "検証は dry-run でアップロードせずに行う",
+        "公開は cf deploy が Version を反映した状態を指す"
+      ]
+    },
+    {
+      "dot": "amber",
+      "title": "検証で止まる",
+      "items": [
+        "dry-run の差分が想定と違えば公開しない",
+        "失敗したら設定とビルドへ戻る",
+        "検証失敗は終了状態ではなく復帰の入口になる"
+      ]
+    },
+    {
+      "dot": "rose",
+      "title": "公開後の復帰",
+      "items": [
+        "異常を検知したら直前の Version へ戻す",
+        "ロールバックは人間の承認を前提にする",
+        "復旧後も監視を再開し、終わったことにしない"
+      ]
+    }
+  ]
+}

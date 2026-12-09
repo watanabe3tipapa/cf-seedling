@@ -1,0 +1,145 @@
+---
+title: "CLI 入門 2：コマンドを探す・リソースを操作する"
+description: "cf のコマンド検索、スキーマ確認、JSON 出力、dry-run を使いながら、DNS レコード操作の流れを学ぶ"
+---
+
+`cf` には 2,900 以上の API コマンドがあります。すべてを暗記するのではなく、
+**タスクからコマンドを探し、スキーマで引数を確認し、dry-run で安全性を確かめる**
+という流れに慣れるのが近道です。
+
+## 目的
+
+- `cf cli search` / `cf schema` / `cf docs search` を使い分ける
+- JSON 出力を `jq` で加工する
+- DNS レコードの一覧・作成・削除を、dry-run を挟んで実行する
+
+## 前提条件
+
+- [CLI 入門 1](01-install.qmd) を完了している
+- Cloudflare アカウントに 1 つ以上のゾーンがある
+- DNS を変更する場合は、そのゾーンの編集権限がある
+- 任意: `jq`
+
+## 手順
+
+### 1. タスクからコマンドを探す
+
+```bash
+cf cli search "create a DNS record"
+```
+
+最大 5 件の候補が JSON で返ります。ログインは不要です。
+より詳しく知りたい場合は `--help` を付けます。
+
+```bash
+cf dns --help
+cf dns records create --help
+```
+
+### 2. API の形を確認する
+
+```bash
+cf schema dns records create
+```
+
+API パス、パラメータ、body のフィールドを確認できます。
+公式ドキュメントをターミナルから検索する場合は `cf docs search` を使います。
+
+```bash
+cf docs search "proxy a DNS record"
+```
+
+### 3. ゾーンを確認する
+
+```bash
+cf zones list --name example.com
+```
+
+`id` を控えます。ゾーンを対象にするコマンドは、ゾーン ID でもドメイン名でも
+受け付けますが、dry-run では ID を使うのが確実です。
+
+### 4. DNS レコードを一覧する
+
+```bash
+cf dns records list --zone example.com --type A
+```
+
+JSON を `jq` で整形します。
+
+```bash
+cf dns records list --zone example.com --type A \
+  | jq -r '.[] | "\(.name) \(.content)"'
+```
+
+ページングが必要な場合は `--page` / `--per-page` を使います。
+ページ情報は **stderr** に `result_info:` として出るため、stdout の JSON と
+混ぜないようにします。
+
+```bash
+cf dns records list --zone example.com --page 1 --per-page 50 \
+  > page.json 2> meta.err
+```
+
+### 5. 変更を dry-run で確認する
+
+```bash
+cf dns records create \
+  --zone <ZONE_ID> \
+  --body '{"type":"A","name":"test","content":"192.0.2.1","proxied":true}' \
+  --dry-run
+```
+
+`--dry-run` はリクエストの method / URL / body を JSON で表示し、
+API リクエストを送りません。認証も不要です。
+
+### 6. 作成する
+
+dry-run の内容に問題がなければ、`--dry-run` を外して実行します。
+
+```bash
+cf dns records create \
+  --zone example.com \
+  --body '{"type":"A","name":"test","content":"192.0.2.1","proxied":true}'
+```
+
+### 7. 削除する
+
+```bash
+cf dns records delete <RECORD_ID> --zone example.com
+```
+
+対話環境では確認プロンプトが出ます。非対話環境では、`--force` がないと
+`Aborted.` を出して終了します。
+
+```bash
+cf dns records delete <RECORD_ID> --zone example.com --force
+```
+
+`--force` はコマンドによって意味が異なります。削除前に `--help` を確認してください。
+
+## よくある失敗
+
+| 症状 | 原因 | 対処 |
+|---|---|---|
+| コマンドが見つからない | 名前を推測している | `cf cli search` → `cf schema` の順で確認する |
+| 引数が足りないと言われる | body の形式が違う | `cf schema` と `--help` を確認する |
+| dry-run の URL が変 | ドメイン名を渡している | dry-run ではゾーン ID を使う |
+| ページ情報が JSON に混ざる | stderr を stdout にマージしている | `2>` で分離し、`2>&1` を使わない |
+| 削除が中止される | 非対話で `--force` がない | 内容を確認して `--force` を付ける |
+| 意図しない削除になる | `--force` の意味を誤解している | 各コマンドの `--help` を読む |
+
+## 確認
+
+- [ ] `cf cli search` で候補を出せる
+- [ ] `cf schema` で API の形を確認できる
+- [ ] `cf zones list --name` でゾーンを特定できる
+- [ ] `cf dns records list` を `jq` に渡せる
+- [ ] dry-run で method / URL / body を確認した
+- [ ] 削除前に `--force` の意味を確認した
+
+## 次に読む
+
+- 最初の Worker → [CLI 入門 3：最初の Worker を作る](03-first-worker.qmd)
+- エージェント向けの探索 → [Gadget 59：コーディングエージェントと cf](../guides/59-cf-for-agents.qmd)
+- 設定ファイル → [Gadget 56：cloudflare.config.ts](../guides/56-cloudflare-config-ts.qmd)
+- cf の全体像 → [Gadget 55：cf CLI 1.0 概要](../guides/55-cf-cli-1.0.qmd)

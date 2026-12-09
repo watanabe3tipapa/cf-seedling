@@ -26,6 +26,8 @@ Cloudflare OS を一通り動かすための入門チュートリアルを同居
 現在の構成:
 
 - **Cloudflare OS 入門**: macOS / QNAP で起動し、Gatekeeper と連携し、トラブルに対処するまで
+- **CLI 入門**: cf CLI 1.0 の導入から最初の Worker、デプロイ、CI・エージェント連携まで
+- **Cloudflare 図鑑**: 全体像、リクエスト、Cloudflare OS、cf CLI、ライフサイクル、データを図で眺める
 - **Gadget 58 本**: セットアップ、運用、障害対応、Cloudflare プラットフォーム、cf CLI 1.0、裏技
 - **experiments/**: cf CLI 1.0 で動かす最小の Worker
 - **scripts/**: リンク・frontmatter・画像 alt などのコンテンツ検査
@@ -109,6 +111,23 @@ cf-seedling/
 │   ├── 02-qnap.qmd
 │   ├── 03-gatekeeper.qmd
 │   └── 04-troubleshoot.qmd
+├── cli/                         # CLI 入門（cf CLI 1.0、5 本）
+│   ├── index.qmd
+│   ├── 01-install.qmd
+│   ├── 02-explore.qmd
+│   ├── 03-first-worker.qmd
+│   ├── 04-deploy.qmd
+│   └── 05-ci-agents.qmd
+├── zukan/                       # Cloudflare 図鑑（6 枚）
+│   ├── index.qmd
+│   ├── 01-platform.qmd
+│   ├── 02-request-sequence.qmd
+│   ├── 03-cloudflare-os.qmd
+│   ├── 04-cf-deploy.qmd
+│   ├── 05-worker-lifecycle.qmd
+│   ├── 06-data-services.qmd
+│   ├── diagrams/                # archify が生成したインタラクティブ HTML
+│   └── specs/                   # 図の仕様 JSON
 ├── guides/                      # Gadget 本体（58 本、00〜59）
 ├── experiments/                 # cf CLI 1.0 の実験プロジェクト
 │   └── hello-worker/
@@ -136,11 +155,20 @@ cf-seedling/
 4. [入門 3：Gatekeeper 連携](tutorials/03-gatekeeper.qmd) — 外部サービス接続
 5. [入門 4：トラブルシューティング](tutorials/04-troubleshoot.qmd) — つまずき対処
 
+cf CLI 1.0 を触る場合は、別系統の [CLI 入門](cli/index.qmd) から始めます。
+インストール、コマンド探索、最初の Worker、デプロイ、CI・エージェント連携の 5 本です。
+
+全体像を先に眺めたい場合は [Cloudflare 図鑑](zukan/index.qmd) を使います。
+プラットフォーム、リクエスト、Cloudflare OS、cf CLI、ライフサイクル、データサービスの
+6 枚の図を、インタラクティブ HTML で見られます。
+
 目的別の入口:
 
 - 今日中に起動する → [Gadget 00：クイックスタート](guides/00-quickstart.qmd)
 - 壊しても戻せるようにする → [Gadget 07：バックアップと復元](guides/07-backup-restore.qmd)
 - Cloudflare 全体を知る → [Gadget 34：Cloudflare 概観](guides/34-cloudflare-overview.qmd)
+- 全体像を図で眺める → [Cloudflare 図鑑](zukan/index.qmd)
+- cf CLI 1.0 を一通り試す → [CLI 入門](cli/index.qmd)
 - cf CLI 1.0 を使う → [Gadget 55：cf CLI 1.0 概要](guides/55-cf-cli-1.0.qmd)
 - もっと使い倒す → [Gadget 44：裏技カタログ](guides/44-pro-tips-catalog.qmd)
 
@@ -167,7 +195,7 @@ Wrangler + `pnpm run-local` のまま運用し、cf 1.0 は自前の Worker 実�
 設計決定、実装手順、ビルド検証の記録は [DEV-MEMO.md](DEV-MEMO.md) にあります。
 サイトを更新するときは、次の流れを推奨します。
 
-1. `guides/` または `tutorials/` を編集
+1. `guides/`、`tutorials/`、`cli/`、`zukan/` のいずれかを編集
 2. `python3 scripts/check-content.py`
 3. `quarto render --clean`
 4. 必要に応じて `_quarto.yml` のサイドバーと `index.qmd` の一覧を更新

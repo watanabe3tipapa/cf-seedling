@@ -1,0 +1,206 @@
+{
+  "schema_version": 1,
+  "diagram_type": "dataflow",
+  "meta": {
+    "title": "Cloudflare データサービスの使い分け",
+    "viewBox": [
+      1068,
+      560
+    ],
+    "quality_profile": "showcase",
+    "views": [
+      {
+        "id": "main-path",
+        "label": "文書から応答まで",
+        "focus": [
+          "client",
+          "worker",
+          "r2",
+          "vectorize",
+          "ai",
+          "response"
+        ],
+        "note": "文書を保存し、ベクトル化して検索し、生成結果を返す流れ"
+      },
+      {
+        "id": "storage",
+        "label": "保存の選択肢",
+        "focus": [
+          "worker",
+          "kv",
+          "r2"
+        ],
+        "note": "設定、オブジェクト、SQL を用途で使い分ける"
+      },
+      {
+        "id": "ai",
+        "label": "検索と推論",
+        "focus": [
+          "r2",
+          "vectorize",
+          "ai"
+        ],
+        "note": "R2 の文書を Vectorize に入れ、Workers AI で推論する"
+      }
+    ]
+  },
+  "stages": [
+    {
+      "label": "入力"
+    },
+    {
+      "label": "処理"
+    },
+    {
+      "label": "保存"
+    },
+    {
+      "label": "検索・推論"
+    },
+    {
+      "label": "応答"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "client",
+      "type": "external",
+      "label": "利用者 / アプリ",
+      "sublabel": "リクエスト",
+      "stage": 0,
+      "row": 1
+    },
+    {
+      "id": "worker",
+      "type": "backend",
+      "label": "Workers",
+      "sublabel": "処理と振り分け",
+      "stage": 1,
+      "row": 1
+    },
+    {
+      "id": "kv",
+      "type": "database",
+      "label": "KV",
+      "sublabel": "設定・セッション",
+      "stage": 2,
+      "row": 0,
+      "tag": "低遅延"
+    },
+    {
+      "id": "r2",
+      "type": "database",
+      "label": "R2",
+      "sublabel": "オブジェクト",
+      "stage": 2,
+      "row": 2,
+      "tag": "S3 互換"
+    },
+    {
+      "id": "vectorize",
+      "type": "database",
+      "label": "Vectorize",
+      "sublabel": "ベクトル検索",
+      "stage": 3,
+      "row": 0,
+      "tag": "類似検索"
+    },
+    {
+      "id": "ai",
+      "type": "cloud",
+      "label": "Workers AI",
+      "sublabel": "推論",
+      "stage": 3,
+      "row": 2,
+      "tag": "生成"
+    },
+    {
+      "id": "response",
+      "type": "backend",
+      "label": "アプリ / Dashboard",
+      "sublabel": "結果を返す",
+      "stage": 4,
+      "row": 1
+    }
+  ],
+  "flows": [
+    {
+      "id": "request",
+      "from": "client",
+      "to": "worker",
+      "label": "リクエスト",
+      "classification": "HTTPS",
+      "variant": "emphasis"
+    },
+    {
+      "id": "session",
+      "from": "worker",
+      "to": "kv",
+      "label": "設定・セッション",
+      "classification": "低遅延",
+      "variant": "dashed"
+    },
+    {
+      "id": "document",
+      "from": "worker",
+      "to": "r2",
+      "label": "文書",
+      "classification": "オブジェクト",
+      "variant": "emphasis"
+    },
+    {
+      "id": "embedding",
+      "from": "r2",
+      "to": "vectorize",
+      "label": "埋め込み",
+      "classification": "バッチ",
+      "variant": "dashed"
+    },
+    {
+      "id": "retrieval",
+      "from": "vectorize",
+      "to": "ai",
+      "label": "検索結果",
+      "classification": "類似検索",
+      "variant": "dashed",
+      "labelDy": 26
+    },
+    {
+      "id": "generation",
+      "from": "ai",
+      "to": "response",
+      "label": "生成結果",
+      "classification": "推論",
+      "variant": "emphasis"
+    }
+  ],
+  "cards": [
+    {
+      "dot": "emerald",
+      "title": "保存の使い分け",
+      "items": [
+        "KV は設定やセッションの読み取りに向く",
+        "R2 は画像・文書などのオブジェクトを置く",
+        "D1 はリレーショナルなデータを扱う（図では省略）"
+      ]
+    },
+    {
+      "dot": "cyan",
+      "title": "検索と推論",
+      "items": [
+        "R2 の文書を Vectorize に埋め込む",
+        "Vectorize で類似検索して候補を絞る",
+        "Workers AI が候補を使って生成する"
+      ]
+    },
+    {
+      "dot": "orange",
+      "title": "主経路",
+      "items": [
+        "リクエストは Workers で処理される",
+        "文書は R2 に置き、検索用のベクトルを別に持つ",
+        "生成結果はアプリや Dashboard へ返る"
+      ]
+    }
+  ]
+}

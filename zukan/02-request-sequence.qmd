@@ -1,0 +1,30 @@
+---
+title: "リクエストが届くまで"
+description: "DNS の名前解決から、エッジのキャッシュ判定、Worker、オリジン、応答までをシーケンスで追う"
+---
+
+利用者が URL を開いてから応答が返るまでを、**DNS → エッジ → キャッシュ →
+Worker → オリジン** の順で追った図です。どこで遅くなったのか、どこで
+リクエストが止まったのかを切り分けるときの見取り図になります。
+
+```{=html}
+<iframe src="diagrams/02-request-sequence.html" title="Cloudflare にリクエストが届くまで" style="width:100%;height:760px;border:0;border-radius:12px;background:#0b1220;" loading="lazy"></iframe>
+```
+
+[別タブで大きく開く](diagrams/02-request-sequence.html){target="_blank"}
+
+## この図で見ること
+
+- DNS は anycast の IP を返し、利用者は最寄りの拠点へ向かう
+- エッジは WAF と CDN を兼ね、キャッシュの有無を判定する
+- キャッシュに HIT すれば、オリジンへは行かない
+- MISS のときだけ Worker やオリジンへ進む
+- Worker はオリジンへの fetch を中継したり置き換えたりできる
+- 応答はエッジで加工されてから利用者へ返る
+
+## 次に読む
+
+- DNS とネットワーク → [Gadget 12：ネットワークの基本](../guides/12-networking-basics.qmd)
+- DNS の切り分け → [Gadget 29：DNS デバッグ](../guides/29-dns-debugging.qmd)
+- キャッシュ → [Gadget 40：KV とキャッシュ](../guides/40-kv-and-cache.qmd)
+- 全体像 → [プラットフォームの全体像](01-platform.qmd)

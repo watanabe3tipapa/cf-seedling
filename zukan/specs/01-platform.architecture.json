@@ -1,0 +1,191 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "Cloudflare プラットフォームの全体像",
+    "quality_profile": "showcase",
+    "views": [
+      {
+        "id": "request-path",
+        "label": "リクエストの主経路",
+        "focus": ["users", "dns", "edge", "workers", "origin"],
+        "note": "利用者のリクエストが DNS、エッジ、Workers を経てオリジンに届く流れ"
+      },
+      {
+        "id": "state",
+        "label": "データと AI",
+        "focus": ["workers", "storage", "ai"],
+        "note": "Workers からストレージと AI をどう使うか"
+      },
+      {
+        "id": "control",
+        "label": "設定とデプロイ",
+        "focus": ["dashboard", "workers", "edge"],
+        "note": "Dashboard と API が設定・デプロイの入口になる"
+      }
+    ]
+  },
+  "layout": {
+    "mode": "grid",
+    "cols": 4,
+    "gapX": 56,
+    "gapY": 90,
+    "cellW": 156,
+    "cellH": 68
+  },
+  "components": [
+    {
+      "id": "users",
+      "type": "external",
+      "label": "利用者",
+      "sublabel": "ブラウザ / API",
+      "row": 0,
+      "col": 0
+    },
+    {
+      "id": "edge",
+      "type": "security",
+      "label": "エッジ / WAF",
+      "sublabel": "CDN + セキュリティ",
+      "row": 0,
+      "col": 1,
+      "tag": "anycast"
+    },
+    {
+      "id": "workers",
+      "type": "backend",
+      "label": "Workers",
+      "sublabel": "アプリケーション実行",
+      "row": 0,
+      "col": 2
+    },
+    {
+      "id": "origin",
+      "type": "external",
+      "label": "オリジン",
+      "sublabel": "既存サーバー",
+      "row": 0,
+      "col": 3
+    },
+    {
+      "id": "dns",
+      "type": "cloud",
+      "label": "Cloudflare DNS",
+      "sublabel": "権威 DNS",
+      "row": 1,
+      "col": 0
+    },
+    {
+      "id": "dashboard",
+      "type": "frontend",
+      "label": "Dashboard / API",
+      "sublabel": "設定とデプロイ",
+      "row": 1,
+      "col": 1
+    },
+    {
+      "id": "storage",
+      "type": "database",
+      "label": "データサービス",
+      "sublabel": "KV / R2 / D1 / DO",
+      "row": 1,
+      "col": 2
+    },
+    {
+      "id": "ai",
+      "type": "cloud",
+      "label": "AI サービス",
+      "sublabel": "Workers AI / Vectorize",
+      "row": 1,
+      "col": 3
+    }
+  ],
+  "boundaries": [
+    {
+      "kind": "region",
+      "label": "Cloudflare グローバルネットワーク",
+      "wraps": ["dns", "edge", "workers", "storage", "ai"]
+    }
+  ],
+  "connections": [
+    {
+      "id": "users-to-edge",
+      "from": "users",
+      "to": "edge",
+      "label": "HTTPS",
+      "variant": "emphasis"
+    },
+    {
+      "id": "dns-to-edge",
+      "from": "dns",
+      "to": "edge",
+      "label": "anycast IP",
+      "variant": "dashed"
+    },
+    {
+      "id": "edge-to-workers",
+      "from": "edge",
+      "to": "workers",
+      "label": "route",
+      "variant": "emphasis"
+    },
+    {
+      "id": "workers-to-origin",
+      "from": "workers",
+      "to": "origin",
+      "label": "fetch",
+      "variant": "emphasis"
+    },
+    {
+      "id": "workers-to-storage",
+      "from": "workers",
+      "to": "storage",
+      "label": "read / write",
+      "variant": "dashed",
+      "labelAt": [524, 180]
+    },
+    {
+      "id": "workers-to-ai",
+      "from": "workers",
+      "to": "ai",
+      "label": "inference",
+      "variant": "dashed"
+    },
+    {
+      "id": "dashboard-to-workers",
+      "from": "dashboard",
+      "to": "workers",
+      "label": "deploy",
+      "variant": "dashed"
+    }
+  ],
+  "cards": [
+    {
+      "dot": "orange",
+      "title": "エッジ",
+      "items": [
+        "DNS と anycast で利用者を最寄りの拠点へ導く",
+        "WAF と CDN がアプリケーションの手前で守る",
+        "キャッシュの有無でオリジンへの到達が変わる"
+      ]
+    },
+    {
+      "dot": "emerald",
+      "title": "Compute とストレージ",
+      "items": [
+        "Workers がリクエスト単位の処理を担当する",
+        "KV / R2 / D1 / Durable Objects を用途で選ぶ",
+        "オリジンは必須ではなく、段階的に置き換えられる"
+      ]
+    },
+    {
+      "dot": "cyan",
+      "title": "AI と運用",
+      "items": [
+        "Vectorize と Workers AI で検索拡張生成を組める",
+        "Dashboard と API から設定・デプロイを管理する",
+        "観測とログは別のガイドで深掘りする"
+      ]
+    }
+  ]
+}

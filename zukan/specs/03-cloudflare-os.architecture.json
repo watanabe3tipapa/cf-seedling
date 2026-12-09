@@ -1,0 +1,177 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "Cloudflare OS の構成",
+    "quality_profile": "showcase",
+    "views": [
+      {
+        "id": "main-path",
+        "label": "Gadget が動くまで",
+        "focus": ["browser", "os_worker", "gadget"],
+        "note": "利用者の操作が Cloudflare OS から Gadget のサンドボックスへ届くまで"
+      },
+      {
+        "id": "state",
+        "label": "状態と実行",
+        "focus": ["gadget", "durable_objects", "ai"],
+        "note": "Gadget の状態管理と AI 推論の関係"
+      },
+      {
+        "id": "external",
+        "label": "外部サービス",
+        "focus": ["gadget", "gatekeeper", "external"],
+        "note": "Gatekeeper が外部サービスとの接続を中継する"
+      }
+    ]
+  },
+  "layout": {
+    "mode": "grid",
+    "cols": 4,
+    "gapX": 52,
+    "gapY": 86,
+    "cellW": 154,
+    "cellH": 68
+  },
+  "components": [
+    {
+      "id": "browser",
+      "type": "external",
+      "label": "利用者",
+      "sublabel": "ブラウザ",
+      "row": 0,
+      "col": 0
+    },
+    {
+      "id": "os_worker",
+      "type": "backend",
+      "label": "Cloudflare OS",
+      "sublabel": "Workers",
+      "row": 0,
+      "col": 1
+    },
+    {
+      "id": "gadget",
+      "type": "backend",
+      "label": "Gadget",
+      "sublabel": "サンドボックス",
+      "row": 0,
+      "col": 2
+    },
+    {
+      "id": "ai",
+      "type": "cloud",
+      "label": "Workers AI",
+      "sublabel": "生成と推論",
+      "row": 0,
+      "col": 3
+    },
+    {
+      "id": "durable_objects",
+      "type": "database",
+      "label": "Durable Objects",
+      "sublabel": "状態と調整",
+      "row": 1,
+      "col": 3
+    },
+    {
+      "id": "gatekeeper",
+      "type": "security",
+      "label": "Gatekeeper",
+      "sublabel": "接続の中継",
+      "row": 1,
+      "col": 1,
+      "tag": "独立 Worker"
+    },
+    {
+      "id": "external",
+      "type": "external",
+      "label": "外部サービス",
+      "sublabel": "GitHub / Google",
+      "row": 1,
+      "col": 2
+    }
+  ],
+  "boundaries": [
+    {
+      "kind": "region",
+      "label": "Cloudflare アカウント",
+      "wraps": ["os_worker", "gadget", "ai", "durable_objects", "gatekeeper"]
+    }
+  ],
+  "connections": [
+    {
+      "id": "browser-to-os",
+      "from": "browser",
+      "to": "os_worker",
+      "label": "HTTPS",
+      "variant": "emphasis"
+    },
+    {
+      "id": "os-to-gadget",
+      "from": "os_worker",
+      "to": "gadget",
+      "label": "route",
+      "variant": "emphasis"
+    },
+    {
+      "id": "gadget-to-ai",
+      "from": "gadget",
+      "to": "ai",
+      "label": "inference",
+      "variant": "dashed"
+    },
+    {
+      "id": "gadget-to-do",
+      "from": "gadget",
+      "to": "durable_objects",
+      "label": "state",
+      "variant": "dashed"
+    },
+    {
+      "id": "gadget-to-gatekeeper",
+      "from": "gadget",
+      "to": "gatekeeper",
+      "label": "request",
+      "variant": "emphasis",
+      "labelAt": [452, 195]
+    },
+    {
+      "id": "gatekeeper-to-external",
+      "from": "gatekeeper",
+      "to": "external",
+      "label": "OAuth",
+      "variant": "security",
+      "labelAt": [440, 200]
+    }
+  ],
+  "cards": [
+    {
+      "dot": "orange",
+      "title": "Cloudflare OS",
+      "items": [
+        "Cloudflare OS 自体も Workers 上で動く",
+        "利用者の操作を Gadget の実行環境へ振り分ける",
+        "Gadget は互いに独立したサンドボックスで動く"
+      ]
+    },
+    {
+      "dot": "emerald",
+      "title": "Gadget と状態",
+      "items": [
+        "Gadget は文書・スライド・アプリなどの小さなアプリ",
+        "Durable Objects が状態と調整を担当する",
+        "Workers AI は生成や推論の処理を担う"
+      ]
+    },
+    {
+      "dot": "rose",
+      "title": "Gatekeeper",
+      "items": [
+        "外部サービスとの接続は Gatekeeper が中継する",
+        "独立した Worker として権限を分離できる",
+        "何を許可するかを人間が決める設計になっている"
+      ]
+    }
+  ]
+}

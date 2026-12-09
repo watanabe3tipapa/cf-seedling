@@ -1,0 +1,54 @@
+---
+title: "Cloudflare 図鑑"
+description: "Cloudflare の全体像、リクエストの流れ、Cloudflare OS、cf CLI、Worker のライフサイクル、データサービスを図で眺める"
+---
+
+Cloudflare は、サービスも用語も多く、文章だけを追うと全体像を見失いがちです。
+**Cloudflare 図鑑** は、主要な仕組みを 1 枚の図として眺め、必要なところだけを
+深掘りするための入口です。
+
+それぞれの図は、独立したインタラクティブ HTML です。ズーム、検索、テーマ切替、
+関係のトレースができ、ガイド本文とは別の角度から理解を助けます。
+
+::: {.callout-note title="図の操作 UI について"}
+図の中のボタンやメニューは英語です。図のタイトル・ノード・説明は日本語で作成しています。
+:::
+
+## 図鑑の使い方
+
+| 知りたいこと | 図 | 種類 |
+|---|---|---|
+| Cloudflare 全体の地図が欲しい | [プラットフォームの全体像](01-platform.qmd) | アーキテクチャ |
+| リクエストが届く順番を知りたい | [リクエストが届くまで](02-request-sequence.qmd) | シーケンス |
+| Cloudflare OS の部品を整理したい | [Cloudflare OS の構成](03-cloudflare-os.qmd) | アーキテクチャ |
+| cf CLI のデプロイ手順を眺めたい | [cf CLI 1.0 のデプロイ](04-cf-deploy.qmd) | ワークフロー |
+| Worker の公開と復帰を整理したい | [Worker のデプロイと復帰](05-worker-lifecycle.qmd) | ライフサイクル |
+| データサービスをどう選ぶか知りたい | [データサービスの使い分け](06-data-services.qmd) | データフロー |
+
+## 図とガイドの関係
+
+図は「全体の形」を、Gadget は「1 トピックの手順」を担当します。
+図で見取り図をつかんでから、必要な Gadget へ進む読み方を想定しています。
+
+- 全体像 → [Gadget 34：Cloudflare 概観](../guides/34-cloudflare-overview.qmd)
+- Workers → [Gadget 35：Workers の基本](../guides/35-workers-basics.qmd)
+- データ → [Gadget 38：D1](../guides/38-d1-database.qmd) / [Gadget 39：R2](../guides/39-r2-storage.qmd) / [Gadget 40：KV とキャッシュ](../guides/40-kv-and-cache.qmd)
+- AI → [Gadget 37：Workers AI](../guides/37-workers-ai.qmd) / [Gadget 43：Vectorize と AI](../guides/43-vectorize-and-ai.qmd)
+- cf CLI → [CLI 入門](../cli/index.qmd) / [Gadget 55：cf CLI 1.0 概要](../guides/55-cf-cli-1.0.qmd)
+
+## 図の再生成
+
+図の仕様は `zukan/specs/` に JSON として置いています。archify が使える環境では、
+リポジトリ直下で archify の `bin/archify.mjs` を指定して再生成できます。
+
+```bash
+# ARCHIFY は archify skill を配置したディレクトリに読み替える
+ARCHIFY=/path/to/archify
+node "$ARCHIFY/bin/archify.mjs" deliver architecture \
+  zukan/specs/01-platform.architecture.json \
+  zukan/diagrams/01-platform.html --quality showcase
+```
+
+図を更新するときは、仕様 JSON を直してから再生成し、`zukan/diagrams/` の HTML を
+差し替えます。図の内容とガイド本文が食い違わないように、関連する Gadget も一緒に
+見直してください。

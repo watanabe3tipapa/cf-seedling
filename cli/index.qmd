@@ -1,0 +1,70 @@
+---
+title: "CLI 入門"
+description: "cf CLI 1.0 を初めて使う人向けに、インストールから最初の Worker、デプロイ、CI・エージェント連携までを通しで案内する"
+---
+
+Cloudflare CLI（`cf`）は、Cloudflare の公開 API と Workers プロジェクトを
+1 つのコマンドラインから扱うための CLI です。2026-12-08 に 1.0 が GA になり、
+新規・既存プロジェクトともに「既定の CLI」と位置づけられました。
+
+この入門は、`cf` を初めて触る人が **インストール → コマンド探索 → Worker 作成 →
+デプロイ → CI / エージェント連携** までを一通り体験するための通しガイドです。
+個別の詳細は、Gadget 55〜59 のリファレンスに譲ります。
+
+::: {.callout-note title="Cloudflare OS 入門とは別系統です"}
+Cloudflare OS は Wrangler と `pnpm run-local` で動く別系統のプロジェクトです。
+この CLI 入門は **cf CLI 1.0** を対象にしており、Cloudflare OS に `cf migrate` を
+適用するものではありません。Cloudflare OS 側は
+[Cloudflare OS 入門](../tutorials/index.qmd) を参照してください。
+:::
+
+## この入門で扱うこと
+
+| # | ページ | 内容 |
+|---|---|---|
+| 1 | [インストールとサインイン](01-install.qmd) | `cf` の導入、認証、最初のコマンド |
+| 2 | [コマンドを探す・リソースを操作する](02-explore.qmd) | 検索、スキーマ、DNS 操作、dry-run |
+| 3 | [最初の Worker を作る](03-first-worker.qmd) | `cf init`、`cloudflare.config.ts`、`cf dev` |
+| 4 | [デプロイと運用](04-deploy.qmd) | `cf deploy`、ログ、シークレット、バージョン |
+| 5 | [CI とエージェント](05-ci-agents.qmd) | API トークン、GitHub Actions、安全ルール |
+
+## 読み進め方
+
+- **手元で試しながら読みたい**: 1 → 3 → 4 の順
+- **API 操作だけ知りたい**: 1 → 2
+- **CI に組み込みたい**: 1 → 3 → 4 → 5
+- **既存の Wrangler プロジェクトを移行したい**: 1 → [Gadget 57](../guides/57-cf-migrate-wrangler.qmd)
+
+## 前提条件
+
+| 項目 | 要件 |
+|---|---|
+| Cloudflare アカウント | API 操作とデプロイに必要 |
+| Node.js | 最新の LTS と最新の active release（Bun は非対応） |
+| ターミナル | zsh / bash など |
+| `jq` | 任意。JSON の整形や抽出に便利 |
+
+```bash
+node --version
+npm --version
+```
+
+## Cloudflare OS との違い
+
+| 観点 | Cloudflare OS | cf CLI 1.0 |
+|---|---|---|
+| 設定 | `wrangler.jsonc` / `wrangler.toml` | `cloudflare.config.ts` |
+| 起動 | `pnpm run-local` | `cf dev` |
+| ビルド | Wrangler + Vite 7 系 | Vite 8 / Vite+、または Wrangler バンドラ |
+| このサイトでの扱い | 触らずに観察・運用 | `cli/` と `experiments/` で試す |
+
+**重要**: Wrangler 設定があるプロジェクトでは、`cf migrate` を済ませる前に
+`cf dev` / `cf build` / `cf deploy` を実行しないでください。
+既存設定を無視した `cloudflare.config.ts` が生成されることがあります。
+
+## 次に読む
+
+- まずは環境構築 → [CLI 入門 1：インストールとサインイン](01-install.qmd)
+- cf 1.0 の全体像 → [Gadget 55：cf CLI 1.0 概要](../guides/55-cf-cli-1.0.qmd)
+- 設定ファイルの詳細 → [Gadget 56：cloudflare.config.ts](../guides/56-cloudflare-config-ts.qmd)
+- Wrangler からの移行 → [Gadget 57：cf migrate](../guides/57-cf-migrate-wrangler.qmd)

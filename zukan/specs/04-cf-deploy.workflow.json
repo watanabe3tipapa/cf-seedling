@@ -1,0 +1,270 @@
+{
+  "schema_version": 2,
+  "diagram_type": "workflow",
+  "meta": {
+    "title": "cf CLI 1.0 のデプロイ",
+    "quality_profile": "showcase",
+    "views": [
+      {
+        "id": "build",
+        "label": "設定から検証まで",
+        "focus": [
+          "config",
+          "build",
+          "dryrun"
+        ],
+        "note": "cloudflare.config.ts を読み、Build Output を作り、dry-run で確認する"
+      },
+      {
+        "id": "release",
+        "label": "デプロイと公開",
+        "focus": [
+          "deploy",
+          "version",
+          "live"
+        ],
+        "note": "Worker Version をアップロードし、デプロイ後にログを見る"
+      },
+      {
+        "id": "recovery",
+        "label": "失敗と復帰",
+        "focus": [
+          "dryrun",
+          "fix",
+          "build",
+          "live",
+          "rollback"
+        ],
+        "note": "検証失敗と本番異常のときに戻る経路"
+      }
+    ]
+  },
+  "lanes": [
+    {
+      "id": "dev_cli",
+      "label": "開発と CLI"
+    },
+    {
+      "id": "cloudflare",
+      "label": "Cloudflare"
+    },
+    {
+      "id": "exceptions",
+      "label": "失敗と復帰",
+      "variant": "exception"
+    }
+  ],
+  "phases": [
+    {
+      "id": "author",
+      "label": "設定",
+      "fromCol": 0,
+      "toCol": 1
+    },
+    {
+      "id": "verify",
+      "label": "ビルドと検証",
+      "fromCol": 2,
+      "toCol": 3,
+      "variant": "emphasis"
+    },
+    {
+      "id": "release",
+      "label": "デプロイと観測",
+      "fromCol": 4,
+      "toCol": 5,
+      "variant": "dashed"
+    }
+  ],
+  "groups": [
+    {
+      "id": "build-output",
+      "label": "Build Output",
+      "lane": "dev_cli",
+      "fromCol": 2,
+      "toCol": 3,
+      "variant": "emphasis"
+    },
+    {
+      "id": "recovery-work",
+      "label": "復帰経路",
+      "lane": "exceptions",
+      "fromCol": 2,
+      "toCol": 4,
+      "variant": "security"
+    }
+  ],
+  "mainPath": [
+    "config",
+    "build",
+    "dryrun",
+    "deploy",
+    "version",
+    "live"
+  ],
+  "nodes": [
+    {
+      "id": "config",
+      "lane": "dev_cli",
+      "col": 0,
+      "type": "frontend",
+      "label": "cloudflare.config.ts",
+      "sublabel": "設定とバインディング",
+      "width": 144
+    },
+    {
+      "id": "build",
+      "lane": "dev_cli",
+      "col": 1,
+      "type": "backend",
+      "label": "cf build",
+      "sublabel": "Build Output を生成",
+      "tag": "再現可能"
+    },
+    {
+      "id": "dryrun",
+      "lane": "dev_cli",
+      "col": 2,
+      "type": "security",
+      "label": "cf deploy --dry-run",
+      "sublabel": "アップロードしない",
+      "width": 142,
+      "tag": "認証不要"
+    },
+    {
+      "id": "deploy",
+      "lane": "dev_cli",
+      "col": 3,
+      "type": "cloud",
+      "label": "cf deploy",
+      "sublabel": "Worker Version を送信"
+    },
+    {
+      "id": "version",
+      "lane": "cloudflare",
+      "col": 4,
+      "type": "database",
+      "label": "Worker Version",
+      "sublabel": "不変の版"
+    },
+    {
+      "id": "live",
+      "lane": "cloudflare",
+      "col": 5,
+      "type": "backend",
+      "label": "デプロイ済み",
+      "sublabel": "workers.dev",
+      "width": 108,
+      "tag": "公開"
+    },
+    {
+      "id": "fix",
+      "lane": "exceptions",
+      "col": 2,
+      "type": "security",
+      "label": "設定を見直す",
+      "sublabel": "dry-run の差分を確認"
+    },
+    {
+      "id": "rollback",
+      "lane": "exceptions",
+      "col": 4,
+      "type": "messagebus",
+      "label": "ロールバック",
+      "sublabel": "直前の Version へ",
+      "tag": "要承認"
+    }
+  ],
+  "edges": [
+    {
+      "from": "config",
+      "to": "build",
+      "label": "読み込む",
+      "variant": "emphasis"
+    },
+    {
+      "from": "build",
+      "to": "dryrun",
+      "label": "Build Output",
+      "variant": "emphasis"
+    },
+    {
+      "from": "dryrun",
+      "to": "deploy",
+      "label": "差分 OK",
+      "variant": "security"
+    },
+    {
+      "from": "deploy",
+      "to": "version",
+      "label": "upload",
+      "variant": "emphasis",
+      "route": "drop",
+      "fromSide": "bottom",
+      "toSide": "top"
+    },
+    {
+      "from": "version",
+      "to": "live",
+      "label": "反映",
+      "variant": "emphasis"
+    },
+    {
+      "from": "dryrun",
+      "to": "fix",
+      "label": "検証失敗",
+      "variant": "security",
+      "role": "error"
+    },
+    {
+      "from": "fix",
+      "to": "build",
+      "label": "修正",
+      "variant": "dashed",
+      "role": "return"
+    },
+    {
+      "from": "live",
+      "to": "rollback",
+      "label": "異常",
+      "variant": "security",
+      "role": "error"
+    },
+    {
+      "from": "rollback",
+      "to": "live",
+      "label": "戻す",
+      "variant": "dashed",
+      "role": "return"
+    }
+  ],
+  "cards": [
+    {
+      "dot": "emerald",
+      "title": "検証してから送る",
+      "items": [
+        "設定は cloudflare.config.ts に集約する",
+        "Build Output を作り、dry-run で差分を確認する",
+        "dry-run はアップロードも API リクエストも行わない"
+      ]
+    },
+    {
+      "dot": "cyan",
+      "title": "デプロイと観測",
+      "items": [
+        "cf deploy はビルド、Version の送信、反映を行う",
+        "Version は不変のスナップショットとして残る",
+        "反映後は observability tail でログを見る"
+      ]
+    },
+    {
+      "dot": "rose",
+      "title": "失敗と復帰",
+      "items": [
+        "検証失敗は設定に戻って直す",
+        "本番異常は直前の Version へ戻す",
+        "ロールバックは人間の承認を前提にする"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,128 @@
+---
+title: "CLI 入門 4：デプロイと運用"
+description: "cf deploy で Worker を公開し、ログ・シークレット・バージョン管理の基本を押さえる"
+---
+
+`cf deploy` は、プロジェクトをビルドし、Worker Version をアップロードして、
+現在のデプロイに反映します。このページでは、はじめてのデプロイから、
+ログ確認・シークレット設定・バージョン確認までの最小セットを扱います。
+
+## 目的
+
+- `cf deploy` で Worker を公開する
+- ログとシークレットを CLI から扱う
+- バージョンとデプロイの履歴を確認する
+
+## 前提条件
+
+- [CLI 入門 3](03-first-worker.qmd) を完了している
+- `cf auth login` 済み、または `CLOUDFLARE_API_TOKEN` を設定済み
+- `cloudflare.config.ts` がコミットされている
+- デプロイ先のアカウントが決まっている
+
+## 手順
+
+### 1. デプロイ内容を確認する
+
+```bash
+cf deploy --dry-run
+```
+
+ビルドと検証だけを行い、アップロードしません。認証も不要です。
+バインディングやトリガーが想定どおりか確認します。
+
+### 2. サインインする
+
+```bash
+cf auth login
+cf auth whoami
+```
+
+複数アカウントにアクセスできる場合は、`CLOUDFLARE_ACCOUNT_ID` を設定するか、
+`cloudflare.config.ts` の `accountId` を指定します。
+
+### 3. デプロイする
+
+```bash
+cf deploy
+```
+
+`cf deploy` はビルド、Worker Version のアップロード、デプロイまでを実行します。
+成功すると `workers.dev` の URL などが表示されます。
+
+### 4. ログを見る
+
+Workers Logs を有効にしたうえで、ログをストリームできます。
+
+```bash
+cf observability tail --worker my-worker
+```
+
+ブラウザのダッシュボードでも確認できますが、ターミナルから見られると
+デプロイ直後の切り分けが速くなります。
+
+### 5. シークレットを設定する
+
+```bash
+cf workers secrets update API_TOKEN --worker my-worker
+```
+
+対話環境では値の入力が求められます。CI など非対話環境では、
+標準入力から渡します。
+
+```bash
+echo "$SECRET_VALUE" \
+  | cf workers secrets update API_TOKEN --worker my-worker --type secret_text
+```
+
+シークレットは `cloudflare.config.ts` に直接書かず、`.dev.vars*` や
+CI のシークレット機能を使います。
+
+### 6. バージョンとデプロイを確認する
+
+```bash
+cf workers versions --help
+cf workers deployments --help
+```
+
+Worker のバージョンとデプロイの履歴を確認できます。
+特定のバージョンを再デプロイする場合の手順は、プロジェクトの運用ルールに合わせます。
+
+### 7. ビルドを固定してデプロイする
+
+CI では、ビルドとデプロイを分けると再現性が上がります。
+
+```bash
+cf build --mode production
+cf deploy --prebuilt --mode production
+```
+
+`--prebuilt` は既存の Build Output を使います。
+build と deploy の `--mode` は必ず一致させてください。
+
+## よくある失敗
+
+| 症状 | 原因 | 対処 |
+|---|---|---|
+| デプロイがアカウント不一致で止まる | `CLOUDFLARE_ACCOUNT_ID` と Build Output が違う | 環境変数か `accountId` を揃えて再ビルドする |
+| `--prebuilt` でモード不一致になる | build と deploy の `--mode` が違う | 同じモードを指定する |
+| ログが出ない | Workers Logs が無効 | ダッシュボードで有効化する |
+| シークレットが読めない | 変数名や Worker 名が違う | `--worker` と名前を確認する |
+| 意図しない Worker が出る | Build Output に複数 Worker がある | `--worker <NAME>` を指定する |
+| 認証エラーになる | 対話ログインを前提にしている | `CLOUDFLARE_API_TOKEN` を使う |
+
+## 確認
+
+- [ ] `cf deploy --dry-run` が通る
+- [ ] `cf auth whoami` が正しいアカウントを返す
+- [ ] `cf deploy` で URL が表示された
+- [ ] `cf observability tail` でログを確認できる
+- [ ] シークレットが `cloudflare.config.ts` に入っていない
+- [ ] build と deploy の `--mode` が一致している
+
+## 次に読む
+
+- CI とエージェント → [CLI 入門 5：CI とエージェント](05-ci-agents.qmd)
+- ロールバックの考え方 → [Gadget 20：ロールバック手順](../guides/20-rollback-procedure.qmd)
+- ビルドと CI の詳細 → [Gadget 58：cf のビルドとデプロイ](../guides/58-cf-build-deploy-ci.qmd)
+- シークレット管理 → [Gadget 50：.dev.vars を極める](../guides/50-dev-vars-mastery.qmd)

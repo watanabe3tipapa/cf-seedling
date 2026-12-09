@@ -37,12 +37,13 @@ cf-seedling は、次の 2 リポジトリを統合したものです。
 | 2 | キャッチコピー | **Cloudflare の使い方は、覚えるものではなく、付き合いながら育てるもの。** |
 | 3 | 構成 | リポジトリ直下の Quarto サイト ＋ `experiments/` ＋ `scripts/` |
 | 4 | ガイド数 | 53（継承）＋ 5（cf CLI 1.0）＝ **58** |
-| 5 | 入門 | sandbox 由来の 4 本を `tutorials/` に配置 |
-| 6 | 公開範囲 | v0.1.0 は個人用。リモート公開は v0.2.0 以降 |
-| 7 | Cloudflare OS | Wrangler + `pnpm run-local` のまま。`cf migrate` は適用しない |
-| 8 | cf CLI 1.0 | 自前の Worker / Gadget 実験でのみ使う |
-| 9 | README | okf-seedling の構成・文体を踏襲した日英 2 版。連絡先 / 公開サイト / コントリビューションは載せない |
-| 10 | ライセンス | 本文 CC BY 4.0、コード Apache-2.0 |
+| 5 | 入門 | Cloudflare OS 入門 4 本を `tutorials/`、cf CLI 1.0 の CLI 入門 5 本を `cli/` に配置 |
+| 6 | 図鑑 | archify で生成した 6 枚のインタラクティブ図を `zukan/` に配置 |
+| 7 | 公開範囲 | v0.1.0 は個人用。リモート公開は v0.2.0 以降 |
+| 8 | Cloudflare OS | Wrangler + `pnpm run-local` のまま。`cf migrate` は適用しない |
+| 9 | cf CLI 1.0 | 自前の Worker / Gadget 実験でのみ使う |
+| 10 | README | okf-seedling の構成・文体を踏襲した日英 2 版。連絡先 / 公開サイト / コントリビューションは載せない |
+| 11 | ライセンス | 本文 CC BY 4.0、コード Apache-2.0 |
 
 ## Cloudflare OS と cf CLI 1.0 の切り分け
 
@@ -74,6 +75,23 @@ cf-seedling/
 │   ├── 02-qnap.qmd
 │   ├── 03-gatekeeper.qmd
 │   └── 04-troubleshoot.qmd
+├── cli/                          # CLI 入門（cf CLI 1.0、5 本）
+│   ├── index.qmd
+│   ├── 01-install.qmd
+│   ├── 02-explore.qmd
+│   ├── 03-first-worker.qmd
+│   ├── 04-deploy.qmd
+│   └── 05-ci-agents.qmd
+├── zukan/                        # Cloudflare 図鑑（6 枚）
+│   ├── index.qmd
+│   ├── 01-platform.qmd
+│   ├── 02-request-sequence.qmd
+│   ├── 03-cloudflare-os.qmd
+│   ├── 04-cf-deploy.qmd
+│   ├── 05-worker-lifecycle.qmd
+│   ├── 06-data-services.qmd
+│   ├── diagrams/                 # archify 生成のインタラクティブ HTML
+│   └── specs/                    # 図の仕様 JSON
 ├── guides/                      # Gadget 本体（58 本、00〜59）
 ├── experiments/
 │   ├── README.md
@@ -102,6 +120,33 @@ cf-seedling/
 | 2 | `02-qnap.qmd` | QNAP NAS での常時稼働と制約 |
 | 3 | `03-gatekeeper.qmd` | Gatekeeper 連携と承認・監査 |
 | 4 | `04-troubleshoot.qmd` | 起動・ポート・永続化のトラブル対処 |
+
+### CLI 入門（cli）
+
+| # | ファイル | 内容 |
+|---|---|---|
+| — | `index.qmd` | cf CLI 1.0 とは何か、Cloudflare OS との違い |
+| 1 | `01-install.qmd` | インストール、サインイン、最初の API コマンド |
+| 2 | `02-explore.qmd` | コマンド検索、スキーマ、DNS 操作、dry-run |
+| 3 | `03-first-worker.qmd` | `cf init`、`cloudflare.config.ts`、`cf dev` |
+| 4 | `04-deploy.qmd` | `cf deploy`、ログ、シークレット、バージョン |
+| 5 | `05-ci-agents.qmd` | API トークン、GitHub Actions、エージェント向けルール |
+
+### Cloudflare 図鑑（zukan）
+
+| # | ファイル | 図の種類 | 内容 |
+|---|---|---|---|
+| — | `index.qmd` | — | 図鑑の入口、読み方、再生成方法 |
+| 1 | `01-platform.qmd` | architecture | エッジ、Workers、データ、AI の全体像 |
+| 2 | `02-request-sequence.qmd` | sequence | DNS、キャッシュ、Worker、オリジンの流れ |
+| 3 | `03-cloudflare-os.qmd` | architecture | Cloudflare OS、Gadget、Gatekeeper の関係 |
+| 4 | `04-cf-deploy.qmd` | workflow | `cf build`、dry-run、deploy、観測 |
+| 5 | `05-worker-lifecycle.qmd` | lifecycle | 公開、検証失敗、ロールバック |
+| 6 | `06-data-services.qmd` | dataflow | KV、R2、Vectorize、Workers AI |
+
+図の HTML は `zukan/diagrams/`、仕様 JSON は `zukan/specs/` に置く。
+`_quarto.yml` の `resources` に HTML を登録し、各ページから iframe で埋め込む。
+archify の Viewer UI は英語のため、図鑑の入口にその旨を明記する。
 
 ### 基本セットアップ
 
@@ -318,6 +363,17 @@ python3 scripts/check-content.py
 | 8 | README / DEV-MEMO の更新 | 完了 |
 | 9 | `quarto render --clean` | 下記の実行結果を参照 |
 
+### 2026-12-09（図鑑追加時）
+
+| # | 項目 | 結果 |
+|---|---|---|
+| 1 | `zukan/` の 6 ページを追加 | 完了 |
+| 2 | archify の architecture / sequence / workflow / lifecycle / dataflow を生成 | 完了（各 9/9 チェック） |
+| 3 | `zukan/diagrams/*.html` を `resources` に登録 | 完了 |
+| 4 | `visual-check`（1440x900 / 1600x1000 / 1920x1080 / 2048x1320） | 6 枚とも pass |
+| 5 | `quarto render --clean` | 完了 |
+| 6 | 内部リンク検査 | 壊れ 0 件 |
+
 ### 2026-08-10（showcase 時点）
 
 - `quarto render --clean` で index ＋ guide 55 枚を生成、警告・エラーなし
@@ -366,3 +422,10 @@ v0.1.0 は個人用のため、以下は公開版で対応する。
   - README / README_en / DEV-MEMO / `_quarto.yml` / index を cf-seedling 向けに更新
   - v0.1.0（個人用）としてタグ付け
 - 2026-12-09: 英語版 README（`README_en.md`）を追加し、日英の相互リンクを設定。
+- 2026-12-09: CLI 入門（`cli/`、5 本）を新設。
+  - cf CLI 1.0 のインストール、コマンド探索、最初の Worker、デプロイ、CI・エージェント連携
+  - `_quarto.yml` のナビ・サイドバー、`index.qmd`、README 日英、DEV-MEMO を更新
+- 2026-12-09: Cloudflare 図鑑（`zukan/`、6 枚）を新設。
+  - archify で architecture / sequence / workflow / lifecycle / dataflow を生成
+  - 仕様 JSON を `zukan/specs/`、HTML を `zukan/diagrams/` に保存
+  - 各図を iframe で埋め込むページと、図鑑の入口を追加

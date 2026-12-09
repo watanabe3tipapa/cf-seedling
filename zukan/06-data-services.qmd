@@ -1,0 +1,31 @@
+---
+title: "データサービスの使い分け"
+description: "KV、R2、D1、Vectorize、Workers AI を、保存・検索・推論の流れで整理する"
+---
+
+Cloudflare のデータサービスを、**入力 → 処理 → 保存 → 検索・推論 → 応答** の
+流れで整理した図です。どのデータをどこに置き、どのサービスで検索し、どこで
+生成するかを決めるときのたたき台になります。
+
+```{=html}
+<iframe src="diagrams/06-data-services.html" title="Cloudflare データサービスの使い分け" style="width:100%;height:720px;border:0;border-radius:12px;background:#0b1220;" loading="lazy"></iframe>
+```
+
+[別タブで大きく開く](diagrams/06-data-services.html){target="_blank"}
+
+## この図で見ること
+
+- KV は設定やセッションの読み取りに向く
+- R2 は画像・文書などのオブジェクトを置く
+- D1 はリレーショナルなデータを扱う（図では代表として KV と R2 を描いている）
+- R2 の文書を Vectorize に埋め込み、類似検索に使う
+- Vectorize で候補を絞り、Workers AI で生成する
+- 生成結果はアプリや Dashboard へ返る
+
+## 次に読む
+
+- D1 → [Gadget 38：D1 データベース](../guides/38-d1-database.qmd)
+- R2 → [Gadget 39：R2 ストレージ](../guides/39-r2-storage.qmd)
+- KV とキャッシュ → [Gadget 40：KV とキャッシュ](../guides/40-kv-and-cache.qmd)
+- Vectorize と AI → [Gadget 43：Vectorize と AI](../guides/43-vectorize-and-ai.qmd)
+- Workers AI → [Gadget 37：Workers AI](../guides/37-workers-ai.qmd)

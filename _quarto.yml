@@ -3,7 +3,11 @@ project:
   render:
     - index.qmd
     - tutorials/*.qmd
+    - cli/*.qmd
+    - zukan/*.qmd
     - guides/*.qmd
+  resources:
+    - zukan/diagrams/*.html
 
 title: "Cloudflare Seedling"
 description: "Cloudflare OS と Cloudflare プラットフォームの「使い方」「自分なりの付き合い方」を育てる知識ベース＋実装環境"
@@ -28,7 +32,11 @@ website:
         file: index.qmd
       - text: "Cloudflare OS 入門"
         file: tutorials/index.qmd
-      - text: "cf CLI 1.0"
+      - text: "CLI 入門"
+        file: cli/index.qmd
+      - text: "Cloudflare 図鑑"
+        file: zukan/index.qmd
+      - text: "cf CLI 1.0 リファレンス"
         file: guides/55-cf-cli-1.0.qmd
     right:
       - text: "GitHub"
@@ -44,6 +52,23 @@ website:
           - tutorials/02-qnap.qmd
           - tutorials/03-gatekeeper.qmd
           - tutorials/04-troubleshoot.qmd
+      - section: "CLI 入門"
+        contents:
+          - cli/index.qmd
+          - cli/01-install.qmd
+          - cli/02-explore.qmd
+          - cli/03-first-worker.qmd
+          - cli/04-deploy.qmd
+          - cli/05-ci-agents.qmd
+      - section: "Cloudflare 図鑑"
+        contents:
+          - zukan/index.qmd
+          - zukan/01-platform.qmd
+          - zukan/02-request-sequence.qmd
+          - zukan/03-cloudflare-os.qmd
+          - zukan/04-cf-deploy.qmd
+          - zukan/05-worker-lifecycle.qmd
+          - zukan/06-data-services.qmd
       - section: "基本セットアップ"
         contents:
           - guides/00-quickstart.qmd
@@ -102,7 +127,7 @@ website:
           - guides/41-tunnel-and-access.qmd
           - guides/42-dns-and-security.qmd
           - guides/43-vectorize-and-ai.qmd
-      - section: "cf CLI 1.0"
+      - section: "cf CLI 1.0 リファレンス"
         contents:
           - guides/55-cf-cli-1.0.qmd
           - guides/56-cloudflare-config-ts.qmd

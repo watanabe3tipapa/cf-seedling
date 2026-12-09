@@ -1,0 +1,30 @@
+---
+title: "Cloudflare OS の構成"
+description: "Cloudflare OS、Gadget、Durable Objects、Gatekeeper、Workers AI の関係をアーキテクチャ図で整理する"
+---
+
+Cloudflare OS を構成する部品と、外部サービスとの接続を 1 枚に整理した図です。
+「Gadget はどこで動くのか」「Gatekeeper は何を中継するのか」を、文章に入る前に
+確認するために使います。
+
+```{=html}
+<iframe src="diagrams/03-cloudflare-os.html" title="Cloudflare OS の構成" style="width:100%;height:780px;border:0;border-radius:12px;background:#0b1220;" loading="lazy"></iframe>
+```
+
+[別タブで大きく開く](diagrams/03-cloudflare-os.html){target="_blank"}
+
+## この図で見ること
+
+- Cloudflare OS 自体も Workers 上で動く
+- 利用者の操作は Gadget のサンドボックスへ振り分けられる
+- Gadget は文書・スライド・アプリなどの小さなアプリ
+- Durable Objects が状態と調整を担当する
+- Workers AI が生成や推論を担う
+- 外部サービスとの接続は Gatekeeper が中継し、権限を分離できる
+
+## 次に読む
+
+- Cloudflare OS 入門 → [入門](../tutorials/index.qmd)
+- Gatekeeper 連携 → [入門 3：Gatekeeper 連携](../tutorials/03-gatekeeper.qmd)
+- Gatekeeper の作り方 → [Gadget 03：Gatekeeper 連携](../guides/03-gatekeeper-integration.qmd)
+- 独自 Gatekeeper → [Gadget 46：カスタム Gatekeeper](../guides/46-custom-gatekeeper.qmd)
