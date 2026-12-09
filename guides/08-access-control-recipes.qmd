@@ -2,7 +2,6 @@
 title: "Gadget 08：目的別アクセス制御レシピ"
 description: "Gatekeeper を「どの用途で使うか」に応じて設定テンプレ化するためのページ"
 ---
-# 目的別アクセス制御レシピ
 
 同じ Gatekeeper でも「用途」によって接続範囲・権限を変えるべきです。
 ここでは目的ごとのレシピ（テンプレ）を用意します。
@@ -41,7 +40,7 @@ description: "Gatekeeper を「どの用途で使うか」に応じて設定テ�
 | 利用者 | 不特定多数（要認証） |
 | サービス | **外部連携は最小・原則読み取り** |
 | Scope | 書き込みは個別申請制 |
-| 監査 | 全アクセスをログ＆通知（[18](18-monitoring-and-alerting.qmd)） |
+| 監査 | 全アクセスをログに残す（[05](05-logs-cheatsheet.qmd)） |
 | 注意 | `ADMINS` の既定 `admin` を必ず除去（[11](11-security-hardening.qmd)） |
 
 ## 手順（レシピを適用する）
@@ -77,4 +76,4 @@ description: "Gatekeeper を「どの用途で使うか」に応じて設定テ�
 
 - 連携そのもの → [03-gatekeeper-integration](03-gatekeeper-integration.qmd)
 - セキュリティ強化 → [11-security-hardening](11-security-hardening.qmd)
-- 通知設定 → [18-monitoring-and-alerting](18-monitoring-and-alerting.qmd)
+- 通知設定 → [19-incident-playbook](19-incident-playbook.qmd)

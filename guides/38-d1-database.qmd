@@ -2,7 +2,6 @@
 title: "Gadget 38：D1 データベース"
 description: "サーバーレス SQLite（D1）の使いどころ・注意点・マイグレーション"
 ---
-# D1 データベース
 
 Cloudflare のサーバーレス SQLite「D1」を、正しく使い分けるためのガイドです。
 

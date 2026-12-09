@@ -2,7 +2,6 @@
 title: "Gadget 42：DNS と WAF / セキュリティ"
 description: "Cloudflare DNS のフル活用と WAF・ボット対策でサイトを守る"
 ---
-# DNS と WAF / セキュリティ
 
 Cloudflare にドメインを載せたら「DNS の高度活用」と「WAF による防御」を組みます。
 

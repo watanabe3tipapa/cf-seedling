@@ -2,7 +2,6 @@
 title: "Gadget 50：.dev.vars を極める"
 description: "run-local への環境変数注入の裏側と、環境切り替えを自在にする運用"
 ---
-# `.dev.vars` を極める
 
 `run-local` がどう `.dev.vars` を読み込むかを理解し、環境切替を自在にします。
 

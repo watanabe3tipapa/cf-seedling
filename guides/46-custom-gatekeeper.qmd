@@ -2,7 +2,6 @@
 title: "Gadget 46：自作 Gatekeeper"
 description: "外部サービスを自分で Gatekeeper としてドライバ化して拡張する"
 ---
-# 自作 Gatekeeper
 
 Cloudflare OS が対応していない外部サービスを、自分の Gatekeeper として生やします。
 

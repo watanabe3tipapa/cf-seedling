@@ -2,7 +2,6 @@
 title: "Gadget 02：QNAP NAS 基本"
 description: "QNAP NAS で Cloudflare OS を常時稼働させるための前提・ストレージ設計・常駐の考え方"
 ---
-# QNAP NAS 基本
 
 「常時稼働するセルフホスト環境」として QNAP NAS を使うときの前提、
 ストレージ設計、起動監視の考え方をまとめます。
@@ -85,4 +84,4 @@ docker run -d --name cfos \
 
 - 外部公開と HTTPS → [12-networking-basics](12-networking-basics.qmd) / [13-certificates-and-tls](13-certificates-and-tls.qmd)
 - セキュリティ強化 → [11-security-hardening](11-security-hardening.qmd)
-- 常駐監視 → [17-startup-and-healthchecks](17-startup-and-healthchecks.qmd)
+- 常駐監視 → [27-maintenance-schedule](27-maintenance-schedule.qmd)

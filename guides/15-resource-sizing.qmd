@@ -2,7 +2,6 @@
 title: "Gadget 15：リソースの見積り"
 description: "Cloudflare OS を動かすのに必要なメモリ・ストレージの考え方と見積り方法"
 ---
-# リソースの見積り
 
 「この NAS / この Mac で問題なく動くか」の判断材料を提供します。
 
@@ -56,10 +55,10 @@ free -h                                                      # メモリ（Linux
 
 - [ ] 必要量を「初回＋増加＋バックアップ」で算出した
 - [ ] コンテナにメモリ/CPU 上限を設定している
-- [ ] ディスク残量を監視している（[18](18-monitoring-and-alerting.qmd)）
+- [ ] ディスク残量を監視している
 
 ## 次に読む
 
 - パフォーマンス → [14-performance-tuning](14-performance-tuning.qmd)
 - バックアップ → [07-backup-restore](07-backup-restore.qmd)
-- 監視 → [18-monitoring-and-alerting](18-monitoring-and-alerting.qmd)
+- 監視 → [19-incident-playbook](19-incident-playbook.qmd)

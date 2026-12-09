@@ -1,107 +1,216 @@
 # DEV-MEMO.md
 
-Cloudflare OS の「Gadget（運用ガイド）」を大量に公開するための Quarto サイト
-`cfos-showcase` の開発メモ。設計決定・実装手順・ビルド検証結果を記録する。
+cf-seedling の設計・実装・検証の記録です。
+「なぜこの構成にしたか」「何を確認済みで、何が未検証か」を残すことを目的にしています。
 
 ## 目的
 
-`cfos-sandbox`（Quarto サイト、ガイド4本）をベースに、**有用な Gadget
-（= 1トピック1ページの運用ガイド）を 55 枚**一括公開するサイトとして独立させる。
+Cloudflare OS と Cloudflare プラットフォームの「使い方」「自分なりの付き合い方」を、
+Quarto の静的サイトと実験プロジェクトとして育てる。
 
-- **公開先**: https://github.com/watanabe3tipapa/cfos-showcase
-- **サイトURL**: https://watanabe3tipapa.github.io/cfos-showcase/
-- **方針**: ページ1枚 = 1トピック。共通テンプレで品質を統一し、量産しても揃えやすい形にする。
+- **対象**: Cloudflare OS（macOS / QNAP NAS でのセルフホスト）と Cloudflare の各製品
+- **形式**: 1 トピック 1 ページの Gadget ＋ 通しで読める入門チュートリアル
+- **方針**: 公式の写経ではなく、実際に動かした記録・失敗・判断理由を残す
+- **現在地**: v0.1.0（個人用）。公開版は v0.2.0 以降で準備する
 
-## 設計決定（PLAN.md での確認結果）
+## 統合の経緯
+
+cf-seedling は、次の 2 リポジトリを統合したものです。
+
+| リポジトリ | 役割 | 統合方法 |
+|---|---|---|
+| `cfos-showcase` | 55 本の Gadget を持つ Quarto サイト（主系列） | そのまま base として取り込み |
+| `cfos-sandbox` | 4 本の入門チュートリアルを持つ Quarto サイト（前身） | `tutorials/` に subtree merge（履歴保持） |
+
+- showcase の履歴を `main` の土台にした
+- sandbox は `git merge -s ours` ＋ `git read-tree --prefix=tutorials/` で履歴ごと取り込んだ
+- sandbox 側の `_quarto.yml` / CI / styles / images は重複するため削除し、showcase 側に一本化した
+- 除外したガイド: `17-startup-and-healthchecks.qmd` / `18-monitoring-and-alerting.qmd`
+  - 番号は再利用せず、意図的な欠番として残す
+  - 参照していた 22 箇所は、ログ・障害対応・保守の既存ガイドへ張り替えた
+
+## v0.1.0 の決定事項
 
 | # | 項目 | 決定 |
 |---|---|---|
-| 1 | サイト種別 | Quarto `type: website` |
-| 2 | 公開方式 | **GitHub Actions Pages 方式**（`deploy-pages` で `_site` を直接デプロイ。cfos-sandbox と同一） |
-| 3 | ページ数 | 55 枚（20 枚超え） |
-| 8 | 深掘り・裏技シリーズ | Cloudflare 深掘り（34〜43）＋ 裏技シリーズ（44〜53） |
-| 4 | PAGE テンプレ | 目的 / 前提条件 / 手順 / よくある失敗 / 確認 / 次に読む |
-| 5 | PLAN.md の扱い | `DEV-MEMO.md` に統合のうえ削除 |
-| 6 | Python 依存 | CI から uv を省略（Py 依存ゼロのため）。quarto-actions のみで最小化 |
-| 7 | ブランド配色 | Cloudflare オレンジ `#f6821f`（styles/custom.scss） |
+| 1 | サイト名 | **Cloudflare Seedling — 使い方と付き合い方** |
+| 2 | キャッチコピー | **Cloudflare の使い方は、覚えるものではなく、付き合いながら育てるもの。** |
+| 3 | 構成 | リポジトリ直下の Quarto サイト ＋ `experiments/` ＋ `scripts/` |
+| 4 | ガイド数 | 53（継承）＋ 5（cf CLI 1.0）＝ **58** |
+| 5 | 入門 | sandbox 由来の 4 本を `tutorials/` に配置 |
+| 6 | 公開範囲 | v0.1.0 は個人用。リモート公開は v0.2.0 以降 |
+| 7 | Cloudflare OS | Wrangler + `pnpm run-local` のまま。`cf migrate` は適用しない |
+| 8 | cf CLI 1.0 | 自前の Worker / Gadget 実験でのみ使う |
+| 9 | README | okf-seedling の構成・文体を踏襲。連絡先 / 公開サイト / コントリビューションは載せない |
+| 10 | ライセンス | 本文 CC BY 4.0、コード Apache-2.0 |
+
+## Cloudflare OS と cf CLI 1.0 の切り分け
+
+もっとも混同しやすいポイントなので、明示的に分けて扱う。
+
+| 観点 | Cloudflare OS | cf CLI 1.0 |
+|---|---|---|
+| 正体 | Workers 上に構築された AI 生産性環境 | Cloudflare 全体を扱う CLI |
+| 設定 | `wrangler.jsonc` / `wrangler.toml` | `cloudflare.config.ts` |
+| ビルド | Wrangler + Vite 7 系 | Vite 8 / Vite+、または Wrangler バンドラ |
+| 起動 | `pnpm run-local` | `cf dev` |
+| バージョン管理 | 上流の `pnpm@11.17.0` に従う | `cf@1.0.0` |
+| このリポジトリでの扱い | 触らずに観察・運用 | `experiments/` で試す |
+
+**禁止事項**: `cloudflare-os` に対して `cf migrate` を実行しない。
+cf のプロジェクトコマンドは `cloudflare.config.ts` を読むため、Wrangler 設定を無視した
+生成が起こり得る。既存 Wrangler プロジェクトを移行する場合も、必ず `cf migrate --dry-run`
+から始める。
 
 ## リポジトリ構成
 
 ```
-cfos-showcase/
-├── _quarto.yml                  # サイト設定（テーマ / ナビゲーション / リソース）
-├── index.qmd                    # LP（トピック一覧表つき）
-├── guides/                      # Gadget 本体（00〜54 の 55 ファイル）
-├── styles/custom.scss           # Cloudflare オレンジのブランドテーマ
-├── images/favicon.svg           # ファビコン
-├── .github/workflows/deploy.yml # GitHub Pages デプロイ CI
+cf-seedling/
+├── _quarto.yml                  # サイト設定（テーマ / ナビ / リソース）
+├── index.qmd                    # LP（ヒーロー＋全 Gadget 一覧）
+├── tutorials/                   # Cloudflare OS 入門
+│   ├── index.qmd
+│   ├── 01-macos.qmd
+│   ├── 02-qnap.qmd
+│   ├── 03-gatekeeper.qmd
+│   └── 04-troubleshoot.qmd
+├── guides/                      # Gadget 本体（58 本、00〜59）
+├── experiments/
+│   ├── README.md
+│   └── hello-worker/            # cf 1.0 の最小 Worker
+├── scripts/
+│   ├── README.md
+│   └── check-content.py         # コンテンツ検査
+├── styles/custom.scss           # Cloudflare オレンジのテーマ
+├── images/                      # favicon / hero
+├── .github/workflows/deploy.yml # GitHub Pages デプロイ
 ├── .gitignore
 ├── README.md
 ├── DEV-MEMO.md
-└── LICENSE                      # CC BY 4.0
+└── LICENSE                      # CC BY 4.0（本文）＋ Apache-2.0（コード）
 ```
 
-## Guides 一覧（55 枚）
+## Gadget 一覧（58 本）
 
-| # | ファイル | トピック | グループ |
-|---|---|---|---|
-| 00 | `00-quickstart.qmd` | 起動まで最短（macOS / QNAP 分岐） | 基本セットアップ |
-| 01 | `01-macos-setup.qmd` | macOS 前提・権限・罠 | 基本セットアップ |
-| 02 | `02-qnap-basics.qmd` | QNAP 前提・永続化・常駐の考え方 | 基本セットアップ |
-| 03 | `03-gatekeeper-integration.qmd` | Gatekeeper 連携と“やってはいけない設定” | 連携・アクセス制御 |
-| 04 | `04-troubleshoot-guide.qmd` | エラー症状→原因→対処の検索しやすい整理 | トラブル・ログ |
-| 05 | `05-logs-cheatsheet.qmd` | ログの場所・読み方・よくある誤読 | トラブル・ログ |
-| 06 | `06-updates-strategy.qmd` | 更新タイミング・復旧・戻し方 | 運用・保守 |
-| 07 | `07-backup-restore.qmd` | バックアップ対象 / 復元手順 / 検証 | 運用・保守 |
-| 08 | `08-access-control-recipes.qmd` | 目的別アクセス制御テンプレ | 連携・アクセス制御 |
-| 09 | `09-common-misconfigurations.qmd` | 典型設定ミス一覧（再発防止） | 連携・アクセス制御 |
-| 10 | `10-faq.qmd` | 頻出 Q&A（短文で解決） | リファレンス |
-| 11 | `11-security-hardening.qmd` | 最小権限・FW・不要機能の切り方 | 連携・アクセス制御 |
-| 12 | `12-networking-basics.qmd` | DNS・ポート・プロキシ・NAT/ブリッジ | ネットワーク・TLS |
-| 13 | `13-certificates-and-tls.qmd` | 証明書・TLS・期限切れ対策 | ネットワーク・TLS |
-| 14 | `14-performance-tuning.qmd` | 遅い/遅延：原因候補と優先度 | 運用・保守 |
-| 15 | `15-resource-sizing.qmd` | メモリ/ストレージ見積り | 運用・保守 |
-| 16 | `16-storage-persistence.qmd` | 永続化：どこに何を置くべきか | 運用・保守 |
-| 17 | `17-startup-and-healthchecks.qmd` | 自動起動・再起動・ヘルスチェック設計 | 監視・障害対応 |
-| 18 | `18-monitoring-and-alerting.qmd` | メトリクス・監視項目・閾値・通知 | 監視・障害対応 |
-| 19 | `19-incident-playbook.qmd` | 障害対応手順書（状況把握→隔離→復旧→再発防止） | 監視・障害対応 |
-| 20 | `20-rollback-procedure.qmd` | 更新失敗時の復帰フロー | 監視・障害対応 |
-| 21 | `21-environment-variables.qmd` | 環境変数一覧・意味・落とし穴 | リファレンス |
-| 22 | `22-sample-configs.qmd` | コピペ設定例（注意書きつき） | リファレンス |
-| 23 | `23-checklists-before-change.qmd` | 変更前チェックリスト | リファレンス |
-| 24 | `24-config-management.qmd` | 設定を壊さない運用（差分・管理・レビュー） | 運用・保守 |
-| 25 | `25-quotas-and-spend-control.qmd` | 費用・上限を意識した運用チェック | 運用・保守 |
-| 26 | `26-automation-scripts.qmd` | 日次・週次の運用タスク自動化 | 運用・保守 |
-| 27 | `27-maintenance-schedule.qmd` | 保守カレンダー例 | 運用・保守 |
-| 28 | `28-edge-cases.qmd` | 特殊ケース（企業 LAN・VPN・プロキシ） | ネットワーク・TLS |
-| 29 | `29-dns-debugging.qmd` | 名前解決が壊れたときの切り分け | ネットワーク・TLS |
-| 30 | `30-compatibility-matrix.qmd` | macOS / QNAP / バージョン差の互換性 | リファレンス |
-| 31 | `31-checklists-after-change.qmd` | 変更後チェックリスト | リファレンス |
-| 32 | `32-template-bug-report.qmd` | 切り分け用のバグ報告フォーマット | リファレンス |
-| 33 | `33-upgrade-notes-styleguide.qmd` | 更新ログ（CHANGELOG）の書き方 | リファレンス |
-| 34 | `34-cloudflare-overview.qmd` | Cloudflare 全体像・製品マップ | Cloudflare 深掘り |
-| 35 | `35-workers-basics.qmd` | Workers ランタイム・バインディングの基本 | Cloudflare 深掘り |
-| 36 | `36-durable-objects.qmd` | 強整合の状態を持つ Durable Objects | Cloudflare 深掘り |
-| 37 | `37-workers-ai.qmd` | Workers AI の活用法（推論・Embedding） | Cloudflare 深掘り |
-| 38 | `38-d1-database.qmd` | サーバーレス SQLite（D1） | Cloudflare 深掘り |
-| 39 | `39-r2-storage.qmd` | S3 互換の R2 オブジェクトストレージ | Cloudflare 深掘り |
-| 40 | `40-kv-and-cache.qmd` | KV と CDN キャッシュの使い分け | Cloudflare 深掘り |
-| 41 | `41-tunnel-and-access.qmd` | Tunnel＋Access で安全に公開 | Cloudflare 深掘り |
-| 42 | `42-dns-and-security.qmd` | DNS のフル活用と WAF | Cloudflare 深掘り |
-| 43 | `43-vectorize-and-ai.qmd` | Vectorize で RAG を構成 | Cloudflare 深掘り |
-| 44 | `44-pro-tips-catalog.qmd` | 裏技カタログ（入口） | 裏技シリーズ |
-| 45 | `45-internals-run-local.qmd` | `run-local` を解剖して挙動を操る | 裏技シリーズ |
-| 46 | `46-custom-gatekeeper.qmd` | 自作 Gatekeeper で外部サービスを拡張 | 裏技シリーズ |
-| 47 | `47-blueprint-crafting.qmd` | Gadget を Blueprint 化・配布 | 裏技シリーズ |
-| 48 | `48-data-mining-wrangler.qmd` | `.wrangler` を直接読んで調査 | 裏技シリーズ |
-| 49 | `49-multi-instance.qmd` | 本番/検証を分離して同時運用 | 裏技シリーズ |
-| 50 | `50-dev-vars-mastery.qmd` | `.dev.vars` を極める | 裏技シリーズ |
-| 51 | `51-headless-automation.qmd` | CLI / cron でヘッドレス運用 | 裏技シリーズ |
-| 52 | `52-debugging-hacks.qmd` | DevTools / tail でデバッグ上級 | 裏技シリーズ |
-| 53 | `53-workerd-runtime.qmd` | workerd ランタイムを素振り | 裏技シリーズ |
-| 54 | `54-chrome-v8.qmd` | What is Chrome V8?（JS エンジン深掘り） | 裏技シリーズ |
+### Cloudflare OS 入門（tutorials）
 
-## 共通ページ・テンプレ（全 Gadget で統一）
+| # | ファイル | 内容 |
+|---|---|---|
+| — | `index.qmd` | Cloudflare OS とは何か、読み進め方 |
+| 1 | `01-macos.qmd` | macOS でのローカル実行と `run-local` の内部 |
+| 2 | `02-qnap.qmd` | QNAP NAS での常時稼働と制約 |
+| 3 | `03-gatekeeper.qmd` | Gatekeeper 連携と承認・監査 |
+| 4 | `04-troubleshoot.qmd` | 起動・ポート・永続化のトラブル対処 |
+
+### 基本セットアップ
+
+| # | ファイル | 内容 |
+|---|---|---|
+| 00 | `00-quickstart.qmd` | 起動まで最短（macOS / QNAP 分岐） |
+| 01 | `01-macos-setup.qmd` | macOS 前提・権限・罠 |
+| 02 | `02-qnap-basics.qmd` | QNAP 前提・永続化・常駐 |
+
+### 連携・アクセス制御
+
+| # | ファイル | 内容 |
+|---|---|---|
+| 03 | `03-gatekeeper-integration.qmd` | Gatekeeper 連携と禁止設定 |
+| 08 | `08-access-control-recipes.qmd` | 目的別アクセス制御レシピ |
+| 09 | `09-common-misconfigurations.qmd` | 典型設定ミス一覧 |
+| 11 | `11-security-hardening.qmd` | 最小権限・FW・不要機能の切り方 |
+
+### ネットワーク・TLS
+
+| # | ファイル | 内容 |
+|---|---|---|
+| 12 | `12-networking-basics.qmd` | DNS・ポート・プロキシ・NAT/ブリッジ |
+| 13 | `13-certificates-and-tls.qmd` | 証明書・TLS・期限切れ対策 |
+| 28 | `28-edge-cases.qmd` | 企業 LAN・VPN・プロキシ |
+| 29 | `29-dns-debugging.qmd` | 名前解決の切り分け |
+
+### トラブル・ログ
+
+| # | ファイル | 内容 |
+|---|---|---|
+| 04 | `04-troubleshoot-guide.qmd` | 症状 → 原因 → 対処 |
+| 05 | `05-logs-cheatsheet.qmd` | ログの場所・読み方 |
+
+### 運用・保守
+
+| # | ファイル | 内容 |
+|---|---|---|
+| 06 | `06-updates-strategy.qmd` | 更新タイミング・復旧 |
+| 07 | `07-backup-restore.qmd` | バックアップと復元 |
+| 14 | `14-performance-tuning.qmd` | 性能チューニング |
+| 15 | `15-resource-sizing.qmd` | リソース見積り |
+| 16 | `16-storage-persistence.qmd` | 永続化の設計 |
+| 24 | `24-config-management.qmd` | 設定管理 |
+| 25 | `25-quotas-and-spend-control.qmd` | クォータと支出 |
+| 26 | `26-automation-scripts.qmd` | 運用タスクの自動化 |
+| 27 | `27-maintenance-schedule.qmd` | 保守カレンダー |
+
+### 障害対応
+
+| # | ファイル | 内容 |
+|---|---|---|
+| 19 | `19-incident-playbook.qmd` | 障害対応手順書 |
+| 20 | `20-rollback-procedure.qmd` | ロールバック手順 |
+
+### リファレンス
+
+| # | ファイル | 内容 |
+|---|---|---|
+| 21 | `21-environment-variables.qmd` | 環境変数一覧 |
+| 22 | `22-sample-configs.qmd` | コピペ設定例 |
+| 23 | `23-checklists-before-change.qmd` | 変更前チェックリスト |
+| 30 | `30-compatibility-matrix.qmd` | 互換性マトリクス |
+| 31 | `31-checklists-after-change.qmd` | 変更後チェックリスト |
+| 32 | `32-template-bug-report.qmd` | バグ報告テンプレート |
+| 33 | `33-upgrade-notes-styleguide.qmd` | 更新ログの書き方 |
+| 10 | `10-faq.qmd` | 頻出 Q&A |
+
+### Cloudflare プラットフォーム
+
+| # | ファイル | 内容 |
+|---|---|---|
+| 34 | `34-cloudflare-overview.qmd` | Cloudflare 全体像 |
+| 35 | `35-workers-basics.qmd` | Workers の基本 |
+| 36 | `36-durable-objects.qmd` | Durable Objects |
+| 37 | `37-workers-ai.qmd` | Workers AI |
+| 38 | `38-d1-database.qmd` | D1 |
+| 39 | `39-r2-storage.qmd` | R2 |
+| 40 | `40-kv-and-cache.qmd` | KV とキャッシュ |
+| 41 | `41-tunnel-and-access.qmd` | Tunnel と Access |
+| 42 | `42-dns-and-security.qmd` | DNS と WAF |
+| 43 | `43-vectorize-and-ai.qmd` | Vectorize と RAG |
+
+### cf CLI 1.0（新規）
+
+| # | ファイル | 内容 |
+|---|---|---|
+| 55 | `55-cf-cli-1.0.qmd` | cf 1.0 の全体像と Wrangler との関係 |
+| 56 | `56-cloudflare-config-ts.qmd` | `cloudflare.config.ts` |
+| 57 | `57-cf-migrate-wrangler.qmd` | Wrangler からの移行 |
+| 58 | `58-cf-build-deploy-ci.qmd` | ビルド・デプロイ・CI |
+| 59 | `59-cf-for-agents.qmd` | コーディングエージェントと cf |
+
+### 裏技シリーズ
+
+| # | ファイル | 内容 |
+|---|---|---|
+| 44 | `44-pro-tips-catalog.qmd` | 裏技カタログ |
+| 45 | `45-internals-run-local.qmd` | `run-local` の解剖 |
+| 46 | `46-custom-gatekeeper.qmd` | 自作 Gatekeeper |
+| 47 | `47-blueprint-crafting.qmd` | Blueprint 化 |
+| 48 | `48-data-mining-wrangler.qmd` | `.wrangler` の直接調査 |
+| 49 | `49-multi-instance.qmd` | 本番 / 検証の分離 |
+| 50 | `50-dev-vars-mastery.qmd` | `.dev.vars` |
+| 51 | `51-headless-automation.qmd` | ヘッドレス運用 |
+| 52 | `52-debugging-hacks.qmd` | デバッグ上級 |
+| 53 | `53-workerd-runtime.qmd` | workerd ランタイム |
+| 54 | `54-chrome-v8.qmd` | Chrome V8 |
+
+## 共通ページ・テンプレート
 
 ```
 ---
@@ -109,94 +218,149 @@ title: ...
 description: ...
 ---
 # ページ名
-- リード文（1〜3行で「誰が/いつ使うか」）
+
+- リード文（1〜3 行で「誰が / いつ使うか」）
 
 ## 目的
 ## 前提条件（必要なもの / バージョン / 権限）
 ## 手順（番号付き）
-## よくある失敗（症状→原因→対処）
+## よくある失敗（症状 → 原因 → 対処）
 ## 確認（動作確認項目）
 ## 次に読む（関連ページへのリンク）
 ```
 
 品質ノウハウ:
-- コマンドは必ずコードブロック（```bash）で、コピペで動く形にする
-- 危険操作は `::: {.callout-warning}`、代替案は `::: {.callout-tip}` で明示
-- 表は Markdown 表で、項目・確認結果が一瞥できる形式にする
-- ページ末尾に必ず「次に読む」で関連 Guide へ導線を張る
+
+- コマンドはコードブロック（` ```bash `）で、コピペできる形にする
+- 危険操作は `::: {.callout-warning}`、補足は `::: {.callout-note}` / `{.callout-tip}` で明示する
+- 表は Markdown 表で、一瞥できる形にする
+- ページ末尾に必ず「次に読む」を置く
+- バージョン依存の主張には「時点」と「検証状態」を添える
 
 ## ナビゲーション（グループ）
 
-- **基本セットアップ**: 00 / 01 / 02
-- **連携・アクセス制御**: 03 / 08 / 09 / 11
-- **ネットワーク・TLS**: 12 / 13 / 28 / 29
-- **トラブル・ログ**: 04 / 05
-- **運用・保守**: 06 / 07 / 14 / 15 / 16 / 24 / 25 / 26 / 27
-- **監視・障害対応**: 17 / 18 / 19 / 20
-- **リファレンス**: 21 / 22 / 23 / 30 / 31 / 32 / 33 / 10
-- **Cloudflare 深掘り**: 34 / 35 / 36 / 37 / 38 / 39 / 40 / 41 / 42 / 43
-- **裏技シリーズ**: 44 / 45 / 46 / 47 / 48 / 49 / 50 / 51 / 52 / 53 / 54
+- **Cloudflare OS 入門**: tutorials/index, 01, 02, 03, 04 ＋ guides 00, 01, 02
+- **連携・アクセス制御**: 03, 08, 09, 11
+- **ネットワーク・TLS**: 12, 13, 28, 29
+- **トラブル・ログ**: 04, 05
+- **運用・保守**: 06, 07, 14, 15, 16, 24, 25, 26, 27
+- **障害対応**: 19, 20
+- **リファレンス**: 21, 22, 23, 30, 31, 32, 33, 10
+- **Cloudflare プラットフォーム**: 34〜43
+- **cf CLI 1.0**: 55〜59
+- **裏技シリーズ**: 44〜54
+
+## Cloudflare OS の運用メモ（sandbox から継承）
+
+### `pnpm run-local` の内部
+
+`pnpm run-local` は `node scripts/run-local.ts` を実行する。大まかな流れ:
+
+1. 依存が未導入ならインストール
+2. `@gadgets/typed-storage` とフロントエンドをビルド
+3. 開発用の Worker 設定（`wrangler.dev.jsonc`、gitignored）を生成
+4. `packages/` 下の `gatekeeper-*` を探索し、service binding を注入
+5. `ADMINS=["admin"]` を挿入
+6. `--serve-frontend-assets` を渡して `wrangler dev` を起動
+
+`http://localhost:8787` で UI が表示される。
+`--use-workers-ai-binding` を使う場合だけ `wrangler login` が必要。
+
+### データの保存場所
+
+- `.wrangler/` に Durable Objects のローカル永続化が置かれる
+- 消すとワークスペース・Gadget がリセットされるため、バックアップ対象にする
+
+### QNAP 運用の制約
+
+- 本番用 workerd デプロイの公式手順は、記事時点では「COMING SOON」
+- QNAP では Container Station の Node コンテナで `pnpm run-local` を常駐させるのが現実解
+- x86_64 前提。ARM（arm64）は未検証
+- LAN 公開でも、既定の username/password と signup の扱いを確認する
+- 外部公開する場合は Cloudflare Tunnel / Access と TLS をセットで設計する
+
+### 認証まわり
+
+- `ADMINS` は JSON 配列（例: `ADMINS=["you@example.com"]`）。`ADMINS="<ID>"` では動かない
+- 既定の `ADMINS=["admin"]` は開発用。外部公開前に自分のアカウントへ置き換える
+- username/password を無効化するなら `DISABLE_PASSWORD_AUTH=true` と
+  `AUTH_GATEKEEPERS=...` をセットで設定する（空だとロックアウト防止のため無視される）
+- `.dev.vars` は gitignored。OAuth の Client ID / Secret をコミットしない
 
 ## デプロイ方式（GitHub Actions Pages）
 
 - `.github/workflows/deploy.yml` が `quarto render` で `_site/` を生成し、
-  `actions/configure-pages` / `upload-pages-artifact` / `deploy-pages` で公開。
-- Pages 設定はソース「GitHub Actions」方式（`build_type=workflow`）。
-- CI に uv は不要（Python 依存ゼロ）のため、`quarto-dev/quarto-actions/setup` のみ。
+  `actions/configure-pages` / `upload-pages-artifact` / `deploy-pages` で公開する
+- Pages 設定はソース「GitHub Actions」方式（`build_type=workflow`）
+- Python 依存は検査スクリプトのみで、ビルドには不要
+- v0.1.0 ではリモートを作らない。v0.2.0 で公開リポジトリと Pages を有効化する
 
 ```bash
-quarto preview    # ローカルプレビュー
-quarto render     # _site/ を生成
+quarto preview        # ローカルプレビュー
+quarto render --clean # _site/ をゼロから生成
+python3 scripts/check-content.py
 ```
 
-## 実装手順
+## ビルド検証ノート
 
-1. DEV-MEMO.md 作成（本ファイル）
-2. サイト骨格一式（`_quarto.yml` / `index.qmd` / styles / images / .gitignore / LICENSE / CI）
-3. guides 00〜10 を作成
-4. guides 11〜23 を作成
-5. `quarto render --clean` でビルド・リンク整合を検証
-6. `git init` → `gh repo create watanabe3tipapa/cfos-showcase --public --source .` → push
-7. Pages 設定（`build_type=workflow`）→ デプロイ確認
-8. README.md 整備、PLAN.md 削除（内容は本ファイルへ統合済み）
+### 2026-12-09（v0.1.0 統合時）
 
-## 実装チェックリスト
-
-- [x] Quarto サイト（LP ＋ guide 55 枚）
-- [x] `_quarto.yml` / styles / favicon
-- [x] `quarto render --clean` で全ページ生成（警告・エラーなし）
-- [x] 内部リンクの整合（相対リンク実ファイル存在を確認）
-- [x] リポジトリ作成 → push → Pages デプロイ成功（全ページ HTTP 200）
-
-## ビルド検証ノート（2026-08-10）
-
-### 検証方法
-
-```bash
-quarto render --clean     # _site を消してゼロからビルド（警告・エラーの有無を確認）
-```
-
-### チェック項目と結果
-
-| # | トピック | 確認結果 |
+| # | 項目 | 結果 |
 |---|---|---|
-| 1 | **クリーンビルドで警告ゼロ** | `quarto render --clean` で index＋guide 55 枚の計 56 ファイルを生成、警告・エラーなし |
-| 2 | **全ページ生成** | `_site/index.html` と `_site/guides/*.html`（55 枚）の存在を確認 |
-| 3 | **内部リンク整合性** | 全 HTML の相対リンク（href/src）を実ファイル存在で検証 → 壊れ 0 件 |
-| 4 | **SCSS テーマ反映** | `styles/custom.scss` は HTML 生成時にコンパイルされ、navbar・リンクに `#f6821f` が反映される |
+| 1 | showcase の履歴を取り込み | 完了 |
+| 2 | sandbox を `tutorials/` に subtree merge | 完了（履歴保持） |
+| 3 | 17 / 18 の削除と参照張り替え | 完了 |
+| 4 | ガイド 55〜59 の追加 | 完了（計 58 本） |
+| 5 | `tutorials/index.qmd` の追加 | 完了 |
+| 6 | `experiments/hello-worker` の追加 | 完了（実機ビルドは未検証） |
+| 7 | `scripts/check-content.py` の追加 | 完了 |
+| 8 | README / DEV-MEMO の更新 | 完了 |
+| 9 | `quarto render --clean` | 下記の実行結果を参照 |
 
-### 発見事項・注意点
+### 2026-08-10（showcase 時点）
 
-- `_site/` は gitignored（デプロイは CI が生成）。
-- `_quarto.yml` の `site-url` は `https://watanabe3tipapa.github.io/cfos-showcase/`。
-- CI は uv 不要（Python 依存ゼロ）のため `quarto-dev/quarto-actions/setup@v2` ＋ `quarto render` に最小化。
+- `quarto render --clean` で index ＋ guide 55 枚を生成、警告・エラーなし
+- 全 HTML の相対リンクを実ファイル存在で検証し、壊れ 0 件
+- SCSS テーマ（Cloudflare オレンジ）の反映を確認
+
+## 公開前に直すこと（v0.2.0 以降）
+
+v0.1.0 は個人用のため、以下は公開版で対応する。
+
+### P0（正確性・安全性）
+
+- [x] `tutorials/01` と `guides/45` の `scripts/run-local.mjs` 表記を現行の `.ts` に合わせる（v0.1.0 で修正）
+- [ ] `ADMINS` の説明を JSON 配列の実例に統一する
+- [ ] `DISABLE_PASSWORD_AUTH` の説明を、`AUTH_GATEKEEPERS` とのセット条件に直す
+- [ ] QNAP の LAN 公開時に、signup と既定認証の危険を明記する
+- [ ] 外部公開は「HTTPS にすれば安全」ではなく、認証・認可・公開範囲まで書く
+- [ ] 未検証の断定（ARM、性能値、本番 workerd デプロイ）を整理する
+- [ ] 各ガイドに「検証状態 / 最終確認日 / 対象バージョン」を追加する
+- [ ] 非公式・商標の表明を README とフッターに明記する（README は対応済み）
+
+### P1（公開品質）
+
+- [ ] 出典リンクを各ガイドに付ける（現状は一部のみ）
+- [ ] 薄いガイドを 2,500〜4,000 文字程度まで加筆する
+- [ ] コードフェンスの言語指定を揃える
+- [ ] OGP、404、検索、パンくず、前後ナビを確認する
+- [ ] Lighthouse / モバイル / リンクチェックを CI に追加する
+- [ ] GitHub Actions の SHA ピン留めを検討する
+
+### P2（継続運用）
+
+- [ ] Cloudflare OS の上流追従を四半期ごとに行う
+- [ ] cf CLI 1.0 の変更（コマンド改名、設定形式）を追う
+- [ ] 事例・ベンチマーク・構成図を追加する
+- [ ] 必要なら英語版を用意する
 
 ## 更新履歴
 
-- 2026-08-10: 初版作成（設計決定・構成・guide 一覧・実装手順を記録）。
-- 2026-08-10: 全 24 guide 実装、`quarto render --clean` ビルド検証（警告・エラーなし、リンク整合 0 件）。
-- 2026-08-10: `gh repo create` で公開、Pages を workflow 方式に設定しデプロイ成功（index＋guide 24 枚を HTTP 200 確認）。
-- 2026-08-10: guide 24〜33 の 10 枚を追加して計 34 枚へ拡充（config 管理 / 費用 / 自動化 / 保守カレンダー / 特殊ケース / DNS / 互換性 / 変更後チェック / バグ報告 / 更新ログ）。
-- 2026-08-10: 「Cloudflare 深掘り」シリーズ guide 34〜43 の 10 枚を追加して計 44 枚へ拡充（全体像 / Workers / DO / Workers AI / D1 / R2 / KV・CDN / Tunnel・Access / DNS・WAF / Vectorize）。
-- 2026-08-10: 「裏技シリーズ」guide 44〜53 の 10 枚を追加して計 54 枚へ拡充（カタログ / run-local 解剖 / 自作 Gatekeeper / Blueprint / データ調査 / マルチインスタンス / dev.vars / ヘッドレス / デバッグ / workerd）。
-- 2026-08-10: guide 54「What is Chrome V8?」を追加して計 55 枚へ拡充（JS エンジン・workerd との関係・isolate / JIT / GC の深掘り）。
+- 2026-08-08: `cfos-sandbox` 初版（Quarto サイト、ガイド 4 本）。
+- 2026-08-10: `cfos-showcase` を 55 ガイドで構築、Pages デプロイ成功。
+- 2026-12-09: `cfos-showcase` を base に `cfos-sandbox` を `tutorials/` へ統合。
+  - 17 / 18 を除外し、参照を張り替え
+  - cf CLI 1.0 のガイド 55〜59 を追加（計 58 本）
+  - `experiments/hello-worker` と `scripts/check-content.py` を追加
+  - README / DEV-MEMO / `_quarto.yml` / index を cf-seedling 向けに更新
+  - v0.1.0（個人用）としてタグ付け

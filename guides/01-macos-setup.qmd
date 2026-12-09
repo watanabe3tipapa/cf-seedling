@@ -2,7 +2,6 @@
 title: "Gadget 01：macOS セットアップ"
 description: "Cloudflare OS を macOS で動かすための前提条件・権限・セットアップの罠を整理"
 ---
-# macOS セットアップ
 
 macOS で Cloudflare OS（`run-local`）を動かすときの前提条件、必要な権限、
 そして最初にハマりがちな罠を詰め込みます。

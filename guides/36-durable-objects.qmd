@@ -2,7 +2,6 @@
 title: "Gadget 36：Durable Objects 深掘り"
 description: "強整合性を持つステートフルな実行ユニット Durable Objects を深掘り"
 ---
-# Durable Objects 深掘り
 
 Cloudflare OS の「ワークスペース・Gadget」を支える Durable Objects（DO）を理解します。
 

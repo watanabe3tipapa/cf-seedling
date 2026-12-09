@@ -1,11 +1,15 @@
 Attribution 4.0 International (CC BY 4.0)
 
-このリポジトリのドキュメント（本文）はクリエイティブ・コモンズ
-表示 4.0 国際（CC BY 4.0）のもとで公開されます。
+このリポジトリのドキュメント（README、DEV-MEMO、guides/、tutorials/、index.qmd などの本文）は、
+クリエイティブ・コモンズ 表示 4.0 国際（CC BY 4.0）のもとで公開されます。
 
 - 日本語サマリー: https://creativecommons.org/licenses/by/4.0/deed.ja
 - ライセンス全文: https://creativecommons.org/licenses/by/4.0/legalcode
 
-備考:
-- コード部分は Apache-2.0（Cloudflare OS 由来の知見を含む場合あり）を尊重します。
-- Cloudflare OS 本体は godoc のまま https://github.com/cloudflare/cloudflare-os に帰属します。
+コードについて:
+
+- `experiments/` 配下のコード、および設定ファイルは Apache License 2.0 とします。
+- Cloudflare OS 本体（https://github.com/cloudflare/cloudflare-os）に由来する知見・コードは、
+  同プロジェクトのライセンスに従います。
+- Cloudflare の名称・ロゴは Cloudflare, Inc. の商標です。本リポジトリは非公式の個人プロジェクトであり、
+  Cloudflare, Inc. とは関係ありません。

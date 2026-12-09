@@ -2,7 +2,6 @@
 title: "Gadget 34：Cloudflare 全体像・製品マップ"
 description: "Cloudflare の主要機能を俯瞰し、「どの機能が何の用途に向くか」をまとめた製品マップ"
 ---
-# Cloudflare 全体像・製品マップ
 
 Cloudflare の機能は多すぎて迷います。ここでは主要機能を「用途別」に俯瞰します。
 

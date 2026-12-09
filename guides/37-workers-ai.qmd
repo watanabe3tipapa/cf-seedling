@@ -2,7 +2,6 @@
 title: "Gadget 37：Workers AI 活用法"
 description: "サーバーレス GPU 推論 Workers AI の使いどころ・料金・Embedding と Vectorize の結合"
 ---
-# Workers AI 活用法
 
 Cloudflare のサーバーレス AI 推論「Workers AI」を、実用的に使い倒す方法です。
 

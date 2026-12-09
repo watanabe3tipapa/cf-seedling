@@ -2,7 +2,6 @@
 title: "Gadget 41：Tunnel と Access で安全に公開"
 description: "ポートを開けずに公開する Zero Trust 指向（Tunnel + Access）"
 ---
-# Tunnel と Access で安全に公開
 
 Cloudflare OS を自宅 NAS から公開するなら、ポートを開けない **Tunnel + Access** が最有力です。
 
@@ -57,7 +56,7 @@ cloudflared tunnel run cfos --url http://localhost:8787
 |---|---|---|
 | `trycloudflare.com` は動くのにナメドでだめ | DNS route 未作成 | `cloudflared tunnel route dns` を実行 |
 | アクセスに無限ループ | Access 設定のセッション問題 | ポリシー対象（ドメイン/パス）を精査 |
-| Tunnel が落ちる | 常駐化していない | 自動起動設定（[17](17-startup-and-healthchecks.qmd)） |
+| Tunnel が落ちる | 常駐化していない | 自動起動設定（launchd / Container Station など） |
 | OAuth が回らない | Tunnel の URL と OAuth URL が不一致 | 完全一致の URL を登録（[03](03-gatekeeper-integration.qmd)） |
 
 ## 確認
@@ -70,4 +69,4 @@ cloudflared tunnel run cfos --url http://localhost:8787
 
 - TLS / 証明書 → [13-certificates-and-tls](13-certificates-and-tls.qmd)
 - セキュリティ強化 → [11-security-hardening](11-security-hardening.qmd)
-- 監視 → [18-monitoring-and-alerting](18-monitoring-and-alerting.qmd)
+- 監視 → [19-incident-playbook](19-incident-playbook.qmd)

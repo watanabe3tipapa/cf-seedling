@@ -2,7 +2,6 @@
 title: "Gadget 03：Gatekeeper 連携"
 description: "外部サービス（GitHub / Google 等）との連携設定と“やってはいけない設定”まとめ"
 ---
-# Gatekeeper 連携
 
 Gatekeeper は外部サービスとの接続を中継する「ドライバ」です。
 正しく連携する手順と、ついついやってしまいがちな“やってはいけない設定”をまとめます。

@@ -2,7 +2,6 @@
 title: "Gadget 28：特殊ケース"
 description: "ネットワーク制限・企業LAN・VPNなど、想定外の環境で Cloudflare OS を使う場合"
 ---
-# 特殊ケース
 
 普通と違うネットワーク・環境（企業 LAN、VPN、プロキシ配下）での注意点と対策です。
 

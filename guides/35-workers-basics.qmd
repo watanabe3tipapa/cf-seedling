@@ -2,7 +2,6 @@
 title: "Gadget 35：Workers 基礎"
 description: "Cloudflare Workers のランタイム・バインディング・デプロイの基本を深掘り"
 ---
-# Workers 基礎
 
 Cloudflare OS を含む「Workers アプリ」を理解するための土台です。
 

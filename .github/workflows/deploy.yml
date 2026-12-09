@@ -1,4 +1,4 @@
-name: Build and Deploy to GitHub Pages
+name: Build and Deploy cf-seedling to GitHub Pages
 
 on:
   push:
@@ -21,11 +21,14 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v5
 
+      - name: Check content
+        run: python3 scripts/check-content.py
+
       - name: Install Quarto
         uses: quarto-dev/quarto-actions/setup@v2
 
       - name: Render Quarto site
-        run: quarto render
+        run: quarto render --clean
 
       - name: Setup Pages
         uses: actions/configure-pages@v6

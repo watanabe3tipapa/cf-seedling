@@ -1,130 +1,185 @@
-# cfos-showcase
+# cf-seedling
 
-**Cloudflare OS を自分のデバイス（macOS / QNAP NAS）で運用するための
-Gadget（活用ガイド）詰め合わせサイト**
+**Cloudflare の使い方は、覚えるものではなく、付き合いながら育てるもの。**
 
-![Pages](https://img.shields.io/github/deployments/watanabe3tipapa/cfos-showcase/github-pages?label=GitHub%20Pages&logo=github)
-![Quarto](https://img.shields.io/badge/Quarto-1.9%2B-F6821F)
-![License](https://img.shields.io/badge/license-CC%20BY%204.0-lightgrey)
+cf-seedling は、Cloudflare OS と Cloudflare プラットフォームの「使い方」「自分なりの付き合い方」を、
+実践ガイドと実験環境として育てていく個人の知識ベースです。
+公式ドキュメントの写経ではなく、実際に動かしたときに何が起きたかを残すことを大切にしています。
 
-概要
+[![License: CC BY 4.0](https://img.shields.io/badge/License-CC%20BY%204.0-lightgrey.svg)](LICENSE)
+[![Quarto](https://img.shields.io/badge/Quarto-1.9%2B-F6821F.svg)](https://quarto.org/)
+[![Cloudflare CLI](https://img.shields.io/badge/Cloudflare%20CLI-1.0-F38020.svg)](https://developers.cloudflare.com/cf/)
+[![Version](https://img.shields.io/badge/version-v0.1.0-blue.svg)](#開発保守状態)
 
-このリポジトリは Quarto（type: website）製の静的サイトで、"1 ページ = 1 トピック" 形式の Gadget（活用ガイド）を集めた公開サイトを構成します。現在 55 枚のガイドを想定した構成で、macOS や QNAP NAS 上で Cloudflare OS を運用・トラブルシュート・保守するための実践メモをまとめています。
+> 本リポジトリは個人の学習・検証記録です。Cloudflare, Inc. とは関係ありません。
 
-- 公開サイト: https://watanabe3tipapa.github.io/cfos-showcase/
-- 元ネタ: cfos-sandbox（ガイド 4 本の Quarto サイト）
+---
 
-主な特徴
+## 概要
 
-- 1 トピック = 1 ページで、必要な情報だけを素早く参照可能
-- 各ページは目的 / 前提条件 / 手順 / よくある失敗 / 確認 / 次に読む のテンプレで統一
-- トラブル対応は「症状 → 原因 → 対処」で整理し、検索しやすく分類
-- guides/*.qmd を追加するだけでページが増える構成
+cf-seedling は、Quarto（`type: website`）で作られた静的サイトと、そのサイトを支える
+実践ガイド・実験プロジェクトの集合です。1 トピック 1 ページの Gadget（実践ガイド）と、
+Cloudflare OS を一通り動かすための入門チュートリアルを同居させています。
 
-目次
+現在の構成:
 
-- 構成
-- 全部の Read 順（おすすめルート）
-- ローカルで動かす
-- GitHub Pages への公開
-- 新しい Gadget を追加する
-- ディレクトリ構成
-- ライセンス
+- **Cloudflare OS 入門**: macOS / QNAP で起動し、Gatekeeper と連携し、トラブルに対処するまで
+- **Gadget 58 本**: セットアップ、運用、障害対応、Cloudflare プラットフォーム、cf CLI 1.0、裏技
+- **experiments/**: cf CLI 1.0 で動かす最小の Worker
+- **scripts/**: リンク・frontmatter・画像 alt などのコンテンツ検査
 
-構成
+## コンセプト（なぜ Seedling か）
 
-- Quarto（`type: website`）で構築された静的サイト
-- 1 ページ = 1 トピック（Gadget）で構成
+Seedling は「苗木」です。苗木は、植えた瞬間に完成するものではなく、水をやり、日照を見て、
+ときには植え替えながら育ちます。Cloudflare の使い方も同じで、一度覚えたコマンドや設定は、
+アップデートや前提の変化で少しずつ変わっていきます。
 
-主なファイル・役割（README より）
+このリポジトリは、完成した教科書ではなく、**育てている途中の記録**を公開する場所です。
+「公式にはこう書いてある」「実際にはこうだった」「自分はこう付き合うことにした」を
+分けて残すことで、あとから読み返した自分と、同じところでつまずく誰かの役に立てます。
 
-- LP: `index.qmd`（ヒーロー画像＋全 Gadget 一覧）
-- Gadget: `guides/*.qmd`（00〜53）
-- サイト設定: `_quarto.yml`
-- スタイル: `styles/custom.scss`
-- 画像: `images/`
-- 自動デプロイ設定: `.github/workflows/deploy.yml`
-- 開発メモ: `DEV-MEMO.md`
+## 主な特徴
 
-カテゴリ例（README 掲載のグループ）
+- **1 トピック 1 ページ** の Gadget 形式で、知りたいことだけを最短で読める
+- **症状 → 原因 → 対処** でトラブル対応を整理し、検索しやすく分類
+- 共通テンプレート（目的 / 前提条件 / 手順 / よくある失敗 / 確認 / 次に読む）で品質を揃える
+- Cloudflare OS と cf CLI 1.0 を **別系統として扱い**、混同しない方針を明記
+- ガイドの知見を `experiments/` の実プロジェクトで試せる
+- 内部リンク・frontmatter・画像 alt を検査するスクリプトを同梱
 
-- 基本セットアップ: quickstart / macOS / QNAP
-- 連携・アクセス制御: Gatekeeper / ACL / ミス集 / セキュリティ
-- ネットワーク・TLS: ネットワーク基礎 / 証明書 / DNS など
-- トラブル・ログ: troubleshoot / logs
-- 運用・保守: 更新 / バックアップ / 性能 / 永続化 / 自動化 など
-- 監視・障害: 自動起動 / 監視 / 障害対応 / ロールバック
-- リファレンス: env / config 集 / チェックリスト / FAQ
-- Cloudflare 深掘り: Workers / Durable Objects / D1 / R2 / KV・CDN / Tunnel・Access / DNS・WAF など
-- 裏技シリーズ（ギーク向け）: run-local 解剖 / デバッグ / workerd / Chrome V8 など
+## 前提条件
 
-全部の Read 順（おすすめルート）
+| ツール | 必要バージョン | 確認コマンド |
+|---|---:|---|
+| Quarto | >= 1.9 | `quarto --version` |
+| Python | >= 3.9（検査スクリプト用） | `python3 --version` |
+| Git | 任意（履歴・公開時） | `git --version` |
+| Node.js | 22 LTS 以上（実験環境用） | `node --version` |
+| cf | 1.0 系（実験環境用） | `cf --version` |
 
-（README に掲載されている推奨ルート）
+macOS では `brew install quarto python git node` で主要なツールを導入できます。
+Node.js はバージョン管理ツール（nvm / mise など）の利用を推奨します。
 
-- 今日中に起動する: 00-quickstart
-  - https://watanabe3tipapa.github.io/cfos-showcase/guides/00-quickstart.html
-- 何かハマったら: 04-troubleshoot-guide
-  - https://watanabe3tipapa.github.io/cfos-showcase/guides/04-troubleshoot-guide.html
-- 壊しても戻せるように: 07-backup-restore
-  - https://watanabe3tipapa.github.io/cfos-showcase/guides/07-backup-restore.html
-- Cloudflare 機能を知りたい: 34-cloudflare-overview
-  - https://watanabe3tipapa.github.io/cfos-showcase/guides/34-cloudflare-overview.html
-- もっと使い倒したい（ギーク向け）: 44-pro-tips-catalog
-  - https://watanabe3tipapa.github.io/cfos-showcase/guides/44-pro-tips-catalog.html
+## 開始手順（確認できる事実のみ）
 
-ローカルで動かす
-
-編集・ビルドには Quarto のみで動作します。README に記載のコマンド:
+1. リポジトリを取得:
 
 ```bash
-quarto preview   # ローカルプレビュー（http://localhost:8080 など）
-quarto render    # _site/ を生成
+git clone https://github.com/watanabe3tipapa/cf-seedling.git
+cd cf-seedling
 ```
 
-ビルド検証（リリース前に）
+2. コンテンツを検査:
 
 ```bash
-quarto render --clean   # 警告・エラーなし＋内部リンク整合を確認
+python3 scripts/check-content.py
 ```
 
-GitHub Pages への公開
+3. サイトをレンダリング:
 
-- `.github/workflows/deploy.yml` が `quarto render` で `_site/` を生成し、GitHub Pages へデプロイするワークフローを使用しています。
-- Pages の公開方式は「GitHub Actions」ベースです。
-- README には CI 構成で `quarto-actions/setup` を使う最小構成である旨が記載されています。
+```bash
+quarto render --clean
+```
 
-新しい Gadget を追加する
+出力先は `_site/` です。ローカルで確認する場合はプレビューを使います。
 
-README にある手順（要点）:
+```bash
+quarto preview
+```
 
-1. `guides/` に `NN-topic.qmd` を追加（テンプレに沿って作成）
-2. サイドバーに追加: `_quarto.yml` の `website.sidebar.contents` を更新
-3. 一覧に追加: `index.qmd` の該当グループ表を更新
-4. 件数を更新: README / DEV-MEMO.md の「55 枚」表記を反映
-5. `quarto render --clean` で検証 → push → CI が自動デプロイ
+4. 実験プロジェクトを動かす（任意）:
 
-詳細な記録は `DEV-MEMO.md` にある旨が README に記載されています。
+```bash
+cd experiments/hello-worker
+pnpm install
+pnpm dev
+```
 
-ディレクトリ構成（README に記載の例）
+## リポジトリ構成
 
 ```
-cfos-showcase/
+cf-seedling/
 ├── _quarto.yml                  # サイト設定（ナビ・テーマ・リソース）
 ├── index.qmd                    # LP（ヒーロー＋全 Gadget 一覧）
-├── guides/                      # Gadget 本体（00〜53）
-├── styles/custom.scss           # Cloudflare オレンジのブランドテーマ
-├── images/                      # favicon / hero 画像
-├── .github/workflows/deploy.yml # GitHub Pages へ自動デプロイ
+├── tutorials/                   # Cloudflare OS 入門（4 本）
+│   ├── index.qmd
+│   ├── 01-macos.qmd
+│   ├── 02-qnap.qmd
+│   ├── 03-gatekeeper.qmd
+│   └── 04-troubleshoot.qmd
+├── guides/                      # Gadget 本体（58 本、00〜59）
+├── experiments/                 # cf CLI 1.0 の実験プロジェクト
+│   └── hello-worker/
+├── scripts/                     # コンテンツ検査
+│   └── check-content.py
+├── styles/custom.scss           # Cloudflare オレンジのテーマ
+├── images/                      # favicon / hero
+├── .github/workflows/deploy.yml # GitHub Pages デプロイ
 ├── README.md
-└── DEV-MEMO.md                  # 設計・実装記録
+├── DEV-MEMO.md                  # 設計・実装・検証の記録
+└── LICENSE
 ```
 
-ライセンス
+`guides/` の番号には欠番（17 / 18）があります。これは統合時に除外したガイドの番号を
+再利用しないための意図的な欠番です。
 
-- 本文: CC BY 4.0（`LICENSE` を参照）
-- コード部分: Apache-2.0（README に記載）
+## ドキュメントと学習順序
 
-補足
+まずは次の順で読むと、全体像をつかみやすいです。
 
-- 本 README はリポジトリ内の既存 README の内容を整理・再構成したものです。実際のガイド本文（guides/*.qmd）や開発メモはリポジトリ内の該当ファイルを参照してください。
+1. [Cloudflare OS 入門](tutorials/index.qmd) — Cloudflare OS とは何か
+2. [入門 1：macOS で動かす](tutorials/01-macos.qmd) — ローカル実行の最短手順
+3. [入門 2：QNAP NAS で運用](tutorials/02-qnap.qmd) — 常時稼働の現実的な構成
+4. [入門 3：Gatekeeper 連携](tutorials/03-gatekeeper.qmd) — 外部サービス接続
+5. [入門 4：トラブルシューティング](tutorials/04-troubleshoot.qmd) — つまずき対処
+
+目的別の入口:
+
+- 今日中に起動する → [Gadget 00：クイックスタート](guides/00-quickstart.qmd)
+- 壊しても戻せるようにする → [Gadget 07：バックアップと復元](guides/07-backup-restore.qmd)
+- Cloudflare 全体を知る → [Gadget 34：Cloudflare 概観](guides/34-cloudflare-overview.qmd)
+- cf CLI 1.0 を使う → [Gadget 55：cf CLI 1.0 概要](guides/55-cf-cli-1.0.qmd)
+- もっと使い倒す → [Gadget 44：裏技カタログ](guides/44-pro-tips-catalog.qmd)
+
+## 実験環境
+
+`experiments/hello-worker/` は、cf CLI 1.0 の `cloudflare.config.ts` と
+Vite プラグインの最小構成を確認するための Worker です。
+
+```bash
+cd experiments/hello-worker
+pnpm install
+pnpm dev                  # cf dev
+pnpm build                # cf build
+pnpm exec cf deploy --dry-run
+pnpm deploy               # cf deploy（要 cf auth login）
+```
+
+**Cloudflare OS 本体には `cf migrate` を適用しません。** Cloudflare OS は
+Wrangler + `pnpm run-local` のまま運用し、cf 1.0 は自前の Worker 実験でのみ使います。
+理由と判断基準は [Gadget 55](guides/55-cf-cli-1.0.qmd) にまとめています。
+
+## 開発メモ
+
+設計決定、実装手順、ビルド検証の記録は [DEV-MEMO.md](DEV-MEMO.md) にあります。
+サイトを更新するときは、次の流れを推奨します。
+
+1. `guides/` または `tutorials/` を編集
+2. `python3 scripts/check-content.py`
+3. `quarto render --clean`
+4. 必要に応じて `_quarto.yml` のサイドバーと `index.qmd` の一覧を更新
+5. コミット
+
+## ライセンス
+
+- 本文（ドキュメント）: [CC BY 4.0](LICENSE)
+- コード（`experiments/` など）: Apache-2.0
+- Cloudflare OS 本体: [cloudflare/cloudflare-os](https://github.com/cloudflare/cloudflare-os) のライセンスに従います
+
+## 開発・保守状態
+
+- バージョン: **v0.1.0（個人用）**
+- 公開状況: ローカル知識ベースとして整備中。公開版は v0.2.0 以降で準備
+- 最終更新: 2026-12-09
+- Cloudflare OS は更新が速いため、ガイドの内容は執筆時点の情報です
+- 仕様確認は必ず公式ドキュメントと上流リポジトリを優先してください

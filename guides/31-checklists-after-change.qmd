@@ -2,7 +2,6 @@
 title: "Gadget 31：変更後チェックリスト"
 description: "変更・更新を適用した後、必ず通す確認リスト"
 ---
-# 変更後チェックリスト
 
 変更を適用した後に「大丈夫か」を漏れなく確認します。
 
@@ -29,7 +28,7 @@ description: "変更・更新を適用した後、必ず通す確認リスト"
 - [ ] ログインできる（[00](00-quickstart.qmd)）
 - [ ] 既存ワークスペース / Gadget が表示される
 - [ ] Gatekeeper 連携が `connected`（[03](03-gatekeeper-integration.qmd)）
-- [ ] ヘルスチェックが通る（[17](17-startup-and-healthchecks.qmd)）
+- [ ] ヘルスチェックが通る
 
 ### C. ログ・リソース
 

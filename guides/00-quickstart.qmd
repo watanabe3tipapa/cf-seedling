@@ -2,7 +2,6 @@
 title: "Gadget 00：クイックスタート"
 description: "Cloudflare OS を macOS または QNAP NAS で「今日中に」起動するための最短手順"
 ---
-# クイックスタート
 
 Cloudflare OS を自分のデバイスで初めて起動するための最短ルートです。
 「開発して試す」なら **macOS**、「常時稼働させたい」なら **QNAP NAS** を選んでください。

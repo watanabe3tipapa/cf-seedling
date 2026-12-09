@@ -2,7 +2,6 @@
 title: "Gadget 52：デバッグ上級"
 description: "wrangler tail・DevTools・ログ分析で Cloudflare OS の不具合を深堀りする"
 ---
-# デバッグ上級
 
 「標準のログ」では足りないときに使う、開発者向けの深掘りデバッグです。
 

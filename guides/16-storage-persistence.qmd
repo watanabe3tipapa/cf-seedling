@@ -2,7 +2,6 @@
 title: "Gadget 16：永続化設計"
 description: "どこに何を置くべきか、コンテナ再作成や再起動でもデータを守る永続化設計"
 ---
-# 永続化設計
 
 「コンテナを作り直しても、NAS を再起動しても、データが残る」ための設計です。
 
@@ -75,4 +74,4 @@ docker run -d --name cfos \
 
 - バックアップ → [07-backup-restore](07-backup-restore.qmd)
 - NAS 前提 → [02-qnap-basics](02-qnap-basics.qmd)
-- 自動起動 → [17-startup-and-healthchecks](17-startup-and-healthchecks.qmd)
+- 自動起動（launchd / Container Station など）

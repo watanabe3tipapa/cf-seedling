@@ -2,7 +2,6 @@
 title: "Gadget 45：run-local を解剖する"
 description: "pnpm run-local が実際に何をしているのか。内部構造を分解して挙動を操る"
 ---
-# run-local を解剖する
 
 `pnpm run-local` の「中身」を分解して、何が起きているかを完全に把握します。
 
@@ -18,20 +17,24 @@ description: "pnpm run-local が実際に何をしているのか。内部構造
 
 ## 実体
 
-`pnpm run-local` は `node scripts/run-local.mjs` を実行しています。
+`pnpm run-local` は `node scripts/run-local.ts` を実行します。
+現在の実装では、依存の導入、`@gadgets/typed-storage` とフロントエンドのビルド、
+開発用設定の生成を経て、`scripts/run-dev-server.ts --serve-frontend-assets` を起動します。
 
 ### 内部でやっていること（5 段階）
 
-1. **開発用ワーカー構成を自動生成**
+1. **依存導入と必要物のビルド**
+   - 依存が未導入ならインストール
+   - `@gadgets/typed-storage` と `workshop-frontend` をビルド
+2. **開発用ワーカー構成を自動生成**
    - `wrangler.dev.jsonc`（gitignored）をルート・各 gatekeeper・`workshop-backend` に書き出す
-2. **Gatekeeper を全数サービスバインディング**
+3. **Gatekeeper を全数サービスバインディング**
    - `packages/` 下の `gatekeeper-*` を読み取り、それぞれを `service` として backend に接続
    - 例: `GATEKEEPER_GITHUB`
-3. **backend に `ADMINS=["admin"]` を挿入**
+4. **backend に `ADMINS=["admin"]` を挿入**
    - ローカルで admin 機能を試すための用意
-4. **フロント資産の配信設定**
+5. **フロント資産を配信して `wrangler dev` を起動**
    - `--serve-frontend-assets` により `workshop-frontend/dist` を backend が配信
-5. **`wrangler dev` をマルチコンフィグで同時起動**
    - ルート Router・backend・各 Gatekeeper の `wrangler.dev.jsonc` を `-c` で複数指定し、
      単一ランタイム（workerd）でまとめて起動
 

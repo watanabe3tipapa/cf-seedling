@@ -2,7 +2,6 @@
 title: "Gadget 06：更新戦略"
 description: "Cloudflare OS を更新するタイミング・戻し方・失敗時の復旧方法の戦略"
 ---
-# 更新戦略（Updates Strategy）
 
 「いつ更新し、どのように戻せるようにし、失敗したらどう復旧するか」を
 決めておくためのページです。

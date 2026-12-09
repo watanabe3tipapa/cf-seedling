@@ -2,7 +2,6 @@
 title: "Gadget 47：Blueprint 自作・配布"
 description: "自分の Gadget をコードごと再利用可能なテンプレート（Blueprint）にする"
 ---
-# Blueprint 自作・配布
 
 作った Gadget を「コードごと」テンプレート化して、再利用・共有します。
 

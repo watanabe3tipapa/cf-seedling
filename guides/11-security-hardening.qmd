@@ -2,7 +2,6 @@
 title: "Gadget 11：セキュリティ強化"
 description: "最小権限・ファイアウォール・不要機能の切り方による Cloudflare OS のセキュリティ強化"
 ---
-# セキュリティ強化
 
 「外部に晒しても大丈夫な状態」にするための最小権限・ファイアウォール・
 不要機能の切り方をまとめます。
@@ -49,7 +48,7 @@ ADMINS="<あなただけのID>"
 ### 4. 監査ログと通知
 
 - アクセスログを保存（[05-logs-cheatsheet](05-logs-cheatsheet.qmd)）
-- 異常検知を通知（[18-monitoring-and-alerting](18-monitoring-and-alerting.qmd)）
+- 異常検知をログに残す（[05](05-logs-cheatsheet.qmd)）
 
 ::: {.callout-warning title="外部公開の最低条件"}
 OAuth を外部公開するなら **HTTPS 必須**です。
@@ -78,4 +77,4 @@ http のまま公開すると認証連携もまず動きません
 
 - ネットワーク構成 → [12-networking-basics](12-networking-basics.qmd)
 - TLS / 証明書 → [13-certificates-and-tls](13-certificates-and-tls.qmd)
-- 監視・通知 → [18-monitoring-and-alerting](18-monitoring-and-alerting.qmd)
+- 監視・通知 → [19-incident-playbook](19-incident-playbook.qmd)

@@ -2,7 +2,6 @@
 title: "Gadget 19：障害対応手順書"
 description: "状況把握 → 隔離 → 復旧 → 再発防止の順に動くための障害対応プレイブック"
 ---
-# 障害対応手順書（Incident Playbook）
 
 パニックにならないための手順書です。**状況把握 → 隔離 → 復旧 → 再発防止**の順に動きます。
 
@@ -13,7 +12,7 @@ description: "状況把握 → 隔離 → 復旧 → 再発防止の順に動く
 
 ## 前提条件
 
-- 監視が動いている（[18-monitoring-and-alerting](18-monitoring-and-alerting.qmd)）
+- 監視が動いている
 - バックアップが存在する（[07-backup-restore](07-backup-restore.qmd)）
 
 ## 手順（プレイブック）
@@ -46,7 +45,7 @@ pkill -f run-local
 cd cloudflare-os && pnpm run-local &
 ```
 
-復旧後、ヘルステスト（[17](17-startup-and-healthchecks.qmd)）を通過させる。
+復旧後、ヘルステストを通過させる。
 
 ### 4. 再発防止
 
@@ -82,5 +81,5 @@ cd cloudflare-os && pnpm run-local &
 ## 次に読む
 
 - 戻し方 → [20-rollback-procedure](20-rollback-procedure.qmd)
-- 監視 → [18-monitoring-and-alerting](18-monitoring-and-alerting.qmd)
+- 監視 → [05-logs-cheatsheet](05-logs-cheatsheet.qmd)
 - ミス一覧 → [09-common-misconfigurations](09-common-misconfigurations.qmd)

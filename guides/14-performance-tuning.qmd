@@ -2,7 +2,6 @@
 title: "Gadget 14：パフォーマンスチューニング"
 description: "遅い・重い・遅延が大きいときの原因候補と優先度を整理"
 ---
-# パフォーマンスチューニング
 
 「遅い」「重い」の切り分けと優先度です。
 
@@ -80,5 +79,5 @@ time curl -s -o /dev/null http://localhost:8787   # 応答時間
 ## 次に読む
 
 - リソース見積り → [15-resource-sizing](15-resource-sizing.qmd)
-- 常駐設計 → [17-startup-and-healthchecks](17-startup-and-healthchecks.qmd)
+- 常駐設計 → [02-qnap-basics](02-qnap-basics.qmd)
 - ログ → [05-logs-cheatsheet](05-logs-cheatsheet.qmd)

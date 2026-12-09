@@ -2,30 +2,48 @@ project:
   type: website
   render:
     - index.qmd
+    - tutorials/*.qmd
     - guides/*.qmd
 
-title: "Cloudflare OS Gadget Showcase"
-description: "Cloudflare OS を自分のデバイスで運用するための Gadget（運用ガイド）詰め合わせ"
-site-url: https://watanabe3tipapa.github.io/cfos-showcase/
+title: "Cloudflare Seedling"
+description: "Cloudflare OS と Cloudflare プラットフォームの「使い方」「自分なりの付き合い方」を育てる知識ベース＋実装環境"
+site-url: https://watanabe3tipapa.github.io/cf-seedling/
 
 website:
-  title: "Cloudflare OS Gadget Showcase"
+  title: "cf-seedling"
   favicon: images/favicon.svg
+  repo-url: https://github.com/watanabe3tipapa/cf-seedling
+  repo-actions: [source]
+  repo-branch: main
+  page-navigation: true
+  search: true
   page-footer:
-    left: "CC BY 4.0 — cfos-showcase"
-    right: "Quarto × Cloudflare OS"
+    left: "CC BY 4.0 — cf-seedling"
+    center: "非公式の個人プロジェクトです。Cloudflare, Inc. とは関係ありません。"
+    right: "Quarto × Cloudflare OS / cf CLI 1.0"
   navbar:
-    title: "cfos-showcase"
+    title: "cf-seedling"
     left:
       - text: "ホーム"
         file: index.qmd
+      - text: "Cloudflare OS 入門"
+        file: tutorials/index.qmd
+      - text: "cf CLI 1.0"
+        file: guides/55-cf-cli-1.0.qmd
     right:
       - text: "GitHub"
-        href: https://github.com/watanabe3tipapa/cfos-showcase
+        href: https://github.com/watanabe3tipapa/cf-seedling
   sidebar:
     style: "docked"
-    title: "Gadget 一覧"
+    title: "目次"
     contents:
+      - section: "Cloudflare OS 入門"
+        contents:
+          - tutorials/index.qmd
+          - tutorials/01-macos.qmd
+          - tutorials/02-qnap.qmd
+          - tutorials/03-gatekeeper.qmd
+          - tutorials/04-troubleshoot.qmd
       - section: "基本セットアップ"
         contents:
           - guides/00-quickstart.qmd
@@ -58,10 +76,8 @@ website:
           - guides/25-quotas-and-spend-control.qmd
           - guides/26-automation-scripts.qmd
           - guides/27-maintenance-schedule.qmd
-      - section: "監視・障害対応"
+      - section: "障害対応"
         contents:
-          - guides/17-startup-and-healthchecks.qmd
-          - guides/18-monitoring-and-alerting.qmd
           - guides/19-incident-playbook.qmd
           - guides/20-rollback-procedure.qmd
       - section: "リファレンス"
@@ -74,7 +90,7 @@ website:
           - guides/32-template-bug-report.qmd
           - guides/33-upgrade-notes-styleguide.qmd
           - guides/10-faq.qmd
-      - section: "Cloudflare 深掘り"
+      - section: "Cloudflare プラットフォーム"
         contents:
           - guides/34-cloudflare-overview.qmd
           - guides/35-workers-basics.qmd
@@ -86,6 +102,13 @@ website:
           - guides/41-tunnel-and-access.qmd
           - guides/42-dns-and-security.qmd
           - guides/43-vectorize-and-ai.qmd
+      - section: "cf CLI 1.0"
+        contents:
+          - guides/55-cf-cli-1.0.qmd
+          - guides/56-cloudflare-config-ts.qmd
+          - guides/57-cf-migrate-wrangler.qmd
+          - guides/58-cf-build-deploy-ci.qmd
+          - guides/59-cf-for-agents.qmd
       - section: "裏技シリーズ"
         contents:
           - guides/44-pro-tips-catalog.qmd
@@ -102,11 +125,14 @@ website:
 
 format:
   html:
+    lang: ja
     theme:
       - cosmo
       - styles/custom.scss
     toc: true
+    toc-depth: 3
     code-copy: true
+    code-overflow: wrap
     smooth-scroll: true
 
 resources:

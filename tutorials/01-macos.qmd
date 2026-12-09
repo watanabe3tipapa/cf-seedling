@@ -1,8 +1,7 @@
 ---
-title: "ガイド1：macOS で動かす"
+title: "入門 1：macOS で動かす"
 description: "Cloudflare OS を macOS でローカル実行する最短手順と、pnpm run-local の内部解説"
 ---
-# mac で動かす（TypeA）
 
 開発して試すのに最適なのは **macOS でのローカル実行**です。
 このページでは検証用の最短手順と「一体何が起きているのか」を解説します。
@@ -39,19 +38,23 @@ Starting: wrangler dev [...]
 
 ## `pnpm run-local` は何をしているのか（内部解説）
 
-`pnpm run-local` は、実際には `node scripts/run-local.mjs` を走らせています。
+`pnpm run-local` は、実際には `node scripts/run-local.ts` を走らせています。
+現在の実装では、依存の導入、`@gadgets/typed-storage` とフロントエンドのビルド、
+開発用設定の生成を経て、`scripts/run-dev-server.ts --serve-frontend-assets` を起動します。
 その内部で何が起こるかを順に追います:
 
-1. **開発用ワーカー構成を自動生成**
+1. **依存導入と必要物のビルド**
+   - 依存が未導入ならインストール
+   - `@gadgets/typed-storage` と `workshop-frontend` をビルド
+2. **開発用ワーカー構成を自動生成**
    - `wrangler.dev.jsonc`（gitignored）をルート・各 gatekeeper・`workshop-backend` に書き出す。
-2. **Gatekeeper を全数サービスバインディング**
+3. **Gatekeeper を全数サービスバインディング**
    - `packages/` 下の `gatekeeper-*` フォルダを読み取って、それぞれを
      `service` バインディングとして backend に接続（例: `GATEKEEPER_GITHUB`）。
-3. **backend に `ADMINS=["admin"]` を挿入**
+4. **backend に `ADMINS=["admin"]` を挿入**
    - ローカルで admin 機能を試すための用意です。
-4. **フロント資産の配信設定**
+5. **フロント資産を配信して `wrangler dev` を起動**
    - `--serve-frontend-assets` を渡し、`workshop-frontend/dist` をバックエンドがそのまま配信。
-5. **`wrangler dev` をマルチコンフィグで同時起動**
    - ルートRouter・バックエンド・各Gatekeeperの `wrangler.dev.jsonc` を複数指定して
      単一ランタイム（workerd）内でまとめて起動します。
 
@@ -91,5 +94,5 @@ pnpm dev-client   # フロントを Vite で起動  → http://localhost:3000
 
 ## 次のステップ
 
-ローカルで動いたら、次は外部サービス連携（[ガイド3：Gatekeeper](03-gatekeeper.qmd)）、
-そして常時稼働（[ガイド2：QNAP NAS](02-qnap.qmd)）へ進みましょう。
+ローカルで動いたら、次は外部サービス連携（[入門 3：Gatekeeper](03-gatekeeper.qmd)）、
+そして常時稼働（[入門 2：QNAP NAS](02-qnap.qmd)）へ進みましょう。

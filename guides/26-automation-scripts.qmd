@@ -2,7 +2,6 @@
 title: "Gadget 26：運用の自動化"
 description: "日次・週次の運用タスクをスクリプト化して、忘れず・速く・再現性よくする"
 ---
-# 運用の自動化
 
 繰り返しの運用タスクを自動化し、「忘れない・速い・同じ結果」を手に入れます。
 
@@ -63,4 +62,4 @@ description: "日次・週次の運用タスクをスクリプト化して、忘
 
 - 保守カレンダー → [27-maintenance-schedule](27-maintenance-schedule.qmd)
 - コピペスクリプト → [22-sample-configs](22-sample-configs.qmd)
-- 監視 → [18-monitoring-and-alerting](18-monitoring-and-alerting.qmd)
+- 監視 → [19-incident-playbook](19-incident-playbook.qmd)

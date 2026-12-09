@@ -1,0 +1,107 @@
+---
+title: "Gadget 59：コーディングエージェントと cf"
+description: "cf 1.0 をコーディングエージェントに安全に使わせるためのコマンド探索、JSON 出力、dry-run、権限と禁止事項を整理する"
+---
+
+cf 1.0 は「人間にもエージェントにも使いやすい CLI」として設計されています。
+API コマンドは JSON を stdout に出し、プロンプトや進捗は stderr に出すため、
+エージェントが結果を解析しやすいのが特徴です。
+
+一方で、破壊的操作や課金・権限に関わる操作もあるため、
+**何を許し、何を禁止するか** を先に決めておく必要があります。
+
+## 目的
+
+- エージェントに cf のコマンドを探させる・組み立てさせる
+- dry-run と非対話モードの挙動を理解する
+- このリポジトリで守る禁止事項を明文化する
+
+## 前提条件
+
+| 項目 | 要件 |
+|---|---|
+| Node.js | cf が対応する LTS / active release |
+| 認証 | 対話できない場合は `CLOUDFLARE_API_TOKEN` |
+| 権限 | 必要最小限の API トークン |
+| 監視 | 利用量・課金の上限やアラートを設定しておく |
+
+## エージェント向けの基本コマンド
+
+```bash
+# 自然言語からコマンドを探す（ログイン不要）
+cf cli search "create a DNS record"
+
+# コマンドの API パス・引数・body を確認
+cf schema dns records create
+
+# 公式ドキュメントを検索
+cf docs search "proxy a DNS record"
+
+# 変更内容を JSON で確認（認証不要）
+cf deploy --dry-run
+```
+
+`cf cli search` と `cf schema` は、エージェントが「うろ覚えのコマンド」を
+実行する前に確認するための入口です。`cf docs search` は最新仕様の確認に使います。
+
+## 安全ルール
+
+| ルール | 理由 |
+|---|---|
+| 破壊的操作の前に `--dry-run` を付ける | API リクエストを送らずに内容を確認できる |
+| 非対話で削除するときは `--force` の意味を確認する | 対象によっては参照中でも削除される |
+| `--force` を安易に許可しない | API パラメータとしての意味を持つコマンドもある |
+| 認証情報は環境変数で渡す | 対話ログインは CI / エージェントでは使えない |
+| 利用量の上限・アラートを設定する | アカウント全体に影響するため |
+| Wrangler プロジェクトでは移行前に `cf dev/build/deploy` を実行しない | 既存設定を無視した生成が起こり得る |
+
+## AGENTS.md に書くこと（例）
+
+リポジトリの `AGENTS.md` やエージェント向け指示に、次のような制約を書いておきます。
+
+```markdown
+## Cloudflare CLI (cf)
+
+- cf は 1.0 系を使う。
+- API コマンドは JSON を stdout、進捗を stderr に出す。
+- 変更系の操作は、まず --dry-run で内容を確認する。
+- 削除系は、人間の明示的な承認なしに --force を付けない。
+- Cloudflare OS (`cloudflare-os`) には cf migrate を実行しない。
+- Wrangler 設定があるプロジェクトでは、cf migrate 前に cf dev/build/deploy を実行しない。
+- CI では CLOUDFLARE_API_TOKEN と CLOUDFLARE_ACCOUNT_ID を使う。
+```
+
+## このリポジトリでの方針
+
+- Cloudflare OS は Wrangler + `pnpm run-local` のまま扱う
+- cf 1.0 は `experiments/` の自前 Worker でのみ使う
+- サイト本体（Quarto）のビルド・デプロイには cf を使わない
+- 実験プロジェクトでも、最初は `cf deploy --dry-run` までで止める
+
+## よくある失敗
+
+| 症状 | 原因 | 対処 |
+|---|---|---|
+| エージェントが存在しないコマンドを実行する | コマンドを推測している | `cf cli search` → `cf schema` の順で確認させる |
+| 削除が中止される | 非対話で `--force` がない | 内容を確認し、人間の承認後に付ける |
+| 意図しないリソースが消える | `--force` の意味を誤解している | コマンドごとの `--force` の説明を確認する |
+| CI で認証できない | 対話ログインを前提にしている | API トークンに切り替える |
+| 既存 Wrangler 設定が無視される | 移行前にプロジェクトコマンドを実行した | 変更を戻し、`cf migrate` を先に実行する |
+| 課金が想定より増える | 上限・アラート未設定 | アカウント単位の上限やメール通知を設定する |
+
+## 確認
+
+- [ ] エージェント向けの禁止事項が `AGENTS.md` にある
+- [ ] 変更系コマンドは `--dry-run` から始める運用になっている
+- [ ] API トークンが最小権限になっている
+- [ ] 利用量の上限またはアラートを設定している
+- [ ] `cloudflare-os` に `cf migrate` を実行していない
+- [ ] Wrangler プロジェクトでは移行順序を守っている
+
+## 次に読む
+
+- cf の全体像 → [Gadget 55：cf CLI 1.0 概要](55-cf-cli-1.0.qmd)
+- 設定ファイル → [Gadget 56：cloudflare.config.ts](56-cloudflare-config-ts.qmd)
+- 移行 → [Gadget 57：cf migrate](57-cf-migrate-wrangler.qmd)
+- CI → [Gadget 58：cf のビルドとデプロイ](58-cf-build-deploy-ci.qmd)
+- 費用と上限 → [Gadget 25：クォータと支出管理](25-quotas-and-spend-control.qmd)

@@ -1,129 +1,66 @@
 ---
-title: "Cloudflare OS 自前運用ノート"
-description: "Cloudflare OS を自分のデバイス（macOS / QNAP NAS）で動かすための技術解説付きチュートリアル"
+title: "Cloudflare OS 入門"
+description: "Cloudflare OS を自分のデバイスで動かし、外部サービスと連携し、トラブルに対処するまでの通しガイド"
 ---
-# Cloudflare OS 自前運用ノート
 
-**「クラウド AI OS」を、自分のデバイスで動かしてみたらどうなるか？**
+Cloudflare OS を初めて触る方向けの、通しで読めるチュートリアルです。
+細かい運用ガイド（Gadget）に入る前に、ここで全体像と起動方法をつかみます。
 
-[Cloudflare OS](https://github.com/cloudflare/cloudflare-os) は、AI エージェントや
-自作アプリ（Gadget）をサンドボックスで安全に動かすための「オペレーティングシステム」です。
-このサイトでは、せっかく取得したこのソフトウェアを**macOS と QNAP NAS という自分のデバイス群で
-導入・運用する方法**を、技術的な解説とともに整理しています。
-
-::: {.callout-tip title="このサイトの特徴"}
-- **2つの動作環境** … TypeA（macOS・ローカル検証）と TypeB（QNAP NAS・常時運用）を比較
-- **技術解説つき** … `pnpm run-local` が実際に何をしているのか、内部構造まで踏み込む
-- **メリット・デメリットを両面記載** … 導入する前に「すべきかどうか」を考える材料を提供
-- **トラブルシューティング付き** … つまづきやすい点と解決策を掲載
+::: {.callout-note title="この入門の位置づけ"}
+Cloudflare OS は現在も活発に開発が進んでいます。本入門は「ある時点で実際に試した記録」であり、
+公式仕様ではありません。実行前には必ず
+[cloudflare/cloudflare-os](https://github.com/cloudflare/cloudflare-os) の README と
+[公式ドキュメント](https://developers.cloudflare.com/) を確認してください。
 :::
 
----
+## Cloudflare OS とは
 
-## チュートリアル（ガイド一覧）
+Cloudflare OS は、Cloudflare Workers 上に構築された「AI 生産性環境」です。
+AI があなた専用の小さなアプリ（Gadget）を作り、サンドボックスの中で安全に動かします。
 
-| # | ガイド | 内容 |
+| 用語 | 役割 |
+|---|---|
+| **Gadget** | AI が作る小さなアプリ。文書・スライド・アプリなど |
+| **Gatekeeper** | 外部サービス（GitHub / Google など）との接続を中継する独立 Worker |
+| **Blueprint** | Gadget を再利用可能なテンプレートとして配布する仕組み |
+| **workerd / Durable Objects** | Gadget を独立サンドボックスで実行する基盤 |
+
+## 読み進め方
+
+| # | ページ | こんなときに |
 |---|---|---|
-| 1 | [macOS で動かす](guides/01-macos.qmd) | ローカル検証の最短手順と `run-local` の内部解説 |
-| 2 | [QNAP NAS で運用](guides/02-qnap.qmd) | 常時稼働セルフホストの現実的なやり方 |
-| 3 | [Gatekeeper 連携](guides/03-gatekeeper.qmd) | 外部サービス（GitHub 等）との連携設定 |
-| 4 | [トラブルシューティング](guides/04-troubleshoot.qmd) | 典型的なトラブルとその対処 |
+| 1 | [macOS で動かす](01-macos.qmd) | まず手元で試したい |
+| 2 | [QNAP NAS で運用](02-qnap.qmd) | 常時稼働させたい |
+| 3 | [Gatekeeper 連携](03-gatekeeper.qmd) | 外部サービスと繋ぎたい |
+| 4 | [トラブルシューティング](04-troubleshoot.qmd) | 起動や接続でつまずいた |
 
----
+## 最初の一歩
 
-## そもそも Cloudflare OS とは
+macOS で試す場合の最短ルートです。詳細は [macOS で動かす](01-macos.qmd) を参照してください。
 
-Cloudflare OS は、Cloudflare Workers 上に構築された「AI 生産性環境」で、
-「OS」という言葉を二つの意味で使っています。
+```bash
+# 前提ツールの確認
+node --version   # 20.19+ / 22.12+（22 LTS 推奨）
+pnpm --version   # 11.x
 
-1. **会社が AI で生産的になるための土台**（セキュリティ面も責任）
-2. **AI ワークロードを管理するランタイム**（伝統的な OS がプロセスを管理するのと同じ役割）
+# pnpm のバージョンをリポジトリ指定に合わせる
+corepack enable
+corepack prepare pnpm@11.17.0 --activate
 
-中心となる概念は次の通り:
+# 本体を取得して起動
+git clone https://github.com/cloudflare/cloudflare-os.git
+cd cloudflare-os
+pnpm install
+pnpm run-local
+```
 
-- **Gadget（ガジェット）**: AI が「あなた専用」に作る小さなアプリ。文書・スライド・アプリなどを、自分のコード & サンドボックスとして扱う。
-- **Gatekeeper（ゲートキーパー）**: 外部サービスとの接続を中継する「ドライバ」。接続の承認・拒否・監査を一手に引き受ける。
-- **Blueprint（ブループリント）**: 作成した Gadget を再利用可能なテンプレート（コードごと）として共有する仕組み。
+ブラウザで `http://localhost:8787` を開くと UI が表示されます。
 
----
+## 次に読む
 
-## メリット・デメリットを両面から考える（導入前に必読）
+入門を読み終えたら、目的別の Gadget に進みます。
 
-「自分のデバイスで動かす」ことは、**いい話ばかりではありません**。
-導入を決める前に、両面を理解してください。
-
-### メリット（この方法に良いところ）
-
-- **データを社内／自宅に置ける**：外部クラウドに投稿せず、機密性の高い文書・データを
-  自分の管理下に置ける。
-- **コストをコントロールできる**：クラウド版の使用量課金ではなく、既存ハードウェア（NAS 等）を活用。
-- **コードを自由に改変できる**：Gadget のコードを自分のものとして変更し、好きなように使える
-  （エージェントが拡張してくれる）。
-- **機能を学べる**：workerd / Durable Objects / Workers ランタイムの最先端知識が身につく。
-
-### デメリット／注意すべき点
-
-- **本番デプロイはまだ「公式準備中（COMING SOON）」**：現時点では開発用の `run-local`
-  を常駐させる運用になる。「本番運用」としてのドキュメントが整っていない。
-- **メンテナンス負担を自分で担う**：OS・依存の更新、データのバックアップ、セキュリティ対策は
-  すべて自己責任。
-- **認証の難易度が高い**：OAuth 連携は「コールバック URL」を HTTPS で公開しないと動かないことも。
-  外部公開時は必ず HTTPS にする必要がある。
-- **通知・認証を逃すと危険**：既定の admin アカウントを置いたまま外用に公開すると、
-  誰でもログインできる状態になりうる。
-
-::: {.callout-warning title="結論を急がないで"}
-このサイトは「導入を勧めるのではなく、**両面を確認して自分で判断**する」ことを目的にしています。
-まず 1〜2 を一読し、どの項目が自分にとってメリット/デメリットになるかを書き残しましょう。
-:::
-
----
-
-## このノートの裏側（どうやって作ったか）
-
-Quarto（ウェブサイト型）で作られた静的サイトです。ソースと GitHub Pages へのあげ方は
-[リポジトリの README](https://github.com/watanabe3tipapa/cfos-sandbox) に記録しています。
-
-### Cloudflare OS 本体のデプロイ先（参考）
-
-- **公式クラウド**: [os.cloudflare.app/deploy](https://os.cloudflare.app/deploy) から
-  Cloudflare アカウントへ最短デプロイ
-- **上級向け**: [cloudflare-os-starter](https://github.com/cloudflare/cloudflare-os-starter)
-  （Gatekeeper 込み・コード変更を伴うデプロイ用スターター）
-- **本サイトの主題**: ローカル（macOS）／NAS（QNAP）で開発用 `run-local` を動かして検証
-
----
-
-## 試してみよう（What to try）
-
-ローカルで動かしたら、こんなプロンプトを試すと Cloudflare OS の特徴がわかります
-（公式 README の例を日本語化）:
-
-- **「来週の顧客ミーティング用のスライドを作って」** → 組み込みのスライド Blueprint を利用
-- **「共同編集できるホワイトボードアプリを作って」** → ゼロから Gadget を作成
-- **「三目並べを作って」の後に「あなたは X、私は O。先手を打ったよ。あなたの番」** → エージェントと対戦
-- **「この GitHub リポジトリの issue ダッシュボードを作って」**（リポジトリを添付、GitHub 連携設定済みが前提）
-- **「この Google ドキュメントのタイポを直して」**（ドキュメントを添付、Google 連携設定済みが前提）
-
----
-
-## FAQ
-
-**Q. インストールするもの（Cloudflare OS の本体）は無料ですか？**
-A. 本体はオープンソース（Apache-2.0）で無料です。自分のデバイスで動かす分には金がかかりません。
-
-**Q. 事前に Cloudflare のアカウントは必要？**
-A. ローカル実行（`run-local`）には不要です。外部サービス連携や公開デプロイには Cloudflare アカウントが必要になる場合があります。
-
-**Q. QNAP だけでも動きますか？**
-A. できます。ただし「常時稼働でしばらく使う」ためには、Docker（Container Station）で
-調整が必要です。詳細は [QNAP のガイド](guides/02-qnap.qmd) を参照。
-
-**Q. セキュリティ的に安全ですか？**
-A. 公式はサンドボックスによる安全性を強調していますが、外部公開時は各手順を必ず確認し、
-  自分で責任を持って設定してください。
-
----
-
-*このサイトは、Cloudflare OS の検証メモを共有するオープンノートです。*
-*参考：https://github.com/cloudflare/cloudflare-os*
+- 起動・前提条件の詳細 → [Gadget 00：クイックスタート](../guides/00-quickstart.qmd)
+- macOS の権限・罠 → [Gadget 01：macOS セットアップ](../guides/01-macos-setup.qmd)
+- QNAP の永続化・常駐 → [Gadget 02：QNAP の基本](../guides/02-qnap-basics.qmd)
+- セキュリティと公開設定 → [Gadget 11：セキュリティ強化](../guides/11-security-hardening.qmd)

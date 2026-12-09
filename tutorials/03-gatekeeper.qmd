@@ -1,8 +1,7 @@
 ---
-title: "ガイド3：Gatekeeper 連携"
+title: "入門 3：Gatekeeper 連携"
 description: "Cloudflare OS の Gatekeeper で外部サービス（GitHub 等）と連携するための設定手順"
 ---
-# Gatekeeper で外部サービスと連携
 
 Cloudflare OS の核となる「Gatekeeper」は、外部サービス（GitHub / Google / Notion / Slack 等）への
 アクセスを司る**独立した Worker（ドライバ）**です。安全性を重視した設計もここにあります。
@@ -65,7 +64,7 @@ Cloudflare OS の核となる「Gatekeeper」は、外部サービス（GitHub /
 - OAuth を使うサービスの多くは **https のコールバック URL** を要求します。
   - localhost の開発でも「https を要求されないサービス」であれば http でも動きますが、
     明示的に確認してください。
-- 外部で公開するときは [ガイド2：QNAP](02-qnap.qmd) にまとめた HTTPS（Tunnel 等）を
+- 外部で公開するときは [入門 2：QNAP](02-qnap.qmd) にまとめた HTTPS（Tunnel 等）を
   先にふまえてください。
 
 ## 「紹介（Introduction）」方式の考え方
@@ -87,4 +86,4 @@ Cloudflare OS は、デフォルトではエージェント・Gadget は **ど�
 ## 参考
 
 - [cloudflare-os README](https://github.com/cloudflare/cloudflare-os)
-- 次: [ガイド4：トラブルシューティング](04-troubleshoot.qmd)
+- 次: [入門 4：トラブルシューティング](04-troubleshoot.qmd)

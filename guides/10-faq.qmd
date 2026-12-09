@@ -2,7 +2,6 @@
 title: "Gadget 10：FAQ"
 description: "Cloudflare OS 運用に関する頻出 Q&A を短文で解決する"
 ---
-# FAQ
 
 頻出の質問に短文で答えます。
 

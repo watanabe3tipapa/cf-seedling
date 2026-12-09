@@ -2,7 +2,6 @@
 title: "Gadget 13：証明書と TLS"
 description: "Cloudflare OS を外部公開するための証明書・TLS・期限切れ対策"
 ---
-# 証明書と TLS
 
 OAuth 連携や外部公開を安定させるための TLS / 証明書の運用です。
 
@@ -75,4 +74,4 @@ OAuth コールバック URL が `https://<hostname>/...` と完全一致して�
 
 - ネットワーク構成 → [12-networking-basics](12-networking-basics.qmd)
 - セキュリティ → [11-security-hardening](11-security-hardening.qmd)
-- 監視・通知 → [18-monitoring-and-alerting](18-monitoring-and-alerting.qmd)
+- 監視・通知 → [19-incident-playbook](19-incident-playbook.qmd)

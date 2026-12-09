@@ -2,7 +2,6 @@
 title: "Gadget 05：ログ早見表"
 description: "見るべきログの場所・読み方・よくある誤読を整理したチートシート"
 ---
-# ログ早見表（Logs Cheatsheet）
 
 「どこを見れば今何が起きているか」を最速で見つけるためのチートシートです。
 
@@ -59,4 +58,4 @@ cat .wrangler/state/v3/*   # 例：状態ファイルの中身を確認
 
 - 症状から探す → [04-troubleshoot-guide](04-troubleshoot-guide.qmd)
 - 消す前にバックアップ → [07-backup-restore](07-backup-restore.qmd)
-- 監視・通知 → [18-monitoring-and-alerting](18-monitoring-and-alerting.qmd)
+- 監視・通知 → [19-incident-playbook](19-incident-playbook.qmd)

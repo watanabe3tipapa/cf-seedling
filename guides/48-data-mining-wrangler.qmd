@@ -2,7 +2,6 @@
 title: "Gadget 48：.wrangler を直接読む"
 description: "Durable Objects のローカル状態をファイルレベルで調査・救出する"
 ---
-# `.wrangler` を直接読む
 
 「消えた」「壊れた」の前に、`.wrangler/` の中身を直接調べるテクニックです。
 

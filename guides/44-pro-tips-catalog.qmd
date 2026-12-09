@@ -2,7 +2,6 @@
 title: "Gadget 44：裏技カタログ"
 description: "ギーク向け。Cloudflare OS をもっと使い倒す裏技を一覧で紹介"
 ---
-# 裏技カタログ
 
 「知ってると得」する Cloudflare OS の裏技をまとめた入口ページです。
 各項目のリンク先で深掘りできます。

@@ -2,7 +2,6 @@
 title: "Gadget 51：ヘッドレス運用"
 description: "UI を開かず CLI / cron で Cloudflare OS を操作・自動化する"
 ---
-# ヘッドレス運用
 
 ブラウザを開かずに、コマンドとスケジューラで OS を操ります。
 
@@ -47,7 +46,7 @@ UI の DevTools（Network タブ）で実際のリクエストを見るのが最
 10 3 * * * /usr/local/bin/cfos-headless-daily.sh
 ```
 
-- 結果をログ・通知（[18](18-monitoring-and-alerting.qmd)）に流す
+- 結果をログ（[05](05-logs-cheatsheet.qmd)）に流す
 - 失敗したら [19](19-incident-playbook.qmd) に従う
 
 ## よくある失敗
@@ -68,5 +67,5 @@ UI の DevTools（Network タブ）で実際のリクエストを見るのが最
 ## 次に読む
 
 - 自動化 → [26-automation-scripts](26-automation-scripts.qmd)
-- 監視 → [18-monitoring-and-alerting](18-monitoring-and-alerting.qmd)
+- 監視の考え方 → [19-incident-playbook](19-incident-playbook.qmd)
 - デバッグ → [52-debugging-hacks](52-debugging-hacks.qmd)

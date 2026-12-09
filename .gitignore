@@ -3,7 +3,15 @@
 /.venv/
 .DS_Store
 /.wrangler/
-/dev-vars.txt
+.dev-vars.txt
 *.pyc
 __pycache__/
 **/*.quarto_ipynb
+
+# experiments (cf CLI 1.0)
+node_modules/
+.cloudflare/
+.wrangler/
+.dev.vars*
+.env*
+dist/

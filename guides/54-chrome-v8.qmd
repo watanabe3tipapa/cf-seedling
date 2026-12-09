@@ -2,7 +2,6 @@
 title: "Gadget 54：What is Chrome V8?"
 description: "JavaScript/WebAssembly エンジン Chrome V8 を深掘り。Workers がなぜ速いのかの土台を理解する"
 ---
-# What is Chrome V8?
 
 Cloudflare Workers を速く動かす「心臓部」、Chrome V8 を深掘りします。
 

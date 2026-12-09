@@ -1,8 +1,7 @@
 ---
-title: "ガイド2：QNAP NAS で運用"
-description: "Cloudflare OS を QNAP NAS 上で常時稼働させるための現実的アプローチと注意点"
+title: "入門 2：QNAP NAS で運用"
+description: "Cloudflare OS を QNAP NAS 上で常時稼働させるための現実的なアプローチと注意点"
 ---
-# QNAP NAS で運用（TypeB）
 
 macOS だけで試した後は、**使いたい時にいつでも立ち上がっている**セルフホスト環境を
 目指したくなります。QNAP NAS 上で常時稼働させる方法を整理します。
@@ -75,5 +74,5 @@ QTS 上に SSH で入り、Entware / opkg から `nodejs` を入れる方法も�
 
 ## 次のステップ
 
-[ガイド3：Gatekeeper 連携](03-gatekeeper.qmd) で外部サービスを繋ぎ、
-[ガイド4：トラブルシューティング](04-troubleshoot.qmd) でよくある問題に備えてください。
+[入門 3：Gatekeeper 連携](03-gatekeeper.qmd) で外部サービスを繋ぎ、
+[入門 4：トラブルシューティング](04-troubleshoot.qmd) でよくある問題に備えてください。
