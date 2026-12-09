@@ -11,7 +11,7 @@ Quarto の静的サイトと実験プロジェクトとして育てる。
 - **対象**: Cloudflare OS（macOS / QNAP NAS でのセルフホスト）と Cloudflare の各製品
 - **形式**: 1 トピック 1 ページの Gadget ＋ 通しで読める入門チュートリアル
 - **方針**: 公式の写経ではなく、実際に動かした記録・失敗・判断理由を残す
-- **現在地**: v0.1.0（個人用）。公開版は v0.2.0 以降で準備する
+- **現在地**: v0.1.0 の内容を GitHub Pages で公開中。v0.2.0 で品質を上げる
 
 ## 統合の経緯
 
@@ -39,7 +39,7 @@ cf-seedling は、次の 2 リポジトリを統合したものです。
 | 4 | ガイド数 | 53（継承）＋ 5（cf CLI 1.0）＝ **58** |
 | 5 | 入門 | Cloudflare OS 入門 4 本を `tutorials/`、cf CLI 1.0 の CLI 入門 5 本を `cli/` に配置 |
 | 6 | 図鑑 | archify で生成した 6 枚のインタラクティブ図を `zukan/` に配置 |
-| 7 | 公開範囲 | v0.1.0 は個人用。リモート公開は v0.2.0 以降 |
+| 7 | 公開範囲 | v0.1.0 の内容を公開。品質改善は v0.2.0 以降 |
 | 8 | Cloudflare OS | Wrangler + `pnpm run-local` のまま。`cf migrate` は適用しない |
 | 9 | cf CLI 1.0 | 自前の Worker / Gadget 実験でのみ使う |
 | 10 | README | okf-seedling の構成・文体を踏襲した日英 2 版。連絡先 / 公開サイト / コントリビューションは載せない |
@@ -347,7 +347,8 @@ description: ...
   `actions/configure-pages` / `upload-pages-artifact` / `deploy-pages` で公開する
 - Pages 設定はソース「GitHub Actions」方式（`build_type=workflow`）
 - Python 依存は検査スクリプトのみで、ビルドには不要
-- v0.1.0 ではリモートを作らない。v0.2.0 で公開リポジトリと Pages を有効化する
+- 公開リポジトリ `watanabe3tipapa/cf-seedling` と GitHub Pages（Actions）を有効化済み
+- 初回デプロイは 2026-12-09 に成功し、`https://watanabe3tipapa.github.io/cf-seedling/` で公開中
 
 ```bash
 quarto preview        # ローカルプレビュー
@@ -370,6 +371,16 @@ python3 scripts/check-content.py
 | 7 | `scripts/check-content.py` の追加 | 完了 |
 | 8 | README / DEV-MEMO の更新 | 完了 |
 | 9 | `quarto render --clean` | 下記の実行結果を参照 |
+
+### 2026-12-09（GitHub Pages 初回公開）
+
+| # | 項目 | 結果 |
+|---|---|---|
+| 1 | 公開リポジトリ `watanabe3tipapa/cf-seedling` の作成 | 完了（public） |
+| 2 | GitHub Actions の Pages デプロイ | 成功（build 1m23s / deploy 9s） |
+| 3 | `scripts/check-content.py`（CI） | 通過 |
+| 4 | 公開 URL の主要ページ | トップ / CLI / config.ts / 図鑑 / Gadget すべて HTTP 200 |
+| 5 | タグ `v0.1.0` の push | 完了 |
 
 ### 2026-12-09（config.ts 特集追加時）
 
@@ -403,7 +414,7 @@ python3 scripts/check-content.py
 
 ## 公開前に直すこと（v0.2.0 以降）
 
-v0.1.0 は個人用のため、以下は公開版で対応する。
+v0.1.0 は公開プレビューとして公開済み。以下は v0.2.0 以降で対応する。
 
 ### P0（正確性・安全性）
 
@@ -414,7 +425,7 @@ v0.1.0 は個人用のため、以下は公開版で対応する。
 - [ ] 外部公開は「HTTPS にすれば安全」ではなく、認証・認可・公開範囲まで書く
 - [ ] 未検証の断定（ARM、性能値、本番 workerd デプロイ）を整理する
 - [ ] 各ガイドに「検証状態 / 最終確認日 / 対象バージョン」を追加する
-- [ ] 非公式・商標の表明を README とフッターに明記する（README は対応済み）
+- [x] 非公式・商標の表明を README とフッターに明記する（v0.1.0 で対応）
 
 ### P1（公開品質）
 

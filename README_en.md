@@ -222,8 +222,8 @@ Design decisions, implementation steps, and build verification records live in
 
 ## Maintenance Status
 
-- Version: **v0.1.0 (personal use)**
-- Publication: being prepared as a local knowledge base. A public version is planned for v0.2.0 or later
+- Version: **v0.1.0 (public preview)**
+- Publication: published on GitHub Pages. v0.2.0 focuses on accuracy and public readiness
 - Last updated: 2026-12-09
 - Cloudflare OS changes quickly, so guide content reflects the time it was written
 - Always prefer the official documentation and upstream repositories when checking specifications
