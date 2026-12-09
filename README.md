@@ -11,6 +11,8 @@ cf-seedling は、Cloudflare OS と Cloudflare プラットフォームの「使
 [![Cloudflare CLI](https://img.shields.io/badge/Cloudflare%20CLI-1.0-F38020.svg)](https://developers.cloudflare.com/cf/)
 [![Version](https://img.shields.io/badge/version-v0.1.0-blue.svg)](#開発保守状態)
 
+[English](README_en.md) | [日本語](README.md)
+
 > 本リポジトリは個人の学習・検証記録です。Cloudflare, Inc. とは関係ありません。
 
 ---
@@ -116,6 +118,7 @@ cf-seedling/
 ├── images/                      # favicon / hero
 ├── .github/workflows/deploy.yml # GitHub Pages デプロイ
 ├── README.md
+├── README_en.md                 # English README
 ├── DEV-MEMO.md                  # 設計・実装・検証の記録
 └── LICENSE
 ```

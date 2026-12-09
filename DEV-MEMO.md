@@ -41,7 +41,7 @@ cf-seedling は、次の 2 リポジトリを統合したものです。
 | 6 | 公開範囲 | v0.1.0 は個人用。リモート公開は v0.2.0 以降 |
 | 7 | Cloudflare OS | Wrangler + `pnpm run-local` のまま。`cf migrate` は適用しない |
 | 8 | cf CLI 1.0 | 自前の Worker / Gadget 実験でのみ使う |
-| 9 | README | okf-seedling の構成・文体を踏襲。連絡先 / 公開サイト / コントリビューションは載せない |
+| 9 | README | okf-seedling の構成・文体を踏襲した日英 2 版。連絡先 / 公開サイト / コントリビューションは載せない |
 | 10 | ライセンス | 本文 CC BY 4.0、コード Apache-2.0 |
 
 ## Cloudflare OS と cf CLI 1.0 の切り分け
@@ -86,6 +86,7 @@ cf-seedling/
 ├── .github/workflows/deploy.yml # GitHub Pages デプロイ
 ├── .gitignore
 ├── README.md
+├── README_en.md                 # 英語版 README
 ├── DEV-MEMO.md
 └── LICENSE                      # CC BY 4.0（本文）＋ Apache-2.0（コード）
 ```
@@ -362,5 +363,6 @@ v0.1.0 は個人用のため、以下は公開版で対応する。
   - 17 / 18 を除外し、参照を張り替え
   - cf CLI 1.0 のガイド 55〜59 を追加（計 58 本）
   - `experiments/hello-worker` と `scripts/check-content.py` を追加
-  - README / DEV-MEMO / `_quarto.yml` / index を cf-seedling 向けに更新
+  - README / README_en / DEV-MEMO / `_quarto.yml` / index を cf-seedling 向けに更新
   - v0.1.0（個人用）としてタグ付け
+- 2026-12-09: 英語版 README（`README_en.md`）を追加し、日英の相互リンクを設定。

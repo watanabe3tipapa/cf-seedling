@@ -1,0 +1,190 @@
+# cf-seedling
+
+**The way to use Cloudflare is not something to memorize, but something to grow through a relationship.**
+
+cf-seedling is a personal knowledge base that grows practical guides and experiments about
+Cloudflare OS and the Cloudflare platform — how to use them, and how to build your own relationship with them.
+Rather than copying official documentation, it focuses on **what actually happened when running things**.
+
+[![License: CC BY 4.0](https://img.shields.io/badge/License-CC%20BY%204.0-lightgrey.svg)](LICENSE)
+[![Quarto](https://img.shields.io/badge/Quarto-1.9%2B-F6821F.svg)](https://quarto.org/)
+[![Cloudflare CLI](https://img.shields.io/badge/Cloudflare%20CLI-1.0-F38020.svg)](https://developers.cloudflare.com/cf/)
+[![Version](https://img.shields.io/badge/version-v0.1.0-blue.svg)](#maintenance-status)
+
+[English](README_en.md) | [日本語](README.md)
+
+> This repository is a personal learning and verification record.
+> It is not affiliated with Cloudflare, Inc.
+
+---
+
+## Overview
+
+cf-seedling is a static site built with Quarto (`type: website`), together with the practical
+guides and experimental projects that support it. It combines one-topic-per-page Gadgets
+(practical guides) with tutorials that walk through Cloudflare OS from start to finish.
+
+Current structure:
+
+- **Cloudflare OS tutorials**: from launching on macOS / QNAP, through Gatekeeper integration, to troubleshooting
+- **58 Gadgets**: setup, operations, incident response, the Cloudflare platform, cf CLI 1.0, and advanced tricks
+- **experiments/**: a minimal Worker built with cf CLI 1.0
+- **scripts/**: content checks for links, frontmatter, image alt text, and more
+
+## Concept (why "Seedling"?)
+
+A seedling is not finished the moment it is planted. It grows as you water it, watch the light,
+and sometimes move it to a better spot. Using Cloudflare works the same way: the commands and
+configurations you learn change gradually as updates and assumptions shift.
+
+This repository is not a finished textbook. It is a place to publish **a record that is still growing**.
+By keeping "what the official docs say", "what actually happened", and "how I decided to work with it"
+separate, it can help both my future self and anyone who gets stuck in the same place.
+
+## Features
+
+- **One topic per page** in Gadget format, so you can read only what you need
+- **Symptom → cause → fix** organization for troubleshooting, with search-friendly categories
+- A shared template (purpose / prerequisites / steps / common failures / verification / next reads) for consistency
+- A clear policy of treating **Cloudflare OS and cf CLI 1.0 as separate lineages** that should not be confused
+- Real projects under `experiments/` where guide knowledge can be tested
+- A script that checks internal links, frontmatter, and image alt text
+
+## Prerequisites
+
+| Tool | Required | Check |
+|---|---:|---|
+| Quarto | >= 1.9 | `quarto --version` |
+| Python | >= 3.9 (for the content checker) | `python3 --version` |
+| Git | optional (history / publishing) | `git --version` |
+| Node.js | 22 LTS or later (for experiments) | `node --version` |
+| cf | 1.0.x (for experiments) | `cf --version` |
+
+On macOS, `brew install quarto python git node` installs the main tools.
+Using a Node.js version manager (nvm / mise, etc.) is recommended.
+
+## Getting Started
+
+1. Clone the repository:
+
+```bash
+git clone https://github.com/watanabe3tipapa/cf-seedling.git
+cd cf-seedling
+```
+
+2. Check the content:
+
+```bash
+python3 scripts/check-content.py
+```
+
+3. Render the site:
+
+```bash
+quarto render --clean
+```
+
+The output goes to `_site/`. To preview locally:
+
+```bash
+quarto preview
+```
+
+4. Run the experimental project (optional):
+
+```bash
+cd experiments/hello-worker
+pnpm install
+pnpm dev
+```
+
+## Repository Layout
+
+```
+cf-seedling/
+├── _quarto.yml                  # Site config (navigation, theme, resources)
+├── index.qmd                    # LP (hero + full Gadget index)
+├── tutorials/                   # Cloudflare OS tutorials (4 + index)
+│   ├── index.qmd
+│   ├── 01-macos.qmd
+│   ├── 02-qnap.qmd
+│   ├── 03-gatekeeper.qmd
+│   └── 04-troubleshoot.qmd
+├── guides/                      # Gadgets (58 files, 00–59)
+├── experiments/                 # cf CLI 1.0 experimental projects
+│   └── hello-worker/
+├── scripts/                     # Content checks
+│   └── check-content.py
+├── styles/custom.scss           # Cloudflare orange theme
+├── images/                      # favicon / hero
+├── .github/workflows/deploy.yml # GitHub Pages deployment
+├── README.md                    # Japanese README
+├── README_en.md                 # This file
+├── DEV-MEMO.md                  # Design, implementation, and verification notes
+└── LICENSE
+```
+
+The guide numbering has intentional gaps (17 / 18). These numbers belonged to guides excluded
+during the consolidation and are not reused.
+
+## Documentation and Reading Order
+
+Reading in this order gives the best overview:
+
+1. [Cloudflare OS tutorial](tutorials/index.qmd) — what Cloudflare OS is
+2. [Tutorial 1: Run on macOS](tutorials/01-macos.qmd) — the shortest local path
+3. [Tutorial 2: Run on QNAP NAS](tutorials/02-qnap.qmd) — a realistic always-on setup
+4. [Tutorial 3: Gatekeeper integration](tutorials/03-gatekeeper.qmd) — connecting external services
+5. [Tutorial 4: Troubleshooting](tutorials/04-troubleshoot.qmd) — fixing common blockers
+
+Entry points by goal:
+
+- Get it running today → [Gadget 00: Quickstart](guides/00-quickstart.qmd)
+- Make it recoverable → [Gadget 07: Backup and restore](guides/07-backup-restore.qmd)
+- Understand Cloudflare as a whole → [Gadget 34: Cloudflare overview](guides/34-cloudflare-overview.qmd)
+- Use cf CLI 1.0 → [Gadget 55: cf CLI 1.0 overview](guides/55-cf-cli-1.0.qmd)
+- Go deeper → [Gadget 44: Pro tips catalog](guides/44-pro-tips-catalog.qmd)
+
+## Experiments
+
+`experiments/hello-worker/` is a minimal Worker for checking the `cloudflare.config.ts` and
+Vite plugin setup of cf CLI 1.0.
+
+```bash
+cd experiments/hello-worker
+pnpm install
+pnpm dev                  # cf dev
+pnpm build                # cf build
+pnpm exec cf deploy --dry-run
+pnpm deploy               # cf deploy (requires cf auth login)
+```
+
+**Do not apply `cf migrate` to Cloudflare OS itself.** Cloudflare OS stays on Wrangler and
+`pnpm run-local`; cf 1.0 is used only for self-authored Worker experiments.
+The reasoning and decision criteria are summarized in [Gadget 55](guides/55-cf-cli-1.0.qmd).
+
+## Development Notes
+
+Design decisions, implementation steps, and build verification records live in
+[DEV-MEMO.md](DEV-MEMO.md). When updating the site, the recommended flow is:
+
+1. Edit `guides/` or `tutorials/`
+2. Run `python3 scripts/check-content.py`
+3. Run `quarto render --clean`
+4. Update the sidebar in `_quarto.yml` and the index in `index.qmd` if needed
+5. Commit
+
+## License
+
+- Documents (prose): [CC BY 4.0](LICENSE)
+- Code (such as `experiments/`): Apache-2.0
+- Cloudflare OS itself: follows the license of
+  [cloudflare/cloudflare-os](https://github.com/cloudflare/cloudflare-os)
+
+## Maintenance Status
+
+- Version: **v0.1.0 (personal use)**
+- Publication: being prepared as a local knowledge base. A public version is planned for v0.2.0 or later
+- Last updated: 2026-12-09
+- Cloudflare OS changes quickly, so guide content reflects the time it was written
+- Always prefer the official documentation and upstream repositories when checking specifications
