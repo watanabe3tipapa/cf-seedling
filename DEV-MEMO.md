@@ -454,6 +454,85 @@ python3 scripts/check-content.py
 デプロイは `cf` 1.0 ではなく wrangler 4.77.0 を使用。`compatibility_date` は
 インストール済み workerd に合わせて `2026-03-17`。cf 1.0 への移行は今後の課題。
 
+## cf 1.0 移行メモ（Carousel Navi）
+
+2026-12-10 時点の調査メモ。**移行本体はまだ実行していない**。
+現行の公開版は wrangler 4.77.0 でデプロイしたもの。
+
+### 確認した事実
+
+| 項目 | 結果 |
+|---|---|
+| `cf` | npm の `cf@1.0.0`。`npx --yes cf@1.0.0 --version` で `1.0.0` |
+| Node | v26.13.1（cf の engines は `^22.23.0 \|\| ^24.22.0 \|\| ^26.12.0`） |
+| `cf/config` | `cf` パッケージの export。`defineConfig` / `bindings` を import する |
+| Vite | 8.4.2 |
+| `@cloudflare/vite-plugin` | 2.0.1（peer: vite `^7.0.0 \|\| ^8.0.0`） |
+| `cf init` の既定 | compatibilityDate `2026-12-07`、Vite+ 1.4.0、`@cloudflare/vite-plugin ^2.0.0` |
+| 現行 Carousel Navi | wrangler 4.77.0 / compatibility_date `2026-03-17` / `assets.directory=./public` |
+
+`cf init` を一時ディレクトリで実行して生成物を確認した。
+`cloudflare.config.ts` は次の形で、`entrypoint` に `with { type: "cf-worker" }` が付く。
+
+```ts
+import { bindings, defineConfig } from "cf/config";
+import * as entrypoint from "./src/index.ts" with { type: "cf-worker" };
+
+export default defineConfig({
+  worker: {
+    name: "cf-probe",
+    compatibilityDate: "2026-12-07",
+    entrypoint,
+    env: {
+      WORLD: bindings.text("World"),
+    },
+  },
+});
+```
+
+### 重要: 静的アセットの扱い
+
+公式ドキュメント（2026-12-09 更新）で確認した点:
+
+- `cloudflare.config.ts` に **`assets.directory` は存在しない**
+- Vite プロジェクトでは、Vite の client build 出力（`publicDir` を含む）が静的アセットになる
+- `worker.assets` は HTML の扱い、404、`runWorkerFirst` など **実行時挙動だけ** を設定する
+- Wrangler バンドラを使う場合だけ、`cf migrate` が `wrangler.config.ts` を生成し、
+  そこに `assetsDirectory` を置く
+
+つまり Carousel Navi は、`assets.directory` と `ASSETS` バインディングを前提にせず、
+Vite の `public/` をそのまま静的アセットとして使う形へ寄せる。
+
+### 移行方針（Vite バンドラ）
+
+1. 作業ブランチを切る（`cf migrate` は clean worktree を要求する）
+2. `@cloudflare/vite-plugin` と `vite` を追加し、`vite.config.ts` を作る
+3. `public/index.html` をプロジェクト直下の `index.html` へ移す
+   - Vite の入口 HTML を root に置くため
+   - CSS / JS は `public/` に残し、`/styles.css` `/app.js` で参照する
+4. `cf migrate --dry-run` → `cf migrate`
+   - Vite バンドラが選ばれる想定
+   - `assets.directory` は required follow-up として出る見込み
+5. follow-up を解消する
+   - `assets.directory` は Vite の `publicDir` に置き換える
+   - `TODO(@cloudflare)` と先頭の `throw` を削除する
+6. Worker 側を修正する
+   - `env.ASSETS.fetch()` をやめ、`/api/*` だけを Worker で処理する
+   - `worker.assets.runWorkerFirst: ["/api/*"]` を明示する
+   - NDL の `lib-id` などは `bindings.text()` へ寄せる
+7. `cf dev` / `cf build` / `cf deploy --dry-run` で確認する
+8. `cf deploy` で同一 Worker 名 `cf-seedling-carousel-navi` にデプロイする
+9. 公開 URL と画面を確認してから `wrangler.jsonc` を削除する
+10. `works/carousel-navi.qmd` と README を「cf 1.0 版」に更新する
+
+### 注意点
+
+- `cf migrate` は必須項目が残ると exit 1。失敗ではなく follow-up 待ち
+- `--force` は clean チェック以外を回避しない
+- `cf deploy --dry-run` は認証不要
+- 既存の workers.dev URL を維持するため、Worker 名は変えない
+- `cf` はグローバル導入せず、プロジェクトの devDependency + `npx cf` で試す
+
 ## 公開前に直すこと（v0.2.0 以降）
 
 v0.1.0 は公開プレビューとして公開済み。以下は v0.2.0 以降で対応する。
@@ -516,3 +595,7 @@ v0.1.0 は公開プレビューとして公開済み。以下は v0.2.0 以降�
   - Cloudflare へデプロイ: <https://cf-seedling-carousel-navi.watanabe3ti.workers.dev/>
   - `works/`（実践例）を新設し、ナビ・サイドバー・LP・README 日英・DEV-MEMO を更新
   - 実装後に `carousel-navi-plan.html` を削除
+- 2026-12-10: Carousel Navi の cf 1.0 移行を調査。
+  - `cf@1.0.0`、Vite 8.4.2、`@cloudflare/vite-plugin` 2.0.1 の組み合わせを確認
+  - `cloudflare.config.ts` に `assets.directory` がなく、Vite の `public/` が静的アセットになることを確認
+  - Vite バンドラで移行する方針と手順を「cf 1.0 移行メモ」に記録（移行本体は未実行）
