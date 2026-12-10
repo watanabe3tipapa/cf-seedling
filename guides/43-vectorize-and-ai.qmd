@@ -3,6 +3,12 @@ title: "Gadget 43：Vectorize と AI アプリ構成"
 description: "ベクターデータベース Vectorize を使った RAG 形式の AI アプリ構成"
 ---
 
+::: {.callout-note title="検証状態"}
+最終確認日: 2026-12-10 / 対象: Cloudflare OS main（2026-12）、`cf` 1.0 系（該当ページ）。
+公式ドキュメントや上流 README を基準に整理しています。すべての手順を実機で再検証したものではないため、
+実行前に手元のバージョンで確認してください。
+:::
+
 「ドキュメントを読み込んで質問に答える」AI アプリ（RAG）を、Cloudflare だけで組み上げます。
 
 ## 目的

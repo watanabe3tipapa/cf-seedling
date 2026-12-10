@@ -3,6 +3,12 @@ title: "入門 3：Gatekeeper 連携"
 description: "Cloudflare OS の Gatekeeper で外部サービス（GitHub 等）と連携するための設定手順"
 ---
 
+::: {.callout-note title="検証状態"}
+最終確認日: 2026-12-10 / 対象: Cloudflare OS main（2026-12）、`cf` 1.0 系（該当ページ）。
+公式ドキュメントや上流 README を基準に整理しています。すべての手順を実機で再検証したものではないため、
+実行前に手元のバージョンで確認してください。
+:::
+
 Cloudflare OS の核となる「Gatekeeper」は、外部サービス（GitHub / Google / Notion / Slack 等）への
 アクセスを司る**独立した Worker（ドライバ）**です。安全性を重視した設計もここにあります。
 

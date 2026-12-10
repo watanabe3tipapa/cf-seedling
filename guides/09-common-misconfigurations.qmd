@@ -5,6 +5,10 @@ description: "Cloudflare OS の運用でやりがちな設定ミスを一覧化�
 
 「また同じミスをしない」ために、定番の設定ミスを一覧化します。
 
+::: {.callout-note title="検証状態"}
+2026-12-10 時点の上流 `docs/public-server.md` / `docs/oauth-signin.md` を確認して更新しています。
+:::
+
 ## 目的
 
 - ミスを事前に見つけられる（レビュー項目になる）
@@ -20,12 +24,12 @@ description: "Cloudflare OS の運用でやりがちな設定ミスを一覧化�
 |---|---|---|---|
 | 1 | `.dev.vars` を git にコミット | Secret 漏洩 | `.gitignore` に反映＋既存履歴から削除 |
 | 2 | コールバック URL が http | OAuth 拒否 | `https://` で完全一致 |
-| 3 | `ADMINS=["admin"]` を放置 | 誰でもログイン | 外部公開前に除去 |
+| 3 | サインアップ有効 / `ADMINS=["admin"]` を放置 | 誰でもログイン | サインアップ無効化＋`ADMINS` を自分へ |
 | 4 | `.wrangler/` を削除 | 全データ消失 | 消す前にバックアップ |
 | 5 | Node バージョン不揃い | `pnpm install` 失敗 | 22 LTS に固定 |
 | 6 | ポート重複のまま起動 | EADDRINUSE | 使用中ポートを先に kill |
-| 7 | `.dev.vars` に余白・引用符 | パースミス | 余計な空白・`"` を外す |
-| 8 | 前置 `--frozen-lockfile` を無視 | 更新後の挙動差異 | ロックファイルを尊重 |
+| 7 | `ADMINS` に素の文字列を書く | 認証時に JSON 解釈エラー | `ADMINS=["you@example.com"]` の配列にする |
+| 8 | `--frozen-lockfile` を無視 | 更新後の挙動差異 | ロックファイルを尊重 |
 | 9 | 公開しながらローカル想定の config | 認証破綻 | 公開環境用 config（[22](22-sample-configs.qmd)） |
 | 10 | ログを保存しない | 原因不明 | `tee` 等でログを保存（[05](05-logs-cheatsheet.qmd)） |
 
@@ -56,7 +60,8 @@ git log --all --oneline -- .dev.vars
 ## 確認
 
 - [ ] リポジトリに `.dev.vars` の履歴が残っていない
-- [ ] 公開サイトが既定 `admin` でない
+- [ ] 公開サイトでサインアップが無効化されている
+- [ ] `ADMINS` が既定 `admin` ではなく、JSON 配列になっている
 - [ ] ログ保存が有効
 
 ## 次に読む

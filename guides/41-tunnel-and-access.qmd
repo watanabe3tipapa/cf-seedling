@@ -3,6 +3,12 @@ title: "Gadget 41：Tunnel と Access で安全に公開"
 description: "ポートを開けずに公開する Zero Trust 指向（Tunnel + Access）"
 ---
 
+::: {.callout-note title="検証状態"}
+最終確認日: 2026-12-10 / 対象: Cloudflare OS main（2026-12）、`cf` 1.0 系（該当ページ）。
+公式ドキュメントや上流 README を基準に整理しています。すべての手順を実機で再検証したものではないため、
+実行前に手元のバージョンで確認してください。
+:::
+
 Cloudflare OS を自宅 NAS から公開するなら、ポートを開けない **Tunnel + Access** が最有力です。
 
 ## 目的

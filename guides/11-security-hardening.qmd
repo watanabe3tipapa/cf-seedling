@@ -6,6 +6,12 @@ description: "最小権限・ファイアウォール・不要機能の切り方
 「外部に晒しても大丈夫な状態」にするための最小権限・ファイアウォール・
 不要機能の切り方をまとめます。
 
+::: {.callout-note title="検証状態"}
+2026-12-10 時点の上流 `docs/public-server.md` / `docs/oauth-signin.md` と
+`packages/workshop-backend/src/auth/config.ts` を確認して更新しています。
+実機での外部公開テストは行っていません。
+:::
+
 ## 目的
 
 - 既定設定のまま外部公開して失敗しない
@@ -19,17 +25,48 @@ description: "最小権限・ファイアウォール・不要機能の切り方
 
 ## 手順（ベースライン）
 
-### 1. 既定 admin を除去する
+### 1. 管理者・サインアップ・認証方式を絞る
 
-`ADMINS` の既定 `["admin"]` をそのままにすると誰でもログインできます。
-公開前に必ず初期化または強弱を設定します。
+公開前に、次の 3 つを **別々に** 確認します。どれか 1 つでは守れません。
 
-```bash
-# 例：.dev.vars / 環境変数で管理者を絞る
-ADMINS="<あなただけのID>"
+**1) 管理者**
+
+`ADMINS` は **管理者の一覧** であり、ログイン許可リストではありません。
+`.dev.vars` / 環境変数では JSON 配列で書きます。
+
+```dotenv
+# 自分のアカウント（メール）に置き換える
+ADMINS=["you@example.com"]
 ```
 
-詳細は各 `packages/workshop-backend` の README を確認。
+既定の `["admin"]` は開発用です。`ADMINS="you@example.com"` のような素の文字列は
+`.dev.vars` では JSON 配列として解釈できず、認証時に失敗します。
+
+**2) サインアップ**
+
+サインアップは既定で有効（`signupsEnabled: true`）です。管理画面の設定で無効化します。
+`ADMINS` を絞っても、サインアップが開いていれば第三者は自分でアカウントを作れます。
+
+**3) パスワード認証**
+
+パスワード認証は既定で有効です。OAuth のみにするなら、`AUTH_GATEKEEPERS` と
+`DISABLE_PASSWORD_AUTH` を **セット** で設定します。
+
+```dotenv
+AUTH_GATEKEEPERS=cloudflare,google,github
+DISABLE_PASSWORD_AUTH=true
+```
+
+`AUTH_GATEKEEPERS` が空のとき、`DISABLE_PASSWORD_AUTH` はロックアウト防止のため
+無視されます（パスワード認証が残ります）。
+
+::: {.callout-note title="ローカル開発コマンドでは書き方が違う"}
+`pnpm dev-server` を shell から直接叩く場合、`ADMINS` はカンマ区切りの
+ユーザー名として渡します（例: `ADMINS=admin,grace pnpm dev-server`）。
+`.dev.vars` に書く場合は上記の JSON 配列です。
+:::
+
+詳細は上流の `docs/public-server.md` / `docs/oauth-signin.md` を確認してください。
 
 ### 2. ファイアウォールで公開面を絞る
 
@@ -38,6 +75,13 @@ ADMINS="<あなただけのID>"
 | 管理 UI | 社内/LAN IP、または VPN 経由のみ |
 | API / Gatekeeper | 必要最小の送信元のみ |
 | 外部公開 | **HTTPS リバースプロキシの後ろ**に置く |
+
+::: {.callout-warning title="HTTPS は認証ではない"}
+HTTPS は通信を暗号化するだけで、誰がアクセスできるかは制御しません。
+外部公開するなら、**Tunnel + Access**、VPN、またはアプリ側の認証を必ず組み合わせます。
+「HTTPS にしたから安全」で管理 UI を無認証のまま出さないでください
+（[41-tunnel-and-access](41-tunnel-and-access.qmd)）。
+:::
 
 ### 3. 不要な機能・ポートを切る
 
@@ -60,17 +104,20 @@ http のまま公開すると認証連携もまず動きません
 
 | 症状 | 原因 | 対処 |
 |---|---|---|
-| 誰でもログインできる | `ADMINS=["admin"]` 残存 | 公開前に必ず除去 |
+| 誰でもログインできる | サインアップ有効 / 既定 `ADMINS=["admin"]` 残存 | サインアップ無効化＋`ADMINS` を自分へ置換 |
+| 自分もログインできなくなった | `DISABLE_PASSWORD_AUTH` だけ設定（`AUTH_GATEKEEPERS` が空） | OAuth を allowlist に追加してから無効化 |
 | OAuth が回らない | http 公開 | HTTPS 化（TLS 終端 / Tunnel） |
 | Secret 露出 | `.dev.vars` をコミット | 履歴から削除しローテート |
-| 外部から管理 UI を触られる | 公開範囲が広すぎ | 管理 UI を VPN / LAN 内に制限 |
+| 外部から管理 UI を触られる | 公開範囲が広すぎ | 管理 UI を VPN / Access 内に制限 |
 | 監査が取れない | ログ未保存 | ログ保存運用を有効化 |
 
 ## 確認
 
-- [ ] 既定 `admin` が無い・強く保護されている
+- [ ] `ADMINS` が JSON 配列で、自分の管理アカウントになっている
+- [ ] サインアップが無効化されている
+- [ ] 認証方式（パスワード / OAuth / Access）を意図通りに選んだ
 - [ ] 管理面が外部に晒されていない
-- [ ] HTTPS でアクセスできる
+- [ ] HTTPS でアクセスでき、かつ Access / VPN などで認証されている
 - [ ] ログが保存されている
 
 ## 次に読む

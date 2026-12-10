@@ -3,6 +3,12 @@ title: "Gadget 35：Workers 基礎"
 description: "Cloudflare Workers のランタイム・バインディング・デプロイの基本を深掘り"
 ---
 
+::: {.callout-note title="検証状態"}
+最終確認日: 2026-12-10 / 対象: Cloudflare OS main（2026-12）、`cf` 1.0 系（該当ページ）。
+公式ドキュメントや上流 README を基準に整理しています。すべての手順を実機で再検証したものではないため、
+実行前に手元のバージョンで確認してください。
+:::
+
 Cloudflare OS を含む「Workers アプリ」を理解するための土台です。
 
 ## 目的

@@ -3,6 +3,12 @@ title: "入門 4：トラブルシューティング"
 description: "Cloudflare OS を自前で動かすときによくあるトラブルと対処法"
 ---
 
+::: {.callout-note title="検証状態"}
+最終確認日: 2026-12-10 / 対象: Cloudflare OS main（2026-12）、`cf` 1.0 系（該当ページ）。
+公式ドキュメントや上流 README を基準に整理しています。すべての手順を実機で再検証したものではないため、
+実行前に手元のバージョンで確認してください。
+:::
+
 ローカル／NAS で動かすときのよくある問題と解決方法をまとめます。
 
 ## 1. `pnpm install` が失敗する
@@ -62,9 +68,12 @@ kill <PID>          # 該当プロセスを終了
 
 ## 7. 認証が破綻する（LAN 内で誰でも見える）
 
-- **原因**: デフォルトで `ADMINS=["admin"]` が付いている
-- **対処**: 外部公開前は admin を外す／パスワードを忘れず強化。
-  詳細は [入門 2：QNAP NAS](02-qnap.qmd) を再確認。
+- **原因**: サインアップが既定で有効（`signupsEnabled: true`）。
+  さらに既定の `ADMINS=["admin"]` が残っている。
+- **対処**: 管理画面でサインアップを無効化し、`ADMINS` を自分（JSON 配列）へ置き換える。
+  OAuth のみにするなら `AUTH_GATEKEEPERS` と `DISABLE_PASSWORD_AUTH=true` をセットで。
+  詳細は [入門 2：QNAP NAS](02-qnap.qmd) と
+  [Gadget 11：セキュリティ強化](../guides/11-security-hardening.qmd) を再確認。
 
 ## 8. `wrangler login` を要求された
 
@@ -86,5 +95,5 @@ cat .wrangler/state/v3/*   # 例
 ## なかなか直らない時は
 
 - 公式: https://github.com/cloudflare/cloudflare-os (Issues / Discussions)
-- このサイトの [GitHub リポジトリ](https://github.com/watanabe3tipapa/cfos-sandbox) にも
+- このサイトの [GitHub リポジトリ](https://github.com/watanabe3tipapa/cf-seedling) にも
   発見した事象を追記して共有してください。

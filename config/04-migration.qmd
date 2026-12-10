@@ -3,6 +3,12 @@ title: "Wrangler 設定から移行する"
 description: "cf migrate で wrangler.jsonc / wrangler.toml を cloudflare.config.ts へ移す手順と、自動変換される項目・手動で直す項目の対応表"
 ---
 
+::: {.callout-note title="検証状態"}
+最終確認日: 2026-12-10 / 対象: Cloudflare OS main（2026-12）、`cf` 1.0 系（該当ページ）。
+公式ドキュメントや上流 README を基準に整理しています。すべての手順を実機で再検証したものではないため、
+実行前に手元のバージョンで確認してください。
+:::
+
 既存の Wrangler プロジェクトを cf 1.0 に移すときは、`cf migrate` を使います。
 設定ファイルを読み、`cloudflare.config.ts` を生成してくれます。ただし、
 **すべてが自動で終わるわけではありません**。移行後に手で直す項目を知っておくと、

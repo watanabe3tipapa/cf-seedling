@@ -3,6 +3,12 @@ title: "Gadget 53：workerd ランタイム素振り"
 description: "Cloudflare の worker ランタイム workerd を単体で触って内部を理解する"
 ---
 
+::: {.callout-note title="検証状態"}
+最終確認日: 2026-12-10 / 対象: Cloudflare OS main（2026-12）、`cf` 1.0 系（該当ページ）。
+公式ドキュメントや上流 README を基準に整理しています。すべての手順を実機で再検証したものではないため、
+実行前に手元のバージョンで確認してください。
+:::
+
 `pnpm run-local` が裏で使う workerd を単体で動かし、ランタイムの挙動を体感します。
 
 ## 目的

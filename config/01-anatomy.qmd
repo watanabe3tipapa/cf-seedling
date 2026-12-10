@@ -3,6 +3,12 @@ title: "config.ts の基本形を読む"
 description: "cloudflare.config.ts の最小構成を 1 行ずつ解剖し、entrypoint・compatibilityDate・env の役割と package.json / tsconfig の前提を整理する"
 ---
 
+::: {.callout-note title="検証状態"}
+最終確認日: 2026-12-10 / 対象: Cloudflare OS main（2026-12）、`cf` 1.0 系（該当ページ）。
+公式ドキュメントや上流 README を基準に整理しています。すべての手順を実機で再検証したものではないため、
+実行前に手元のバージョンで確認してください。
+:::
+
 `cf init` が生成する `cloudflare.config.ts` は、20 行ほどの小さなファイルです。
 まずはこの最小形を「読める」状態にします。ここが分かれば、バインディングが増えても、
 モード分岐が入っても、構造は同じだと見通せます。

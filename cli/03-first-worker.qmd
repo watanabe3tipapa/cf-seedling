@@ -3,6 +3,12 @@ title: "CLI 入門 3：最初の Worker を作る"
 description: "cf init で Worker プロジェクトを作成し、cloudflare.config.ts と cf dev の流れを理解する"
 ---
 
+::: {.callout-note title="検証状態"}
+最終確認日: 2026-12-10 / 対象: Cloudflare OS main（2026-12）、`cf` 1.0 系（該当ページ）。
+公式ドキュメントや上流 README を基準に整理しています。すべての手順を実機で再検証したものではないため、
+実行前に手元のバージョンで確認してください。
+:::
+
 `cf init` は、cf 1.0 の形式で新しい Worker プロジェクトを作成します。
 `cloudflare.config.ts`、Vite の設定、Worker のコード、型生成の仕組みが
 最初から揃っているため、設定の組み立てで迷いません。

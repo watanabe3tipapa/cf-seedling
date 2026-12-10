@@ -3,6 +3,12 @@ title: "Gadget 04：トラブルシューティング"
 description: "Cloudflare OS を自前で動かすときによくあるトラブルを「症状 → 原因 → 対処」で整理"
 ---
 
+::: {.callout-note title="検証状態"}
+最終確認日: 2026-12-10 / 対象: Cloudflare OS main（2026-12）、`cf` 1.0 系（該当ページ）。
+公式ドキュメントや上流 README を基準に整理しています。すべての手順を実機で再検証したものではないため、
+実行前に手元のバージョンで確認してください。
+:::
+
 ローカル（macOS）／NAS（QNAP）で動かすときによくある問題を、
 **症状 → 原因 → 対処**の形で検索しやすく整理しました。
 
@@ -62,8 +68,9 @@ description: "Cloudflare OS を自前で動かすときによくあるトラブ�
 - **対処**: x86_64 機を前提に。コンテナ上で `pnpm install` を先に確認
 
 ### 7. 外部公開したら誰でも見える
-- **原因**: 既定 `ADMINS=["admin"]` が残存
-- **対処**: 外部公開前に admin を外し、pass を強化（[11-security-hardening](11-security-hardening.qmd)）
+- **原因**: サインアップが有効（既定）/ `ADMINS=["admin"]` が残存
+- **対処**: サインアップを無効化し、`ADMINS` を自分（JSON 配列）へ。
+  外部公開は Access / VPN とセットで（[11-security-hardening](11-security-hardening.qmd)）
 
 ### 8. `wrangler login` を要求された
 - **原因**: `--use-workers-ai-binding` などアカウントが必要なモード

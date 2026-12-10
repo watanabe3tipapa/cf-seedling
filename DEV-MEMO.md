@@ -424,6 +424,20 @@ python3 scripts/check-content.py
 - 全 HTML の相対リンクを実ファイル存在で検証し、壊れ 0 件
 - SCSS テーマ（Cloudflare オレンジ）の反映を確認
 
+### 2026-12-10（v0.2.0 P0 正確性・安全性）
+
+| # | 項目 | 結果 |
+|---|---|---|
+| 1 | `ADMINS` を JSON 配列の実例へ統一 | 完了（`guides/11` / `21` / `09` / `08` / `02` / `tutorials/02` / `04`） |
+| 2 | `DISABLE_PASSWORD_AUTH` を `AUTH_GATEKEEPERS` とのセット条件に修正 | 完了 |
+| 3 | サインアップ既定 ON と LAN 公開時の危険を明記 | 完了 |
+| 4 | 外部公開を HTTPS だけでなく Access / VPN まで記載 | 完了 |
+| 5 | 本番 workerd デプロイの説明を「3 つの選択肢」に修正 | 完了（`tutorials/02` / `guides/02`） |
+| 6 | 検証状態 / 最終確認日 / 対象バージョンを各ページへ追加 | 完了（64 ファイル） |
+| 7 | 旧リポジトリ URL（cfos-showcase / sandbox）の残存を修正 | 完了 |
+| 8 | `scripts/check-content.py` | 通過（警告のみ） |
+| 9 | `quarto render --clean` / 内部リンク検査 | 89 HTML / 壊れ 0 件 |
+
 ## 公開前に直すこと（v0.2.0 以降）
 
 v0.1.0 は公開プレビューとして公開済み。以下は v0.2.0 以降で対応する。
@@ -431,12 +445,12 @@ v0.1.0 は公開プレビューとして公開済み。以下は v0.2.0 以降�
 ### P0（正確性・安全性）
 
 - [x] `tutorials/01` と `guides/45` の `scripts/run-local.mjs` 表記を現行の `.ts` に合わせる（v0.1.0 で修正）
-- [ ] `ADMINS` の説明を JSON 配列の実例に統一する
-- [ ] `DISABLE_PASSWORD_AUTH` の説明を、`AUTH_GATEKEEPERS` とのセット条件に直す
-- [ ] QNAP の LAN 公開時に、signup と既定認証の危険を明記する
-- [ ] 外部公開は「HTTPS にすれば安全」ではなく、認証・認可・公開範囲まで書く
-- [ ] 未検証の断定（ARM、性能値、本番 workerd デプロイ）を整理する
-- [ ] 各ガイドに「検証状態 / 最終確認日 / 対象バージョン」を追加する
+- [x] `ADMINS` の説明を JSON 配列の実例に統一する（2026-12-10）
+- [x] `DISABLE_PASSWORD_AUTH` の説明を、`AUTH_GATEKEEPERS` とのセット条件に直す（2026-12-10）
+- [x] QNAP の LAN 公開時に、signup と既定認証の危険を明記する（2026-12-10）
+- [x] 外部公開は「HTTPS にすれば安全」ではなく、認証・認可・公開範囲まで書く（2026-12-10）
+- [x] 未検証の断定（ARM、性能値、本番 workerd デプロイ）を整理する（2026-12-10）
+- [x] 各ガイドに「検証状態 / 最終確認日 / 対象バージョン」を追加する（2026-12-10）
 - [x] 非公式・商標の表明を README とフッターに明記する（v0.1.0 で対応）
 
 ### P1（公開品質）
@@ -473,3 +487,10 @@ v0.1.0 は公開プレビューとして公開済み。以下は v0.2.0 以降�
   - archify で architecture / sequence / workflow / lifecycle / dataflow を生成
   - 仕様 JSON を `zukan/specs/`、HTML を `zukan/diagrams/` に保存
   - 各図を iframe で埋め込むページと、図鑑の入口を追加
+- 2026-12-10: v0.2.0 P0（正確性・安全性）を反映。
+  - `ADMINS` を JSON 配列、`DISABLE_PASSWORD_AUTH` を `AUTH_GATEKEEPERS` とのセット条件に修正
+  - サインアップ既定 ON と LAN 公開時の危険、外部公開時の Access / VPN を明記
+  - 本番 workerd デプロイの説明を「3 つの選択肢」に修正
+  - 64 ファイルへ「検証状態 / 最終確認日 / 対象バージョン」を追加
+  - 旧リポジトリ URL の残存を修正
+  - `quarto render --clean` で 89 HTML、内部リンク壊れ 0 件

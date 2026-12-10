@@ -3,6 +3,12 @@ title: "Gadget 01：macOS セットアップ"
 description: "Cloudflare OS を macOS で動かすための前提条件・権限・セットアップの罠を整理"
 ---
 
+::: {.callout-note title="検証状態"}
+最終確認日: 2026-12-10 / 対象: Cloudflare OS main（2026-12）、`cf` 1.0 系（該当ページ）。
+公式ドキュメントや上流 README を基準に整理しています。すべての手順を実機で再検証したものではないため、
+実行前に手元のバージョンで確認してください。
+:::
+
 macOS で Cloudflare OS（`run-local`）を動かすときの前提条件、必要な権限、
 そして最初にハマりがちな罠を詰め込みます。
 

@@ -3,6 +3,12 @@ title: "Gadget 57：cf migrate で Wrangler から移行する"
 description: "既存の Wrangler プロジェクトを cf 1.0 の cloudflare.config.ts へ移行する手順と、手動対応が必要な項目を整理する"
 ---
 
+::: {.callout-note title="検証状態"}
+最終確認日: 2026-12-10 / 対象: Cloudflare OS main（2026-12）、`cf` 1.0 系（該当ページ）。
+公式ドキュメントや上流 README を基準に整理しています。すべての手順を実機で再検証したものではないため、
+実行前に手元のバージョンで確認してください。
+:::
+
 `cf migrate` は、既存の `wrangler.jsonc` / `wrangler.json` / `wrangler.toml` を読み、
 `cloudflare.config.ts` を生成する移行コマンドです。バインディング、ルート、トリガー、
 環境を変換し、`cf` を devDependency に追加します。

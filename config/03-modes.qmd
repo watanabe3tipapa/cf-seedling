@@ -3,6 +3,12 @@ title: "mode と isPreview で環境を分ける"
 description: "cloudflare.config.ts の関数形式を使い、staging / production / preview を分ける方法と、Wrangler の env 継承との違いを整理する"
 ---
 
+::: {.callout-note title="検証状態"}
+最終確認日: 2026-12-10 / 対象: Cloudflare OS main（2026-12）、`cf` 1.0 系（該当ページ）。
+公式ドキュメントや上流 README を基準に整理しています。すべての手順を実機で再検証したものではないため、
+実行前に手元のバージョンで確認してください。
+:::
+
 Wrangler では、`env.staging` のように環境ごとの差分だけを書き、トップレベルの
 設定を継承させられました。`cloudflare.config.ts` ではこの仕組みがありません。
 **モードごとに、完全な設定を 1 つ返します。**

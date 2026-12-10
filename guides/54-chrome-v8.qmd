@@ -3,6 +3,12 @@ title: "Gadget 54：What is Chrome V8?"
 description: "JavaScript/WebAssembly エンジン Chrome V8 を深掘り。Workers がなぜ速いのかの土台を理解する"
 ---
 
+::: {.callout-note title="検証状態"}
+最終確認日: 2026-12-10 / 対象: Cloudflare OS main（2026-12）、`cf` 1.0 系（該当ページ）。
+公式ドキュメントや上流 README を基準に整理しています。すべての手順を実機で再検証したものではないため、
+実行前に手元のバージョンで確認してください。
+:::
+
 Cloudflare Workers を速く動かす「心臓部」、Chrome V8 を深掘りします。
 
 ## 目的

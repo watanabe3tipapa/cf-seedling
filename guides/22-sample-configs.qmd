@@ -3,6 +3,12 @@ title: "Gadget 22：コピペ設定例集"
 description: "そのまま使える設定例。必ず注意書きを読んでから使う"
 ---
 
+::: {.callout-note title="検証状態"}
+最終確認日: 2026-12-10 / 対象: Cloudflare OS main（2026-12）、`cf` 1.0 系（該当ページ）。
+公式ドキュメントや上流 README を基準に整理しています。すべての手順を実機で再検証したものではないため、
+実行前に手元のバージョンで確認してください。
+:::
+
 すぐ使える設定例です。**注意書きを必ず読んでから**コピーしてください。
 
 ## 目的
@@ -22,7 +28,8 @@ ADMINS=["your_email_or_id"]
 ```
 
 ::: {.callout-warning title="使う前に必ず"}
-`ADMINS` を `admin` のまま本番に持ち込まない。
+`ADMINS` を `admin` のまま本番に持ち込まない。サインアップも既定で有効なので、
+管理画面で無効化する（[11-security-hardening](11-security-hardening.qmd)）。
 Secret は実値をコミットしない。
 :::
 

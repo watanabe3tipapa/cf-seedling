@@ -6,6 +6,11 @@ description: "QNAP NAS で Cloudflare OS を常時稼働させるための前提
 「常時稼働するセルフホスト環境」として QNAP NAS を使うときの前提、
 ストレージ設計、起動監視の考え方をまとめます。
 
+::: {.callout-note title="検証状態"}
+2026-12-10 時点の上流 README / docs を確認して更新しています。
+QNAP 実機での再検証は行っていません。
+:::
+
 ## 目的
 
 - NAS で Cloudflare OS を「壊れにくく、再起動で復帰する」形で動かす
@@ -17,9 +22,16 @@ description: "QNAP NAS で Cloudflare OS を常時稼働させるための前提
 - Container Station が動くこと（x86_64 機の QTS / QuTS hero）
 - ポート `8787` を LAN に公開できること
 
-::: {.callout-warning title="本番デプロイは COMING SOON"}
-Cloudflare OS の workerd 本番デプロイ手順は公式未整備です。
-そのため NAS 運用は「**開発用 `pnpm run-local` を常駐させて持ち上げる**」ことが現実解です。
+::: {.callout-warning title="本番デプロイの選択肢"}
+Cloudflare OS の動かし方は 3 つに分かれます。
+
+- **ローカル確認**: `pnpm run-local`（本番用ではない）
+- **Cloudflare アカウントへデプロイ**: 公式の
+  [deploy フロー](https://os.cloudflare.app/deploy) と
+  [cloudflare-os-starter](https://github.com/cloudflare/cloudflare-os-starter)
+- **自前サーバーで workerd**: 公式手順は **COMING SOON**（2026-12 時点）
+
+NAS 運用は 3 つ目の代替として、`pnpm run-local` を常駐させる構成です。
 :::
 
 ## 手順
@@ -71,7 +83,8 @@ docker run -d --name cfos \
 |---|---|---|
 | NAS 再起動後に消えている | コンテナ停止 / データがボリューム外 | 「再起動時に自動開始」ON ＋ `.wrangler` をボリュームへ |
 | ARM 機で `pnpm install` が失敗 | ネイティブバイナリ非サポート | x86_64 機へ変更、またはコンテナ上で先に検証 |
-| 外部公開して誰でもログインされる | `ADMINS=["admin"]` の初期値が残存 | [Gadget 11](11-security-hardening.qmd) で初期化を除去 |
+| LAN 内の誰でもアカウントを作れる | サインアップが既定で有効 | 管理画面でサインアップを無効化（[Gadget 11](11-security-hardening.qmd)） |
+| 外部公開して誰でもログインされる | 既定 `ADMINS=["admin"]` 残存 | `ADMINS` を自分へ置換＋サインアップ無効化（[Gadget 11](11-security-hardening.qmd)） |
 | CPU 負荷が高い | 常駐ランタイムのリソース | [Gadget 15](15-resource-sizing.qmd) で見積り・制限 |
 
 ## 確認

@@ -6,10 +6,21 @@ description: "Cloudflare OS を QNAP NAS 上で常時稼働させるための現
 macOS だけで試した後は、**使いたい時にいつでも立ち上がっている**セルフホスト環境を
 目指したくなります。QNAP NAS 上で常時稼働させる方法を整理します。
 
+::: {.callout-note title="検証状態"}
+2026-12-10 時点の上流 README / docs を確認して更新しています。
+QNAP 実機での再検証は行っていません。
+:::
+
 ::: {.callout-warning title="最初に知っておく制約"}
-記事時点（2026-08）では、Cloudflare OS の**本番用 workerd デプロイの公式手順は
-まだ「COMING SOON」**です。つまり「プロダクション用の公式セットアップ」は存在せず、
-基礎的な構成（= 開発用の `pnpm run-local`）を常駐させて持ち上げる運用が現実解です。
+Cloudflare OS の動かし方は 3 つに分かれます。
+
+- **ローカル確認**: `pnpm run-local`。手軽だが本番用ではない
+- **Cloudflare アカウントへデプロイ**: 公式の
+  [deploy フロー](https://os.cloudflare.app/deploy) と
+  [cloudflare-os-starter](https://github.com/cloudflare/cloudflare-os-starter)
+- **自前サーバーで workerd**: 公式手順は **COMING SOON**（2026-12 時点）
+
+このページの QNAP 常駐は、3 つ目の代替として `pnpm run-local` を常駐させる構成です。
 :::
 
 ## 推奨ルート：Container Station で Node コンテナを常駐
@@ -43,19 +54,41 @@ QTS 上に SSH で入り、Entware / opkg から `nodejs` を入れる方法も�
 
 ## 外部公開（LAN の外から使う場合）
 
-- **LAN 内だけ**: `http://<NAS-IP>:8787` で全端末から使えます。まずはここから。
+**LAN 内でも、いきなり全端末に開放しないでください。** 既定では username/password と
+`/signup` が有効で、サインアップの初期値は `true` です。LAN 内の誰でもアカウントを作り、
+AI リソースを使える可能性があります。
+
+- **LAN 内だけ**:
+  - まず管理画面でサインアップを無効化する
+  - `ADMINS` を自分の管理アカウントへ置き換える
+  - 必要なら Cloudflare Access や VPN の内側に置く
 - **外から使う場合**:
   - 必ず **HTTPS** にします（OAuth クライアントは http を拒否する場合が多い）。
+  - ただし **HTTPS は通信の暗号化であり、認証ではありません**。
+    Tunnel + Access、VPN、アプリ側の認証をセットで設計します。
   - QNAP の Reverse Proxy（アプリケーションポート設定）または Caddy / nginx で TLS を終端。
-  - クレジットカード不要で楽なら **Cloudflare Tunnel（`cloudflared`）** が有力。
+  - クレジットカード不要で楽なら **Cloudflare Tunnel（`cloudflared`）+ Access** が有力。
+  - 管理 UI を無認証のまま外部へ出さない。
 
 ## 認証まわり（忘れずに設定する）
 
-- 既定のまま外に出すと、`ADMINS=["admin"]` で誰でもログインできます（開発用構成）。
-- 実際に外部公開するときは:
-  - パスワード・認証を必ず設定する
-  - `DISABLE_PASSWORD_AUTH=false`（デフォルト）のまま利用
-  - できれば password を強くし、**admin を削除** or 絞る
+- `ADMINS` は **管理者の一覧** であり、ログイン許可リストではありません
+  - JSON 配列で書く: `ADMINS=["you@example.com"]`
+  - 既定の `["admin"]` は開発用。自分の管理アカウントへ置き換える
+- サインアップは既定で有効（`signupsEnabled: true`）
+  - 管理画面の設定で無効化する。**LAN 公開だけでも無効化する**
+- パスワード認証は既定で有効
+  - OAuth のみにするなら `AUTH_GATEKEEPERS=cloudflare,google,github` と
+    `DISABLE_PASSWORD_AUTH=true` をセットで設定する
+  - `AUTH_GATEKEEPERS` が空だと、ロックアウト防止のため `DISABLE_PASSWORD_AUTH` は無視される
+- Cloudflare Access を使う構成では、Access が認証を担当し、
+  パスワード認証とサインアップは無効になる
+
+::: {.callout-warning title="ADMINS だけでは守れない"}
+`ADMINS` から `admin` を外しても、サインアップが有効なら第三者はアカウントを作れます。
+「管理者を絞る」「サインアップを閉じる」「認証方式を決める」は別の作業です。
+詳しくは [Gadget 11：セキュリティ強化](../guides/11-security-hardening.qmd) を参照してください。
+:::
 
 ## データのバックアップ
 
@@ -69,7 +102,7 @@ QTS 上に SSH で入り、Entware / opkg から `nodejs` を入れる方法も�
 2. clone + pnpm install --frozen-lockfile
 3. pnpm run-local（8787 公開）
 4. 再起動時自動起動 / ポートマッピング
-5. （外使用時）HTTPS + 認証 + cloudflared
+5. （外使用時）HTTPS + Access + サインアップ無効化
 ```
 
 ## 次のステップ
