@@ -1,8 +1,8 @@
 # carousel-navi
 
 国立国会図書館「リサーチ・ナビ」の調べ方案内・特別コレクションを
-carousel でめぐる小さなビューアです。Cloudflare Workers の実践例として、
-サイト本体（Quarto）とは独立して動かします。
+carousel でめぐる小さなビューアです。cf CLI 1.0 の `cloudflare.config.ts` と
+Vite バンドラを使う実践例として、サイト本体（Quarto）とは独立して動かします。
 
 - 公開 URL: <https://cf-seedling-carousel-navi.watanabe3ti.workers.dev/>
 - 解説ページ: [`works/carousel-navi.qmd`](../../works/carousel-navi.qmd)
@@ -12,12 +12,14 @@ carousel でめぐる小さなビューアです。Cloudflare Workers の実践�
 
 ```text
 carousel-navi/
-├── src/index.ts        # /api/search と静的アセットの入口
+├── index.html            # Vite の入口。画面の HTML
 ├── public/
-│   ├── index.html
-│   ├── styles.css
-│   └── app.js
-├── wrangler.jsonc      # Worker + Static Assets
+│   ├── styles.css        # carousel / レスポンシブ
+│   └── app.js            # 検索・お気に入り・ドラッグ操作
+├── src/index.ts          # Worker（/api/search と /api/health）
+├── cloudflare.config.ts  # Worker・静的アセット・バインディング
+├── vite.config.ts        # Cloudflare Vite plugin
+├── pnpm-workspace.yaml   # esbuild / workerd のビルド許可
 └── package.json
 ```
 
@@ -26,33 +28,68 @@ carousel-navi/
   - NDL API の XML を JSON に正規化
   - Cache API で 1 時間キャッシュ
 - `/api/health` で稼働確認
+- `/api/*` だけ Worker を先に通し、画面は Vite の静的アセットを優先
 - お気に入りはブラウザの `localStorage` のみ（サーバー保存なし）
 
 ## 前提条件
 
-- Node.js: 22 LTS 以上
+- Node.js: cf が対応する LTS / active release
 - pnpm: 10.x 以上
-- wrangler: `package.json` で固定（4.77.0）
+- `cf`: `package.json` で固定（1.0.0 系）
+
+```bash
+node --version
+pnpm --version
+pnpm exec cf --version
+```
 
 ## 動かす
 
 ```bash
 pnpm install
-pnpm dev        # http://localhost:8787
+pnpm run dev        # cf dev（既定は http://localhost:5173/）
+```
+
+## 型チェックとビルド
+
+```bash
+pnpm run types      # cf workers types → .cloudflare/types/
+pnpm run check      # 型チェック
+pnpm run build      # cf build → .cloudflare/output/v1/
 ```
 
 ## デプロイ
 
+対話環境では cf にログインしてからデプロイします。
+
 ```bash
-pnpm deploy     # wrangler deploy
+pnpm exec cf auth login
+pnpm run deploy     # cf deploy
 ```
 
-このプロジェクトは、検証済みの wrangler でデプロイしています。
-`cf` 1.0 / `cloudflare.config.ts` への移行は今後の課題です
-（[config.ts 特集](../../config/index.qmd) を参照）。
+CI やスクリプトでは API トークンを使います。
+
+```bash
+CLOUDFLARE_API_TOKEN=... CLOUDFLARE_ACCOUNT_ID=... pnpm run deploy
+```
+
+`cf deploy --dry-run` は認証なしで、アップロードせずに内容を検証できます。
+
+```bash
+pnpm exec cf deploy --dry-run
+```
 
 ## 注意
 
+- このプロジェクトは **Cloudflare OS ではありません**。Cloudflare OS には `cf migrate` を適用しません。
 - レファ協 API は無認証・オープンアクセスですが、過度なリクエストは避けてください。
 - 取得データの再利用条件はレファ協の利用規約に従います。
 - 本ツールは非公式です。国立国会図書館および Cloudflare, Inc. とは関係ありません。
+- `.cloudflare/` は生成物なのでコミットしません。
+
+## 参考
+
+- [実践例：Carousel Navi を cf 1.0 へ移行する](../../works/carousel-navi.qmd)
+- [Gadget 56：cloudflare.config.ts](../../guides/56-cloudflare-config-ts.qmd)
+- [Gadget 57：cf migrate](../../guides/57-cf-migrate-wrangler.qmd)
+- [Gadget 58：cf のビルド・デプロイと CI](../../guides/58-cf-build-deploy-ci.qmd)

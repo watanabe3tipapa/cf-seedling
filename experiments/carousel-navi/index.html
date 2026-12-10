@@ -11,7 +11,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500;700;900&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="./styles.css">
+  <link rel="stylesheet" href="/styles.css">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23e67e22'/%3E%3Ctext x='32' y='42' text-anchor='middle' font-family='serif' font-size='28' fill='white'%3ECN%3C/text%3E%3C/svg%3E">
 </head>
 <body>
@@ -46,7 +46,7 @@
         </p>
         <p class="hero-note">
           データ: <a href="https://crd.ndl.go.jp/jp/help/general/help_07.html" rel="noopener">レファレンス協同データベース API 2.0</a>
-          （<code>lib-id=1110001</code>） / 構成: Cloudflare Workers + Static Assets
+          （<code>lib-id=1110001</code>） / 構成: cf 1.0 + Vite / Cloudflare Workers
         </p>
       </div>
     </section>
@@ -131,8 +131,8 @@
             <p>ブラウザから直接 XML を扱わず、<code>/api/search</code> が CQL を組み立て、XML を JSON に整えます。1 時間の Cache API キャッシュ付き。</p>
           </article>
           <article>
-            <h3>静的アセットは同じ Worker から</h3>
-            <p>HTML / CSS / JS は Workers Static Assets として配信。Pages と Worker を分けず、小さく保っています。</p>
+            <h3>静的アセットは Vite から</h3>
+            <p>HTML / CSS / JS は Vite のビルド出力を Workers Static Assets として配信。Pages と Worker を分けず、小さく保っています。</p>
           </article>
           <article>
             <h3>状態は端末の中だけ</h3>
@@ -171,6 +171,6 @@
     </article>
   </template>
 
-  <script src="./app.js" defer></script>
+  <script src="/app.js" defer></script>
 </body>
 </html>

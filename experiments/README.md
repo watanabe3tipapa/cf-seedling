@@ -6,6 +6,7 @@ Quarto のレンダリング対象には含めていません。
 | ディレクトリ | 内容 |
 |---|---|
 | `hello-worker/` | `cloudflare.config.ts` と Vite プラグインの最小構成 |
+| `carousel-navi/` | cf 1.0 + Vite で公開中の実践例。Wrangler からの移行記録も兼ねる |
 
 ## 方針
 

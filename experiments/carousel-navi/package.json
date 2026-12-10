@@ -5,25 +5,19 @@
   "type": "module",
   "description": "NDL Research Navi を起点にした carousel ビューア。Cloudflare Workers の実践例。",
   "scripts": {
-    "dev": "wrangler dev",
-    "deploy": "wrangler deploy",
-    "types": "wrangler types"
+    "dev": "cf dev",
+    "build": "cf build",
+    "deploy": "cf deploy",
+    "types": "cf workers types",
+    "check": "cf workers types && tsc --noEmit"
   },
   "dependencies": {
     "fast-xml-parser": "^5.2.5"
   },
   "devDependencies": {
-    "@cloudflare/vite-plugin": "^2.0.1",
-    "@cloudflare/workers-types": "^4.20260317.1",
+    "@cloudflare/vite-plugin": "^2.0.0",
+    "cf": "^1.0.0",
     "typescript": "^5.9.3",
-    "vite": "^8.4.2",
-    "wrangler": "4.77.0"
-  },
-  "pnpm": {
-    "onlyBuiltDependencies": [
-      "esbuild",
-      "sharp",
-      "workerd"
-    ]
+    "vite": "^8.4.2"
   }
 }

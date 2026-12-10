@@ -1,60 +1,200 @@
 ---
-title: "実践例：Carousel Navi"
-description: "国立国会図書館リサーチ・ナビを起点に、調べ方案内と特別コレクションを carousel でめぐる Workers アプリの実装記録"
+title: "実践例：Carousel Navi を cf 1.0 へ移行する"
+description: "Wrangler で公開していた Workers アプリを、cf 1.0 の cloudflare.config.ts と Vite バンドラへ移行した記録。設定・静的アセット・デプロイまでを教材として残す"
 ---
 
 ::: {.callout-note title="検証状態"}
-最終確認日: 2026-12-10 / 対象: Cloudflare Workers（wrangler 4.77.0）、レファレンス協同データベース API 2.0。
-公開 URL と API の応答は実機で確認済みです。UI のすべての操作を網羅テストしたものではありません。
+最終確認日: 2026-12-10 / 対象: `cf` 1.0.0、`@cloudflare/vite-plugin` 2.0.1、Vite 8.4.2、
+レファレンス協同データベース API 2.0。`cf dev` / `cf build` / `cf deploy --dry-run` /
+`cf deploy` を実機で実行し、公開 URL と API の応答を確認済みです。
+UI のすべての操作を網羅テストしたものではありません。
 :::
 
 ::: {.callout-tip title="公開中"}
 - ツール: <https://cf-seedling-carousel-navi.watanabe3ti.workers.dev/>
 - コード: <https://github.com/watanabe3tipapa/cf-seedling/tree/main/experiments/carousel-navi>
+- 移行前の設定: `wrangler.jsonc`（git 履歴に残しています）
 :::
 
-## これは何か
+## このページの位置づけ
 
-国立国会図書館の「リサーチ・ナビ」は、調べものに役立つ情報をテーマや資料ごとに紹介する
-調べ方案内サービスです。Carousel Navi は、その調べ方案内と特別コレクションを
-**横に流れる carousel** で眺める小さなビューアです。
+Carousel Navi は、国立国会図書館「リサーチ・ナビ」の調べ方案内と特別コレクションを
+carousel でめぐる小さなビューアです。最初は Wrangler 4.77.0 で公開しました。
+このページは、そのアプリを **cf 1.0 の `cloudflare.config.ts` と Vite バンドラへ移行した記録** です。
 
-- 起点を「調べ方案内」と「特別コレクション」から選ぶ
-- 検索語から関連する項目を carousel でめぐる
-- 気になった項目はリサーチ・ナビ本体へ
-- お気に入りは端末の `localStorage` にだけ保存
+単なるコマンド集ではなく、次の 3 つをセットで残します。
 
-アカウントもデータベースも持たないので、まずは安全に「置いて動かす」ことだけを試せます。
+- 何を変えたか（設定・ビルド・デプロイ）
+- なぜそう判断したか（Wrangler を残す部分と、移す部分）
+- どこでつまずいたか（`cf migrate` の生成物と手動修正）
 
-## 実際の画面
+## 移行前後
 
-<iframe src="https://cf-seedling-carousel-navi.watanabe3ti.workers.dev/" title="Carousel Navi のライブデモ" style="width:100%;height:760px;border:1px solid #ddd;border-radius:12px;background:#f7f5f0;" loading="lazy"></iframe>
-
-↑ 埋め込みが表示されない場合は [公開 URL](https://cf-seedling-carousel-navi.watanabe3ti.workers.dev/) を直接開いてください。
-
-## 構成
-
-| 層 | 担当 | 実装 |
+| 観点 | 移行前（Wrangler） | 移行後（cf 1.0） |
 |---|---|---|
-| フロントエンド | 検索 UI、carousel、お気に入り | HTML / CSS / Vanilla JS |
-| Worker | `/api/search` の組み立て、XML → JSON、キャッシュ | TypeScript |
-| 静的配信 | HTML / CSS / JS | Workers Static Assets |
-| 外部 API | 調べ方案内・特別コレクションの検索 | レファ協 API 2.0（XML） |
-| 保存 | お気に入りだけ端末内 | `localStorage` |
+| 設定 | `wrangler.jsonc` | `cloudflare.config.ts` |
+| ビルド | `wrangler deploy` が内包 | `cf build` → `.cloudflare/output/v1/` |
+| 開発 | `wrangler dev` | `cf dev`（Vite） |
+| デプロイ | `wrangler deploy` | `cf deploy` |
+| 静的アセット | `assets.directory = ./public` | Vite の `public/` と root の `index.html` |
+| 型 | `wrangler types` | `cf workers types` → `.cloudflare/types/` |
+| 設定の型 | JSONC | TypeScript（`defineConfig`） |
+| 公開 URL | `cf-seedling-carousel-navi.watanabe3ti.workers.dev` | 同じ |
 
-Pages と Worker を分けず、**1 つの Worker に静的アセットも同居**させています。
-小さなツールでは、デプロイ対象が 1 つにまとまるほうが壊れにくいからです。
+Worker 名を変えなかったため、公開 URL は移行後も同じです。
+
+## なぜ移行したか
+
+cf 1.0 は、Workers の設定を TypeScript のモジュールとして書く CLI です。
+Carousel Navi は次の条件を満たしていたため、移行の題材に向いていました。
+
+- Worker 1 つ、外部 API 1 つ、静的アセット 3 ファイルの小さな構成
+- `wrangler.jsonc` に複雑な env 継承や Durable Objects がない
+- すでに Vite でビルドできる（`@cloudflare/vite-plugin` を追加するだけ）
+- 公開 URL を変えずに移行できる
+
+一方で、**Cloudflare OS 本体は Wrangler + `pnpm run-local` のまま** にしています。
+cf 1.0 は自前の Worker 実験で使い、既存の運用系には `cf migrate` を適用しません。
+この切り分けは [Gadget 55](../guides/55-cf-cli-1.0.qmd) にまとめています。
+
+## 移行の流れ（実際に実行した順）
+
+1. 作業ブランチを切る（`cf migrate` は clean worktree を要求）
+2. `@cloudflare/vite-plugin` と `vite` を追加し、`vite.config.ts` を作る
+3. `cf migrate --dry-run` で変更予定を確認
+4. `cf migrate` を実行
+5. 生成された `cloudflare.config.ts` を読み、手動で整える
+6. `public/index.html` を root の `index.html` へ移す
+7. Worker を `env` バインディング経由に書き換える
+8. `package.json` の scripts と `tsconfig.json` を cf 用に更新
+9. `cf workers types` / `cf build` / `cf deploy --dry-run` / `cf dev`
+10. `cf deploy` で同じ Worker 名へデプロイ
+11. 公開 URL を確認して `wrangler.jsonc` を削除
+12. このページと README を更新
+
+## 生成された cloudflare.config.ts
+
+`cf migrate` が生成した設定を、最終的に次の形にしました。
+
+```ts
+import { bindings, defineConfig } from "cf/config";
+import * as entrypoint from "./src/index.ts" with { type: "cf-worker" };
+
+export default defineConfig({
+  worker: {
+    name: "cf-seedling-carousel-navi",
+    compatibilityDate: "2026-03-17",
+    entrypoint,
+    observability: {
+      enabled: true,
+    },
+    assets: {
+      // API だけ Worker を先に通し、画面は Vite の静的アセットを優先する。
+      runWorkerFirst: ["/api/*"],
+    },
+    env: {
+      ASSETS: bindings.assets(),
+      CRD_API_ORIGIN: bindings.text("https://crd.ndl.go.jp"),
+      NDL_LIB_ID: bindings.text("1110001"),
+    },
+  },
+});
+```
+
+### 読むポイント
+
+- **`entrypoint` は import する**: `with { type: "cf-worker" }` を付けると、
+  Worker の export とバインディングの型が推論されます。`cf migrate` は文字列パスを生成しますが、
+  ここでは型推論を優先して import に変えました。
+- **`compatibilityDate` は移行前を維持**: Wrangler の `2026-03-17` をそのまま残しました。
+  新規プロジェクトなら `cf init` が生成する日付で構いませんが、既存アプリでは
+  ランタイムの挙動変更を意図せず持ち込まないほうが安全です。
+- **`assets.runWorkerFirst`**: `/api/*` だけ Worker を先に通します。
+  それ以外は Vite がビルドした静的アセットが優先されます。
+- **`env` は「つなぎ目」**: `ASSETS` は `bindings.assets()`、API の定数は `bindings.text()`。
+  設定に実値を直書きするのではなく、ビルダーを通すのが `cloudflare.config.ts` の作法です。
+- **`assets.directory` は存在しない**: 静的アセットの置き場所は Vite 側で決まります。
+  ここが Wrangler からの最大の差分です。
+
+## 静的アセットは Vite の public/ へ
+
+Wrangler では `assets.directory = "./public"` と書いていました。
+cf 1.0 の Vite バンドラでは、**Vite の client build 出力がそのまま静的アセット** になります。
+`public/` は Vite の `publicDir` なので、CSS と JS はそのままコピーされます。
 
 ```text
 experiments/carousel-navi/
-├── src/index.ts            # /api/search と静的アセットの入口
+├── index.html              # Vite の入口。画面の HTML
 ├── public/
-│   ├── index.html          # 画面
-│   ├── styles.css          # carousel / レスポンシブ
-│   └── app.js              # 検索・お気に入り・ドラッグ操作
-├── wrangler.jsonc          # Worker + assets の設定
+│   ├── styles.css          # そのまま配信される
+│   └── app.js              # そのまま配信される
+├── src/index.ts            # Worker（/api/*）
+├── cloudflare.config.ts    # Worker とバインディング
+├── vite.config.ts          # Cloudflare Vite plugin
+├── pnpm-workspace.yaml     # esbuild / workerd のビルド許可
 └── package.json
 ```
+
+`index.html` は Vite の入口なので、`public/` ではなく **root** に置きます。
+CSS / JS は `public/` に残し、HTML からは `/styles.css` `/app.js` と絶対パスで参照します。
+
+```html
+<link rel="stylesheet" href="/styles.css">
+...
+<script src="/app.js" defer></script>
+```
+
+`cf build` の出力は次のようになります。
+
+```text
+.cloudflare/output/v1/workers/default/bundle/index.js
+.cloudflare/output/v1/workers/default/assets/index.html
+.cloudflare/output/v1/workers/default/assets/styles.css
+.cloudflare/output/v1/workers/default/assets/app.js
+```
+
+## Worker 側：設定を env から読む
+
+`cloudflare.config.ts` で宣言した値は、Worker 側の `env` から読めます。
+
+```ts
+interface Env {
+  ASSETS: Fetcher;
+  CRD_API_ORIGIN: string;
+  NDL_LIB_ID: string;
+}
+
+export default {
+  async fetch(request, env, ctx): Promise<Response> {
+    const url = new URL(request.url);
+
+    if (url.pathname === "/api/search") {
+      return handleSearch(request, env, ctx);
+    }
+
+    return env.ASSETS.fetch(request);
+  },
+} satisfies ExportedHandler<Env>;
+```
+
+検索 API の組み立ては、設定値をそのまま使います。
+
+```ts
+function buildUpstreamUrl(query: string, type: ResultType, limit: number, env: Env): string {
+  const cql = `anywhere any ${query}`;
+  const params = new URLSearchParams({
+    type,
+    "lib-id": env.NDL_LIB_ID,
+    query: cql,
+    results_num: String(limit),
+    results_format: "xml",
+  });
+  return `${env.CRD_API_ORIGIN}/api/refsearch?${params.toString()}`;
+}
+```
+
+これで、API の向き先や国立国会図書館の `lib-id` を、コードではなく設定で変えられます。
+`cf workers types` が `.cloudflare/types/index.d.ts` を生成するため、`env` の補完も効きます。
 
 ## API の扱い
 
@@ -65,30 +205,10 @@ experiments/carousel-navi/
 GET /api/search?q=地図&type=manual&limit=20
 ```
 
-Worker 側では、`type` に応じて CQL を組み立て、`lib-id=1110001`（国立国会図書館）で絞ります。
-
-```ts
-const cql = `anywhere any ${query}`;
-const params = new URLSearchParams({
-  type,
-  "lib-id": "1110001",
-  query: cql,
-  results_num: String(limit),
-  results_format: "xml",
-});
-```
-
-XML は `fast-xml-parser` で読み、画面に必要な項目だけに正規化します。
-
-```ts
-{
-  id, type, title, summary,
-  rnaviUrl, crdUrl, updated, library
-}
-```
-
-- `manual` は `theme` / `guide`
-- `collection` は `col-name` / `outline`
+- `type`: `manual`（調べ方案内）または `collection`（特別コレクション）
+- `lib-id=1110001`（国立国会図書館）で絞る
+- XML は `fast-xml-parser` で読み、画面に必要な項目だけに正規化
+- `manual` は `theme` / `guide`、`collection` は `col-name` / `outline`
 - `note` からリサーチ・ナビ本体の URL を抽出
 - 概要は 360 文字で切り、カードの高さを揃える
 
@@ -117,52 +237,73 @@ if (hit) return json({ ...(await hit.json()), cached: true });
 - 読み込み中はスケルトン、失敗時は `role="status"` にエラーを出す
 - `prefers-reduced-motion` を尊重する
 
-## デプロイ
+## 移行でつまずいたこと
+
+| 症状 | 原因 | 対処 |
+|---|---|---|
+| `cf migrate --dry-run` の設定例と、実際の生成物が違う | dry-run は簡略化したプレビューを出す | 生成後に `cloudflare.config.ts` を必ず読む |
+| `assets.directory` を書く場所がない | `cloudflare.config.ts` は Vite の出力を使う | `public/` と root の `index.html` を Vite の作法に合わせる |
+| `/` が表示されない | Vite の入口 HTML が `public/` にあった | `index.html` を root へ移す |
+| `env.ASSETS` が型にない | バインディングを宣言していない | `ASSETS: bindings.assets()` を追加する |
+| `cf deploy` が認証で止まる | cf 独自のログインがない | `cf auth login`、または `CLOUDFLARE_API_TOKEN` + `CLOUDFLARE_ACCOUNT_ID` |
+| `pnpm install` でビルドスクリプトが無視される | pnpm 10 の許可制 | `pnpm-workspace.yaml` の `allowBuilds` に `esbuild` / `workerd` を入れる |
+| scripts が Wrangler のまま | `cf migrate` は build しか書き換えない | `dev` / `deploy` / `types` / `check` を手で cf に変える |
+
+`cf migrate` は必須の follow-up が残ると exit 1 で止まります。
+これは失敗ではなく「人間の判断待ち」です。`--force` は clean worktree のチェック以外を
+回避しないため、生成物を読んでから手で直します。
+
+## コマンドと確認
 
 ```bash
 cd experiments/carousel-navi
 pnpm install
-pnpm dev        # ローカル確認（http://localhost:8787）
-pnpm deploy     # wrangler deploy
+pnpm run types          # cf workers types
+pnpm run check          # 型チェック
+pnpm run build          # cf build
+pnpm exec cf deploy --dry-run
+pnpm run dev            # cf dev（既定は http://localhost:5173/）
+pnpm run deploy         # cf deploy
 ```
 
-`wrangler.jsonc` の要点は次のとおりです。
+デプロイ時の認証は、対話環境なら `cf auth login`、CI やスクリプトなら
+`CLOUDFLARE_API_TOKEN` と `CLOUDFLARE_ACCOUNT_ID` を使います。
+`cf deploy --dry-run` は認証なしで動きます。
 
-```jsonc
-{
-  "name": "cf-seedling-carousel-navi",
-  "main": "src/index.ts",
-  "compatibility_date": "2026-03-17",
-  "assets": {
-    "directory": "./public",
-    "binding": "ASSETS"
-  }
-}
-```
+## 検証結果
 
-今回は `cf` 1.0 ではなく、検証済みの wrangler 4.77.0 でデプロイしました。
-`cloudflare.config.ts` へ移行する場合は、[config.ts 特集](../config/index.qmd) と
-[Gadget 57：cf migrate](../guides/57-cf-migrate-wrangler.qmd) を参照してください。
+| 項目 | 結果 |
+|---|---|
+| `/` | 200 / `text/html` |
+| `/styles.css` | 200 / `text/css` |
+| `/app.js` | 200 / `text/javascript` |
+| `/api/health` | 200 / JSON |
+| `/api/search?q=地図&type=manual` | 411 件中 2 件を取得 |
+| `/api/search?q=文庫&type=collection` | 127 件中 2 件を取得 |
+| 同じ検索の 2 回目 | `cached: true` |
+| デプロイ | 成功（Version ID `f3c05d55-b7ba-468e-927b-23cc8a2f58a9`） |
 
-## 注意していること
+## wrangler.jsonc を削除した理由
 
-::: {.callout-warning title="外部 API の礼儀"}
-- レファ協 API は無認証・オープンアクセスですが、過度なリクエストは避けます。
-- 取得データの再利用条件は [レファ協の利用規約](https://crd.ndl.go.jp/jp/help/general/help_07.html) に従います。
-- リサーチ・ナビの全コンテンツが API で取得できるわけではありません。
-- 本ツールは非公式です。国立国会図書館および Cloudflare, Inc. とは関係ありません。
-:::
+`cloudflare.config.ts` があると、cf は `wrangler.jsonc` を読みません。
+設定が 2 つあると、どちらが正しいか分からなくなるため、デプロイ成功後に削除しました。
+
+- 移行前の設定は git 履歴に残る
+- Cloudflare OS 側は Wrangler のままなので、混同しない
+- このアプリでは cf 1.0 を唯一の設定とする
 
 ## これから
 
 - KV / D1 にお気に入りを保存する（端末をまたぐ）
 - 検索履歴から「関連する起点」を提案する
 - Workers AI で概要をやさしく言い換える
-- `cloudflare.config.ts` へ移行して cf 1.0 の実践例にする
+- `cf previews deploy` で PR ごとのプレビューを試す
+- `cf deploy --prebuilt` を使う CI に寄せる
 
 ## 次に読む
 
-- 実装の背景 → [Gadget 35：Workers の基本](../guides/35-workers-basics.qmd)
+- 設定ファイルの基本 → [config.ts 特集](../config/index.qmd)
+- Wrangler からの移行手順 → [Gadget 57：cf migrate](../guides/57-cf-migrate-wrangler.qmd)
+- ビルドとデプロイ → [Gadget 58：cf のビルド・デプロイと CI](../guides/58-cf-build-deploy-ci.qmd)
+- Worker の基本 → [Gadget 35：Workers の基本](../guides/35-workers-basics.qmd)
 - キャッシュ設計 → [Gadget 40：KV とキャッシュ](../guides/40-kv-and-cache.qmd)
-- 公開と認証 → [Gadget 41：Tunnel と Access](../guides/41-tunnel-and-access.qmd)
-- デプロイ CI → [Gadget 58：ビルド・デプロイと CI](../guides/58-cf-build-deploy-ci.qmd)

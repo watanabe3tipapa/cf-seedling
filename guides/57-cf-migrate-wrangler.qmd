@@ -16,6 +16,12 @@ description: "既存の Wrangler プロジェクトを cf 1.0 の cloudflare.con
 ただし、**すべてが自動で終わるわけではありません**。Durable Objects の migration、
 Workflows、Containers、一部のスクリプトなどは手動対応が必要です。
 
+::: {.callout-tip title="実際の移行例"}
+Wrangler 4.77.0 で公開していた Carousel Navi を、cf 1.0 + Vite へ移行した記録があります。
+`cf migrate` の生成物、`assets.directory` の扱い、`cf deploy` までの流れを
+[実践例：Carousel Navi を cf 1.0 へ移行する](../works/carousel-navi.qmd) で読めます。
+:::
+
 ::: {.callout-warning title="Cloudflare OS には実行しない"}
 このリポジトリの `cloudflare-os` は Wrangler + `pnpm run-local` のまま運用します。
 `cf migrate` の対象は、自分で管理している通常の Wrangler プロジェクトだけです。

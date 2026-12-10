@@ -144,7 +144,7 @@ cf-seedling/
 ├── guides/                      # Gadget 本体（58 本、00〜59）
 ├── experiments/                 # 実験・公開プロジェクト
 │   ├── hello-worker/            # cf CLI 1.0 の最小 Worker
-│   └── carousel-navi/           # Workers + Static Assets の公開アプリ
+│   └── carousel-navi/           # cf 1.0 + Vite の公開アプリ
 ├── scripts/                     # コンテンツ検査
 │   └── check-content.py
 ├── styles/custom.scss           # Cloudflare オレンジのテーマ
@@ -179,8 +179,8 @@ cf CLI 1.0 を触る場合は、別系統の [CLI 入門](cli/index.qmd) から�
 6 枚の図を、インタラクティブ HTML で見られます。
 
 実際に Cloudflare で動いているものを見たい場合は [実践例](works/index.qmd) へ。
-[Carousel Navi](works/carousel-navi.qmd) は Workers + Static Assets + Cache API で
-公開中の小さなビューアです。
+[Carousel Navi](works/carousel-navi.qmd) は cf 1.0 + Vite + Workers + Cache API で
+公開中の小さなビューアです。Wrangler からの移行手順も教材として残しています。
 
 目的別の入口:
 
@@ -210,14 +210,18 @@ pnpm exec cf deploy --dry-run
 pnpm deploy               # cf deploy（要 cf auth login）
 ```
 
-`experiments/carousel-navi/` は、Workers + Static Assets で公開中の
+`experiments/carousel-navi/` は、cf 1.0 + Vite で公開中の
 [Carousel Navi](works/carousel-navi.qmd) 本体です。
+`cloudflare.config.ts`、静的アセット、バインディング、デプロイまでの実例になっています。
 
 ```bash
 cd experiments/carousel-navi
 pnpm install
-pnpm dev                  # wrangler dev
-pnpm deploy               # wrangler deploy
+pnpm dev                  # cf dev
+pnpm run types            # cf workers types
+pnpm run build            # cf build
+pnpm exec cf deploy --dry-run
+pnpm deploy               # cf deploy（要 cf auth login）
 ```
 
 **Cloudflare OS 本体には `cf migrate` を適用しません。** Cloudflare OS は
