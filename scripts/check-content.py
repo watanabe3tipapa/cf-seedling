@@ -23,6 +23,7 @@ TARGET_DIRS = [
     ROOT / "cli",
     ROOT / "config",
     ROOT / "zukan",
+    ROOT / "works",
 ]
 SINGLE_FILES = [ROOT / "index.qmd"]
 

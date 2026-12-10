@@ -1,0 +1,32 @@
+---
+title: "実践例"
+description: "Cloudflare に実際に置いて動かした小さなプロダクト。知識ベースを『使える形』に落とす実験の記録"
+---
+
+::: {.callout-note title="検証状態"}
+最終確認日: 2026-12-10 / 対象: Cloudflare Workers（wrangler 4.77.0）。
+このセクションのツールは実際に Cloudflare へデプロイし、公開 URL で動作確認しています。
+:::
+
+読むだけで終わらせず、**Cloudflare に実際に置いて動かす**ためのセクションです。
+ガイドで扱った Workers、静的アセット、キャッシュ、外部 API 連携を、
+小さなプロダクトとして組み上げます。
+
+## 一覧
+
+| 実践例 | 何を作ったか | 使ったもの |
+|---|---|---|
+| [Carousel Navi](carousel-navi.qmd) | 国立国会図書館「リサーチ・ナビ」を carousel でめぐるビューア | Workers / Static Assets / Cache API / レファ協 API 2.0 |
+
+## 実践例を読むときの約束
+
+- **動くものを正とする**: 画面と URL が先。文章はその説明。
+- **小さく保つ**: 認証・DB・課金を足す前に、1 つの API と 1 つの画面で完結させる。
+- **出典と利用条件を書く**: 外部 API を使うときは、提供元の規約と attribution をセットで残す。
+- **未確認を混ぜない**: 実機で確認したことと、これからの課題を分けて書く。
+
+## 次に読む
+
+- Worker の基本 → [Gadget 35：Workers の基本](../guides/35-workers-basics.qmd)
+- キャッシュの考え方 → [Gadget 40：KV とキャッシュ](../guides/40-kv-and-cache.qmd)
+- デプロイと CI → [CLI 入門 4：デプロイと運用](../cli/04-deploy.qmd)

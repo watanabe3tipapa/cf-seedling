@@ -6,6 +6,7 @@ project:
     - cli/*.qmd
     - config/*.qmd
     - zukan/*.qmd
+    - works/*.qmd
     - guides/*.qmd
   resources:
     - zukan/diagrams/*.html
@@ -39,6 +40,8 @@ website:
         file: config/index.qmd
       - text: "Cloudflare 図鑑"
         file: zukan/index.qmd
+      - text: "実践例"
+        file: works/index.qmd
       - text: "cf CLI 1.0 リファレンス"
         file: guides/55-cf-cli-1.0.qmd
     right:
@@ -80,6 +83,10 @@ website:
           - zukan/04-cf-deploy.qmd
           - zukan/05-worker-lifecycle.qmd
           - zukan/06-data-services.qmd
+      - section: "実践例"
+        contents:
+          - works/index.qmd
+          - works/carousel-navi.qmd
       - section: "基本セットアップ"
         contents:
           - guides/00-quickstart.qmd

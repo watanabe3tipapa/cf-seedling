@@ -26,6 +26,7 @@ Cloudflare OS と Cloudflare プラットフォームを、自分のデバイス
 | 今日中に動かす最短手順 | [Gadget 00：クイックスタート](guides/00-quickstart.qmd) |
 | 何かハマったら | [Gadget 04：トラブルシューティング](guides/04-troubleshoot-guide.qmd) |
 | 全体像を図で眺める | [Cloudflare 図鑑](zukan/index.qmd) |
+| 実際に動くものを見る | [実践例](works/index.qmd) |
 | cf CLI 1.0 を一通り試す | [CLI 入門](cli/index.qmd) |
 | 設定ファイルを深く知る | [config.ts 特集](config/index.qmd) |
 | cf CLI 1.0 の全体像を知る | [Gadget 55：cf CLI 1.0 概要](guides/55-cf-cli-1.0.qmd) |
@@ -88,6 +89,16 @@ Wrangler からの移行までを、専用コーナーで掘り下げます。
 | 4 | [cf CLI 1.0 のデプロイ](zukan/04-cf-deploy.qmd) | ワークフロー |
 | 5 | [Worker のデプロイと復帰](zukan/05-worker-lifecycle.qmd) | ライフサイクル |
 | 6 | [データサービスの使い分け](zukan/06-data-services.qmd) | データフロー |
+
+## 実践例（1 本）
+
+Cloudflare に実際に置いて動かした小さなプロダクトです。
+ガイドで扱った Workers、静的アセット、キャッシュ、外部 API 連携を、
+1 つの動く形に落としています。
+
+| 実践例 | 内容 | 公開 |
+|---|---|---|
+| [Carousel Navi](works/carousel-navi.qmd) | 国立国会図書館「リサーチ・ナビ」を carousel でめぐるビューア | [Workers](https://cf-seedling-carousel-navi.watanabe3ti.workers.dev/) |
 
 ## Gadget 一覧（58 本）
 
@@ -221,14 +232,23 @@ Cloudflare OS 本体は Wrangler と Vite で動く別系統のプロジェク�
 
 ## 実験環境
 
-`experiments/hello-worker/` に、cf CLI 1.0 で動かす最小の Worker を置いています。
-サイト本体（Quarto）とは独立した実験用プロジェクトです。
+`experiments/` に、サイト本体（Quarto）とは独立した実験用プロジェクトを置いています。
+
+- `experiments/hello-worker/` — cf CLI 1.0 で動かす最小の Worker
+- `experiments/carousel-navi/` — Cloudflare Workers で公開中の Carousel Navi
 
 ```bash
 cd experiments/hello-worker
 pnpm install
 pnpm dev        # cf dev
 pnpm deploy     # cf deploy（要 cf auth login）
+```
+
+```bash
+cd experiments/carousel-navi
+pnpm install
+pnpm dev        # wrangler dev
+pnpm deploy     # wrangler deploy
 ```
 
 ## このサイトの裏側

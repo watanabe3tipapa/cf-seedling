@@ -1,0 +1,168 @@
+---
+title: "実践例：Carousel Navi"
+description: "国立国会図書館リサーチ・ナビを起点に、調べ方案内と特別コレクションを carousel でめぐる Workers アプリの実装記録"
+---
+
+::: {.callout-note title="検証状態"}
+最終確認日: 2026-12-10 / 対象: Cloudflare Workers（wrangler 4.77.0）、レファレンス協同データベース API 2.0。
+公開 URL と API の応答は実機で確認済みです。UI のすべての操作を網羅テストしたものではありません。
+:::
+
+::: {.callout-tip title="公開中"}
+- ツール: <https://cf-seedling-carousel-navi.watanabe3ti.workers.dev/>
+- コード: <https://github.com/watanabe3tipapa/cf-seedling/tree/main/experiments/carousel-navi>
+:::
+
+## これは何か
+
+国立国会図書館の「リサーチ・ナビ」は、調べものに役立つ情報をテーマや資料ごとに紹介する
+調べ方案内サービスです。Carousel Navi は、その調べ方案内と特別コレクションを
+**横に流れる carousel** で眺める小さなビューアです。
+
+- 起点を「調べ方案内」と「特別コレクション」から選ぶ
+- 検索語から関連する項目を carousel でめぐる
+- 気になった項目はリサーチ・ナビ本体へ
+- お気に入りは端末の `localStorage` にだけ保存
+
+アカウントもデータベースも持たないので、まずは安全に「置いて動かす」ことだけを試せます。
+
+## 実際の画面
+
+<iframe src="https://cf-seedling-carousel-navi.watanabe3ti.workers.dev/" title="Carousel Navi のライブデモ" style="width:100%;height:760px;border:1px solid #ddd;border-radius:12px;background:#f7f5f0;" loading="lazy"></iframe>
+
+↑ 埋め込みが表示されない場合は [公開 URL](https://cf-seedling-carousel-navi.watanabe3ti.workers.dev/) を直接開いてください。
+
+## 構成
+
+| 層 | 担当 | 実装 |
+|---|---|---|
+| フロントエンド | 検索 UI、carousel、お気に入り | HTML / CSS / Vanilla JS |
+| Worker | `/api/search` の組み立て、XML → JSON、キャッシュ | TypeScript |
+| 静的配信 | HTML / CSS / JS | Workers Static Assets |
+| 外部 API | 調べ方案内・特別コレクションの検索 | レファ協 API 2.0（XML） |
+| 保存 | お気に入りだけ端末内 | `localStorage` |
+
+Pages と Worker を分けず、**1 つの Worker に静的アセットも同居**させています。
+小さなツールでは、デプロイ対象が 1 つにまとまるほうが壊れにくいからです。
+
+```text
+experiments/carousel-navi/
+├── src/index.ts            # /api/search と静的アセットの入口
+├── public/
+│   ├── index.html          # 画面
+│   ├── styles.css          # carousel / レスポンシブ
+│   └── app.js              # 検索・お気に入り・ドラッグ操作
+├── wrangler.jsonc          # Worker + assets の設定
+└── package.json
+```
+
+## API の扱い
+
+レファ協 API 2.0 は XML を返します。ブラウザで直接扱うより、Worker で JSON に整えたほうが
+フロントエンドを単純にできます。
+
+```text
+GET /api/search?q=地図&type=manual&limit=20
+```
+
+Worker 側では、`type` に応じて CQL を組み立て、`lib-id=1110001`（国立国会図書館）で絞ります。
+
+```ts
+const cql = `anywhere any ${query}`;
+const params = new URLSearchParams({
+  type,
+  "lib-id": "1110001",
+  query: cql,
+  results_num: String(limit),
+  results_format: "xml",
+});
+```
+
+XML は `fast-xml-parser` で読み、画面に必要な項目だけに正規化します。
+
+```ts
+{
+  id, type, title, summary,
+  rnaviUrl, crdUrl, updated, library
+}
+```
+
+- `manual` は `theme` / `guide`
+- `collection` は `col-name` / `outline`
+- `note` からリサーチ・ナビ本体の URL を抽出
+- 概要は 360 文字で切り、カードの高さを揃える
+
+## キャッシュと失敗時の扱い
+
+同じ検索を何度も NDL API へ投げないよう、Worker の Cache API に 1 時間キャッシュします。
+
+```ts
+const cacheKey = new Request(
+  `https://carousel-navi.cache/${type}/${limit}/${encodeURIComponent(query)}`,
+);
+const hit = await cache.match(cacheKey);
+if (hit) return json({ ...(await hit.json()), cached: true });
+```
+
+- 上流が失敗したら 502 と日本語のエラーを返す
+- 空結果は「一致なし」として正常系で返す
+- 検索語は 120 文字まで、`limit` は 50 件までに制限
+- API は `Access-Control-Allow-Origin: *` を付け、同一オリジン以外からも試せるようにする
+
+## フロントエンドの要点
+
+- **CSS Scroll Snap** でカードを 1 枚ずつ止める
+- マウス・タッチの**ドラッグスクロール**と、`←` `→` キーに対応
+- カードは `template` から組み立て、テキストは `textContent` で入れる（XSS を避ける）
+- 読み込み中はスケルトン、失敗時は `role="status"` にエラーを出す
+- `prefers-reduced-motion` を尊重する
+
+## デプロイ
+
+```bash
+cd experiments/carousel-navi
+pnpm install
+pnpm dev        # ローカル確認（http://localhost:8787）
+pnpm deploy     # wrangler deploy
+```
+
+`wrangler.jsonc` の要点は次のとおりです。
+
+```jsonc
+{
+  "name": "cf-seedling-carousel-navi",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-03-17",
+  "assets": {
+    "directory": "./public",
+    "binding": "ASSETS"
+  }
+}
+```
+
+今回は `cf` 1.0 ではなく、検証済みの wrangler 4.77.0 でデプロイしました。
+`cloudflare.config.ts` へ移行する場合は、[config.ts 特集](../config/index.qmd) と
+[Gadget 57：cf migrate](../guides/57-cf-migrate-wrangler.qmd) を参照してください。
+
+## 注意していること
+
+::: {.callout-warning title="外部 API の礼儀"}
+- レファ協 API は無認証・オープンアクセスですが、過度なリクエストは避けます。
+- 取得データの再利用条件は [レファ協の利用規約](https://crd.ndl.go.jp/jp/help/general/help_07.html) に従います。
+- リサーチ・ナビの全コンテンツが API で取得できるわけではありません。
+- 本ツールは非公式です。国立国会図書館および Cloudflare, Inc. とは関係ありません。
+:::
+
+## これから
+
+- KV / D1 にお気に入りを保存する（端末をまたぐ）
+- 検索履歴から「関連する起点」を提案する
+- Workers AI で概要をやさしく言い換える
+- `cloudflare.config.ts` へ移行して cf 1.0 の実践例にする
+
+## 次に読む
+
+- 実装の背景 → [Gadget 35：Workers の基本](../guides/35-workers-basics.qmd)
+- キャッシュ設計 → [Gadget 40：KV とキャッシュ](../guides/40-kv-and-cache.qmd)
+- 公開と認証 → [Gadget 41：Tunnel と Access](../guides/41-tunnel-and-access.qmd)
+- デプロイ CI → [Gadget 58：ビルド・デプロイと CI](../guides/58-cf-build-deploy-ci.qmd)

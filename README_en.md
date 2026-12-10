@@ -30,8 +30,9 @@ Current structure:
 - **CLI tutorial**: installing cf CLI 1.0, finding commands, building a first Worker, deploying, and wiring up CI and agents
 - **config.ts corner**: `cloudflare.config.ts` from the basic shape through bindings, modes, migration, and recipes
 - **Cloudflare illustrated guide**: six interactive diagrams covering the platform, request path, Cloudflare OS, cf CLI, lifecycle, and data services
+- **Works**: small products actually deployed to Cloudflare (Carousel Navi)
 - **58 Gadgets**: setup, operations, incident response, the Cloudflare platform, cf CLI 1.0, and advanced tricks
-- **experiments/**: a minimal Worker built with cf CLI 1.0
+- **experiments/**: a minimal cf CLI 1.0 Worker plus a live Workers app
 - **scripts/**: content checks for links, frontmatter, image alt text, and more
 
 ## Concept (why "Seedling"?)
@@ -51,6 +52,7 @@ separate, it can help both my future self and anyone who gets stuck in the same 
 - A shared template (purpose / prerequisites / steps / common failures / verification / next reads) for consistency
 - A clear policy of treating **Cloudflare OS and cf CLI 1.0 as separate lineages** that should not be confused
 - Real projects under `experiments/` where guide knowledge can be tested
+- A practical example actually deployed to Cloudflare (Carousel Navi)
 - A script that checks internal links, frontmatter, and image alt text
 
 ## Prerequisites
@@ -137,9 +139,13 @@ cf-seedling/
 │   ├── 06-data-services.qmd
 │   ├── diagrams/                # Generated interactive HTML
 │   └── specs/                   # Diagram specification JSON
+├── works/                       # Practical examples deployed to Cloudflare
+│   ├── index.qmd
+│   └── carousel-navi.qmd
 ├── guides/                      # Gadgets (58 files, 00–59)
-├── experiments/                 # cf CLI 1.0 experimental projects
-│   └── hello-worker/
+├── experiments/                 # Experiment and live projects
+│   ├── hello-worker/            # Minimal cf CLI 1.0 Worker
+│   └── carousel-navi/           # Live Workers + Static Assets app
 ├── scripts/                     # Content checks
 │   └── check-content.py
 ├── styles/custom.scss           # Cloudflare orange theme
@@ -173,18 +179,25 @@ To start with the big picture, use the [Cloudflare illustrated guide](zukan/inde
 It contains six interactive diagrams: the platform, the request path, Cloudflare OS,
 cf CLI deployment, the Worker lifecycle, and data services.
 
+To see something actually running on Cloudflare, visit [Works](works/index.qmd).
+[Carousel Navi](works/carousel-navi.qmd) is a small viewer built with Workers,
+Static Assets, and the Cache API.
+
 Entry points by goal:
 
 - Get it running today → [Gadget 00: Quickstart](guides/00-quickstart.qmd)
 - Make it recoverable → [Gadget 07: Backup and restore](guides/07-backup-restore.qmd)
 - Understand Cloudflare as a whole → [Gadget 34: Cloudflare overview](guides/34-cloudflare-overview.qmd)
 - See the big picture as diagrams → [Cloudflare illustrated guide](zukan/index.qmd)
+- See something actually deployed → [Works: Carousel Navi](works/carousel-navi.qmd)
 - Try cf CLI 1.0 end to end → [CLI tutorial](cli/index.qmd)
 - Understand `cloudflare.config.ts` → [config.ts corner](config/index.qmd)
 - Use cf CLI 1.0 → [Gadget 55: cf CLI 1.0 overview](guides/55-cf-cli-1.0.qmd)
 - Go deeper → [Gadget 44: Pro tips catalog](guides/44-pro-tips-catalog.qmd)
 
 ## Experiments
+
+`experiments/` holds projects that are independent of the Quarto site.
 
 `experiments/hello-worker/` is a minimal Worker for checking the `cloudflare.config.ts` and
 Vite plugin setup of cf CLI 1.0.
@@ -198,6 +211,16 @@ pnpm exec cf deploy --dry-run
 pnpm deploy               # cf deploy (requires cf auth login)
 ```
 
+`experiments/carousel-navi/` is the live [Carousel Navi](works/carousel-navi.qmd) app,
+built with Workers and Static Assets.
+
+```bash
+cd experiments/carousel-navi
+pnpm install
+pnpm dev                  # wrangler dev
+pnpm deploy               # wrangler deploy
+```
+
 **Do not apply `cf migrate` to Cloudflare OS itself.** Cloudflare OS stays on Wrangler and
 `pnpm run-local`; cf 1.0 is used only for self-authored Worker experiments.
 The reasoning and decision criteria are summarized in [Gadget 55](guides/55-cf-cli-1.0.qmd).
@@ -207,7 +230,7 @@ The reasoning and decision criteria are summarized in [Gadget 55](guides/55-cf-c
 Design decisions, implementation steps, and build verification records live in
 [DEV-MEMO.md](DEV-MEMO.md). When updating the site, the recommended flow is:
 
-1. Edit `guides/`, `tutorials/`, `cli/`, `config/`, or `zukan/`
+1. Edit `guides/`, `tutorials/`, `cli/`, `config/`, `zukan/`, or `works/`
 2. Run `python3 scripts/check-content.py`
 3. Run `quarto render --clean`
 4. Update the sidebar in `_quarto.yml` and the index in `index.qmd` if needed

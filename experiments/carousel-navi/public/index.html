@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Carousel Navi — 知の循環をめぐるビューア</title>
+  <meta name="description" content="国立国会図書館リサーチ・ナビを起点に、調べ方案内と特別コレクションを carousel でめぐる小さなビューア。Cloudflare Workers の実践例。">
+  <meta property="og:title" content="Carousel Navi">
+  <meta property="og:description" content="リサーチ・ナビを起点に、知の循環をめぐる carousel ビューア。">
+  <meta property="og:type" content="website">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500;700;900&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./styles.css">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23e67e22'/%3E%3Ctext x='32' y='42' text-anchor='middle' font-family='serif' font-size='28' fill='white'%3ECN%3C/text%3E%3C/svg%3E">
+</head>
+<body>
+  <a class="skip-link" href="#main">本文へ</a>
+
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="./" aria-label="Carousel Navi ホーム">
+        <span class="brand-mark" aria-hidden="true">CN</span>
+        <span class="brand-text">Carousel Navi</span>
+      </a>
+      <nav aria-label="サイト内">
+        <ul class="nav-list">
+          <li><a href="#search">さがす</a></li>
+          <li><a href="#carousel-section">めぐる</a></li>
+          <li><a href="#favorites-section">お気に入り</a></li>
+          <li><a href="https://github.com/watanabe3tipapa/cf-seedling/tree/main/experiments/carousel-navi" rel="noopener">コード</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="wrap">
+        <p class="eyebrow">Cloudflare Workers 実践例</p>
+        <h1 id="hero-title">知の循環を、<br>めぐる。</h1>
+        <p class="lead">
+          国立国会図書館「リサーチ・ナビ」の調べ方案内と特別コレクションを、
+          横に流れる carousel で眺める小さなビューアです。
+          気になる一枚から、次の問いへ。
+        </p>
+        <p class="hero-note">
+          データ: <a href="https://crd.ndl.go.jp/jp/help/general/help_07.html" rel="noopener">レファレンス協同データベース API 2.0</a>
+          （<code>lib-id=1110001</code>） / 構成: Cloudflare Workers + Static Assets
+        </p>
+      </div>
+    </section>
+
+    <section id="search" class="search-section" aria-labelledby="search-title">
+      <div class="wrap">
+        <h2 id="search-title" class="section-title"><span>01</span> さがす</h2>
+        <form id="search-form" class="search-form" role="search">
+          <fieldset class="type-field">
+            <legend class="sr-only">起点を選ぶ</legend>
+            <label class="type-pill">
+              <input type="radio" name="type" value="manual" checked>
+              <span>調べ方案内</span>
+            </label>
+            <label class="type-pill">
+              <input type="radio" name="type" value="collection">
+              <span>特別コレクション</span>
+            </label>
+          </fieldset>
+
+          <div class="search-row">
+            <label class="sr-only" for="q">検索語</label>
+            <input id="q" name="q" type="search" inputmode="search" autocomplete="off"
+                   placeholder="例: 地図、文庫、統計、昭和" maxlength="120" required>
+            <button type="submit" class="btn-primary">めぐる</button>
+          </div>
+        </form>
+
+        <div class="chips" aria-label="検索のヒント">
+          <span class="chips-label">起点:</span>
+          <button type="button" class="chip" data-q="地図" data-type="manual">地図</button>
+          <button type="button" class="chip" data-q="統計" data-type="manual">統計</button>
+          <button type="button" class="chip" data-q="昭和" data-type="manual">昭和</button>
+          <button type="button" class="chip" data-q="文庫" data-type="collection">文庫</button>
+          <button type="button" class="chip" data-q="古典籍" data-type="collection">古典籍</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="carousel-section" class="carousel-section" aria-labelledby="carousel-title">
+      <div class="wrap">
+        <div class="section-head">
+          <h2 id="carousel-title" class="section-title"><span>02</span> めぐる</h2>
+          <div class="carousel-controls">
+            <button type="button" class="btn-icon" id="prev" aria-label="前のカードへ">←</button>
+            <button type="button" class="btn-icon" id="next" aria-label="次のカードへ">→</button>
+          </div>
+        </div>
+
+        <p id="status" class="status" role="status" aria-live="polite">「地図」で読み込み中…</p>
+
+        <div class="carousel-viewport">
+          <div id="track" class="carousel-track" role="list" tabindex="0" aria-label="検索結果の carousel。左右キーで移動できます。"></div>
+        </div>
+
+        <div class="progress" aria-hidden="true">
+          <span id="progress-bar"></span>
+        </div>
+
+        <p class="carousel-hint">カードを横にスクロール / ← → キー / ドラッグで移動できます。</p>
+      </div>
+    </section>
+
+    <section id="favorites-section" class="favorites-section" aria-labelledby="favorites-title">
+      <div class="wrap">
+        <div class="section-head">
+          <h2 id="favorites-title" class="section-title"><span>03</span> お気に入り</h2>
+          <button type="button" class="btn-ghost" id="clear-favorites">すべて消す</button>
+        </div>
+        <p class="favorites-note">この端末の <code>localStorage</code> にだけ保存されます。サーバーには送りません。</p>
+        <ul id="favorites" class="favorites-list"></ul>
+        <p id="favorites-empty" class="empty">まだお気に入りはありません。カードの ☆ を押すと、ここにたまります。</p>
+      </div>
+    </section>
+
+    <section class="about-section" aria-labelledby="about-title">
+      <div class="wrap">
+        <h2 id="about-title" class="section-title"><span>04</span> 仕組み</h2>
+        <div class="about-grid">
+          <article>
+            <h3>Worker が API を包む</h3>
+            <p>ブラウザから直接 XML を扱わず、<code>/api/search</code> が CQL を組み立て、XML を JSON に整えます。1 時間の Cache API キャッシュ付き。</p>
+          </article>
+          <article>
+            <h3>静的アセットは同じ Worker から</h3>
+            <p>HTML / CSS / JS は Workers Static Assets として配信。Pages と Worker を分けず、小さく保っています。</p>
+          </article>
+          <article>
+            <h3>状態は端末の中だけ</h3>
+            <p>お気に入りは <code>localStorage</code>。アカウントも DB も持たないので、まずは安全に試せます。</p>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <p><strong>Carousel Navi</strong> — cf-seedling の実践例。</p>
+      <p>
+        出典: 国立国会図書館「リサーチ・ナビ」/ レファレンス協同データベース。
+        データの利用条件は <a href="https://crd.ndl.go.jp/jp/help/general/help_07.html" rel="noopener">レファ協の利用規約</a> に従います。
+      </p>
+      <p class="footer-meta">
+        非公式の個人プロジェクトです。Cloudflare, Inc. および国立国会図書館とは関係ありません。
+      </p>
+    </div>
+  </footer>
+
+  <template id="card-template">
+    <article class="card" role="listitem">
+      <div class="card-top">
+        <span class="card-badge"></span>
+        <span class="card-date"></span>
+      </div>
+      <h3 class="card-title"></h3>
+      <p class="card-summary"></p>
+      <div class="card-actions">
+        <a class="card-link" target="_blank" rel="noopener">リサーチ・ナビで見る <span aria-hidden="true">↗</span></a>
+        <button type="button" class="fav-btn" aria-pressed="false" aria-label="お気に入りに追加">☆</button>
+      </div>
+    </article>
+  </template>
+
+  <script src="./app.js" defer></script>
+</body>
+</html>

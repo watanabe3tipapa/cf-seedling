@@ -438,6 +438,22 @@ python3 scripts/check-content.py
 | 8 | `scripts/check-content.py` | 通過（警告のみ） |
 | 9 | `quarto render --clean` / 内部リンク検査 | 89 HTML / 壊れ 0 件 |
 
+### 2026-12-10（実践例 Carousel Navi）
+
+| # | 項目 | 結果 |
+|---|---|---|
+| 1 | `experiments/carousel-navi/` を追加 | 完了（Worker + Static Assets） |
+| 2 | NDL レファ協 API 2.0 の XML → JSON プロキシ | 完了（Cache API 1 時間） |
+| 3 | carousel UI / 検索 / お気に入り（localStorage） | 完了 |
+| 4 | Cloudflare へデプロイ | 成功: <https://cf-seedling-carousel-navi.watanabe3ti.workers.dev/> |
+| 5 | `works/`（実践例）を新設し、ナビ・サイドバー・LP・README 日英へ追加 | 完了 |
+| 6 | `carousel-navi-plan.html` を実装後に削除 | 完了 |
+| 7 | `scripts/check-content.py` の対象に `works/` を追加 | 完了 |
+| 8 | `quarto render --clean` / 内部リンク検査 | 91 HTML / 壊れ 0 件 |
+
+デプロイは `cf` 1.0 ではなく wrangler 4.77.0 を使用。`compatibility_date` は
+インストール済み workerd に合わせて `2026-03-17`。cf 1.0 への移行は今後の課題。
+
 ## 公開前に直すこと（v0.2.0 以降）
 
 v0.1.0 は公開プレビューとして公開済み。以下は v0.2.0 以降で対応する。
@@ -494,3 +510,9 @@ v0.1.0 は公開プレビューとして公開済み。以下は v0.2.0 以降�
   - 64 ファイルへ「検証状態 / 最終確認日 / 対象バージョン」を追加
   - 旧リポジトリ URL の残存を修正
   - `quarto render --clean` で 89 HTML、内部リンク壊れ 0 件
+- 2026-12-10: 実践例 Carousel Navi を追加。
+  - `experiments/carousel-navi/` に Workers + Static Assets のアプリを実装
+  - NDL レファ協 API 2.0 を XML → JSON に変換し、Cache API で 1 時間キャッシュ
+  - Cloudflare へデプロイ: <https://cf-seedling-carousel-navi.watanabe3ti.workers.dev/>
+  - `works/`（実践例）を新設し、ナビ・サイドバー・LP・README 日英・DEV-MEMO を更新
+  - 実装後に `carousel-navi-plan.html` を削除

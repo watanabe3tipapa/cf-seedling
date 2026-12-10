@@ -1,0 +1,261 @@
+import { XMLParser } from "fast-xml-parser";
+
+interface Env {
+  ASSETS: Fetcher;
+}
+
+const API_BASE = "https://crd.ndl.go.jp/api/refsearch";
+const LIB_ID = "1110001";
+const CACHE_TTL_SECONDS = 60 * 60;
+const DEFAULT_LIMIT = 20;
+const MAX_LIMIT = 50;
+const SUMMARY_LIMIT = 360;
+
+type ResultType = "manual" | "collection";
+
+interface NaviResult {
+  id: string;
+  type: ResultType;
+  title: string;
+  summary: string;
+  rnaviUrl: string;
+  crdUrl: string;
+  updated: string;
+  library: string;
+}
+
+interface SearchPayload {
+  ok: boolean;
+  query: string;
+  type: ResultType;
+  total: number;
+  count: number;
+  cached: boolean;
+  results: NaviResult[];
+  error?: string;
+}
+
+const parser = new XMLParser({
+  ignoreAttributes: true,
+  trimValues: true,
+  parseTagValue: false,
+  isArray: (name) => name === "result",
+});
+
+export default {
+  async fetch(request, env, ctx): Promise<Response> {
+    const url = new URL(request.url);
+
+    if (url.pathname === "/api/search") {
+      return handleSearch(request, ctx);
+    }
+
+    if (url.pathname === "/api/health") {
+      return json({ ok: true, service: "carousel-navi", time: new Date().toISOString() });
+    }
+
+    return env.ASSETS.fetch(request);
+  },
+} satisfies ExportedHandler<Env>;
+
+async function handleSearch(request: Request, ctx: ExecutionContext): Promise<Response> {
+  if (request.method === "OPTIONS") {
+    return new Response(null, { status: 204, headers: corsHeaders() });
+  }
+
+  if (request.method !== "GET") {
+    return json({ ok: false, error: "GET のみ対応しています。" }, 405);
+  }
+
+  const url = new URL(request.url);
+  const query = (url.searchParams.get("q") ?? "").trim();
+  const type = parseType(url.searchParams.get("type"));
+  const limit = clampLimit(url.searchParams.get("limit"));
+
+  if (!query) {
+    return json({ ok: false, error: "検索語を入力してください。" }, 400);
+  }
+
+  if (query.length > 120) {
+    return json({ ok: false, error: "検索語は 120 文字以内にしてください。" }, 400);
+  }
+
+  const cacheKey = new Request(
+    `https://carousel-navi.cache/${type}/${limit}/${encodeURIComponent(query)}`,
+    { method: "GET" },
+  );
+  const cache = getCache();
+
+  if (cache) {
+    const hit = await cache.match(cacheKey);
+    if (hit) {
+      const payload = (await hit.json()) as SearchPayload;
+      return json({ ...payload, cached: true });
+    }
+  }
+
+  const upstream = buildUpstreamUrl(query, type, limit);
+
+  let response: Response;
+  try {
+    response = await fetch(upstream, {
+      headers: {
+        Accept: "application/xml, text/xml",
+        "User-Agent": "cf-seedling-carousel-navi/0.1 (+https://github.com/watanabe3tipapa/cf-seedling)",
+      },
+    });
+  } catch (error) {
+    console.error("upstream fetch failed", error);
+    return json({ ok: false, error: "NDL API に接続できませんでした。時間をおいて再試行してください。" }, 502);
+  }
+
+  if (!response.ok) {
+    console.error("upstream status", response.status);
+    return json({ ok: false, error: `NDL API が ${response.status} を返しました。` }, 502);
+  }
+
+  const xml = await response.text();
+  let payload: SearchPayload;
+  try {
+    payload = parseSearchXml(xml, query, type);
+  } catch (error) {
+    console.error("xml parse failed", error);
+    return json({ ok: false, error: "NDL API の応答を解釈できませんでした。" }, 502);
+  }
+
+  const body = json(payload);
+  body.headers.set("Cache-Control", `public, max-age=${CACHE_TTL_SECONDS}`);
+  if (cache) {
+    ctx.waitUntil(cache.put(cacheKey, body.clone()));
+  }
+  return body;
+}
+
+function parseType(value: string | null): ResultType {
+  return value === "collection" ? "collection" : "manual";
+}
+
+function clampLimit(value: string | null): number {
+  const parsed = Number.parseInt(value ?? "", 10);
+  if (!Number.isFinite(parsed)) return DEFAULT_LIMIT;
+  return Math.min(Math.max(parsed, 1), MAX_LIMIT);
+}
+
+function buildUpstreamUrl(query: string, type: ResultType, limit: number): string {
+  const cql = `anywhere any ${query}`;
+  const params = new URLSearchParams({
+    type,
+    "lib-id": LIB_ID,
+    query: cql,
+    results_num: String(limit),
+    results_format: "xml",
+  });
+  return `${API_BASE}?${params.toString()}`;
+}
+
+function parseSearchXml(xml: string, query: string, type: ResultType): SearchPayload {
+  const doc = parser.parse(xml) as {
+    result_set?: {
+      hit_num?: string | number;
+      result?: Array<Record<string, unknown>>;
+    };
+  };
+
+  const root = doc.result_set;
+  if (!root) {
+    throw new Error("result_set is missing");
+  }
+
+  const rawResults = root.result ?? [];
+  const results: NaviResult[] = [];
+
+  for (const item of rawResults) {
+    const manual = asRecord(item.manual);
+    const collection = asRecord(item.collection);
+    const node = manual ?? collection;
+    if (!node) continue;
+
+    const isManual = manual !== null;
+    const system = asRecord(node.system) ?? {};
+    const note = asText(node.note);
+    const title = asText(isManual ? node.theme : node["col-name"]);
+    const summary = trimSummary(asText(isManual ? node.guide : node.outline));
+
+    results.push({
+      id: asText(node["reg-id"]) || asText(system["sys-id"]),
+      type: isManual ? "manual" : "collection",
+      title,
+      summary,
+      rnaviUrl: extractUrl(note) || asText(node.url),
+      crdUrl: asText(node.url),
+      updated: formatDate(asText(system["lst-date"])),
+      library: asText(system["lib-name"]),
+    });
+  }
+
+  return {
+    ok: true,
+    query,
+    type,
+    total: Number.parseInt(String(root.hit_num ?? results.length), 10) || results.length,
+    count: results.length,
+    cached: false,
+    results,
+  };
+}
+
+function asRecord(value: unknown): Record<string, unknown> | null {
+  return value && typeof value === "object" && !Array.isArray(value)
+    ? (value as Record<string, unknown>)
+    : null;
+}
+
+function asText(value: unknown): string {
+  if (value == null) return "";
+  if (typeof value === "string") return value.trim();
+  if (typeof value === "number" || typeof value === "boolean") return String(value);
+  return "";
+}
+
+function trimSummary(value: string): string {
+  const normalized = value.replace(/\s+/g, " ").trim();
+  if (normalized.length <= SUMMARY_LIMIT) return normalized;
+  return `${normalized.slice(0, SUMMARY_LIMIT)}…`;
+}
+
+function extractUrl(text: string): string {
+  const match = text.match(/https?:\/\/[^\s]+/);
+  return match ? match[0] : "";
+}
+
+function formatDate(value: string): string {
+  if (!/^\d{14}$/.test(value)) return "";
+  return `${value.slice(0, 4)}-${value.slice(4, 6)}-${value.slice(6, 8)}`;
+}
+
+function getCache(): Cache | null {
+  try {
+    if (typeof caches === "undefined" || !("default" in caches)) return null;
+    return (caches as unknown as { default: Cache }).default;
+  } catch {
+    return null;
+  }
+}
+
+function corsHeaders(): HeadersInit {
+  return {
+    "Access-Control-Allow-Origin": "*",
+    "Access-Control-Allow-Methods": "GET, OPTIONS",
+    "Access-Control-Allow-Headers": "Content-Type",
+  };
+}
+
+function json(data: unknown, status = 200): Response {
+  return new Response(JSON.stringify(data), {
+    status,
+    headers: {
+      "Content-Type": "application/json; charset=utf-8",
+      ...corsHeaders(),
+    },
+  });
+}

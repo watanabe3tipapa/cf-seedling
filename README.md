@@ -29,8 +29,9 @@ Cloudflare OS を一通り動かすための入門チュートリアルを同居
 - **CLI 入門**: cf CLI 1.0 の導入から最初の Worker、デプロイ、CI・エージェント連携まで
 - **config.ts 特集**: `cloudflare.config.ts` の基本形、バインディング、モード分離、移行、レシピ
 - **Cloudflare 図鑑**: 全体像、リクエスト、Cloudflare OS、cf CLI、ライフサイクル、データを図で眺める
+- **実践例**: Cloudflare に実際に置いて動かした小さなプロダクト（Carousel Navi）
 - **Gadget 58 本**: セットアップ、運用、障害対応、Cloudflare プラットフォーム、cf CLI 1.0、裏技
-- **experiments/**: cf CLI 1.0 で動かす最小の Worker
+- **experiments/**: cf CLI 1.0 の最小 Worker と、公開中の Workers アプリ
 - **scripts/**: リンク・frontmatter・画像 alt などのコンテンツ検査
 
 ## コンセプト（なぜ Seedling か）
@@ -50,6 +51,7 @@ Seedling は「苗木」です。苗木は、植えた瞬間に完成するも�
 - 共通テンプレート（目的 / 前提条件 / 手順 / よくある失敗 / 確認 / 次に読む）で品質を揃える
 - Cloudflare OS と cf CLI 1.0 を **別系統として扱い**、混同しない方針を明記
 - ガイドの知見を `experiments/` の実プロジェクトで試せる
+- 実際に Cloudflare へデプロイした実践例（Carousel Navi）を公開
 - 内部リンク・frontmatter・画像 alt を検査するスクリプトを同梱
 
 ## 前提条件
@@ -136,9 +138,13 @@ cf-seedling/
 │   ├── 06-data-services.qmd
 │   ├── diagrams/                # archify が生成したインタラクティブ HTML
 │   └── specs/                   # 図の仕様 JSON
+├── works/                       # 実践例（実際に Cloudflare へデプロイ）
+│   ├── index.qmd
+│   └── carousel-navi.qmd
 ├── guides/                      # Gadget 本体（58 本、00〜59）
-├── experiments/                 # cf CLI 1.0 の実験プロジェクト
-│   └── hello-worker/
+├── experiments/                 # 実験・公開プロジェクト
+│   ├── hello-worker/            # cf CLI 1.0 の最小 Worker
+│   └── carousel-navi/           # Workers + Static Assets の公開アプリ
 ├── scripts/                     # コンテンツ検査
 │   └── check-content.py
 ├── styles/custom.scss           # Cloudflare オレンジのテーマ
@@ -172,18 +178,25 @@ cf CLI 1.0 を触る場合は、別系統の [CLI 入門](cli/index.qmd) から�
 プラットフォーム、リクエスト、Cloudflare OS、cf CLI、ライフサイクル、データサービスの
 6 枚の図を、インタラクティブ HTML で見られます。
 
+実際に Cloudflare で動いているものを見たい場合は [実践例](works/index.qmd) へ。
+[Carousel Navi](works/carousel-navi.qmd) は Workers + Static Assets + Cache API で
+公開中の小さなビューアです。
+
 目的別の入口:
 
 - 今日中に起動する → [Gadget 00：クイックスタート](guides/00-quickstart.qmd)
 - 壊しても戻せるようにする → [Gadget 07：バックアップと復元](guides/07-backup-restore.qmd)
 - Cloudflare 全体を知る → [Gadget 34：Cloudflare 概観](guides/34-cloudflare-overview.qmd)
 - 全体像を図で眺める → [Cloudflare 図鑑](zukan/index.qmd)
+- 実際に動くものを見る → [実践例：Carousel Navi](works/carousel-navi.qmd)
 - cf CLI 1.0 を一通り試す → [CLI 入門](cli/index.qmd)
 - `cloudflare.config.ts` を深く知る → [config.ts 特集](config/index.qmd)
 - cf CLI 1.0 を使う → [Gadget 55：cf CLI 1.0 概要](guides/55-cf-cli-1.0.qmd)
 - もっと使い倒す → [Gadget 44：裏技カタログ](guides/44-pro-tips-catalog.qmd)
 
 ## 実験環境
+
+`experiments/` には、サイト本体（Quarto）とは独立したプロジェクトを置いています。
 
 `experiments/hello-worker/` は、cf CLI 1.0 の `cloudflare.config.ts` と
 Vite プラグインの最小構成を確認するための Worker です。
@@ -197,6 +210,16 @@ pnpm exec cf deploy --dry-run
 pnpm deploy               # cf deploy（要 cf auth login）
 ```
 
+`experiments/carousel-navi/` は、Workers + Static Assets で公開中の
+[Carousel Navi](works/carousel-navi.qmd) 本体です。
+
+```bash
+cd experiments/carousel-navi
+pnpm install
+pnpm dev                  # wrangler dev
+pnpm deploy               # wrangler deploy
+```
+
 **Cloudflare OS 本体には `cf migrate` を適用しません。** Cloudflare OS は
 Wrangler + `pnpm run-local` のまま運用し、cf 1.0 は自前の Worker 実験でのみ使います。
 理由と判断基準は [Gadget 55](guides/55-cf-cli-1.0.qmd) にまとめています。
@@ -206,7 +229,7 @@ Wrangler + `pnpm run-local` のまま運用し、cf 1.0 は自前の Worker 実�
 設計決定、実装手順、ビルド検証の記録は [DEV-MEMO.md](DEV-MEMO.md) にあります。
 サイトを更新するときは、次の流れを推奨します。
 
-1. `guides/`、`tutorials/`、`cli/`、`config/`、`zukan/` のいずれかを編集
+1. `guides/`、`tutorials/`、`cli/`、`config/`、`zukan/`、`works/` のいずれかを編集
 2. `python3 scripts/check-content.py`
 3. `quarto render --clean`
 4. 必要に応じて `_quarto.yml` のサイドバーと `index.qmd` の一覧を更新
