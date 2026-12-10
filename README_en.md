@@ -145,7 +145,7 @@ cf-seedling/
 ├── guides/                      # Gadgets (58 files, 00–59)
 ├── experiments/                 # Experiment and live projects
 │   ├── hello-worker/            # Minimal cf CLI 1.0 Worker
-│   └── carousel-navi/           # Live Workers + Static Assets app
+│   └── carousel-navi/           # Live cf 1.0 + Vite app
 ├── scripts/                     # Content checks
 │   └── check-content.py
 ├── styles/custom.scss           # Cloudflare orange theme
@@ -180,8 +180,8 @@ It contains six interactive diagrams: the platform, the request path, Cloudflare
 cf CLI deployment, the Worker lifecycle, and data services.
 
 To see something actually running on Cloudflare, visit [Works](works/index.qmd).
-[Carousel Navi](works/carousel-navi.qmd) is a small viewer built with Workers,
-Static Assets, and the Cache API.
+[Carousel Navi](works/carousel-navi.qmd) is a small viewer built with cf 1.0, Vite,
+Workers, and the Cache API. The page also documents its migration from Wrangler.
 
 Entry points by goal:
 
@@ -212,13 +212,17 @@ pnpm deploy               # cf deploy (requires cf auth login)
 ```
 
 `experiments/carousel-navi/` is the live [Carousel Navi](works/carousel-navi.qmd) app,
-built with Workers and Static Assets.
+built with cf 1.0 and Vite. It shows `cloudflare.config.ts`, static assets, bindings,
+and deployment in one working project.
 
 ```bash
 cd experiments/carousel-navi
 pnpm install
-pnpm dev                  # wrangler dev
-pnpm deploy               # wrangler deploy
+pnpm dev                  # cf dev
+pnpm run types            # cf workers types
+pnpm run build            # cf build
+pnpm exec cf deploy --dry-run
+pnpm deploy               # cf deploy (requires cf auth login)
 ```
 
 **Do not apply `cf migrate` to Cloudflare OS itself.** Cloudflare OS stays on Wrangler and

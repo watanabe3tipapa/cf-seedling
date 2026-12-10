@@ -4,7 +4,7 @@ description: "Cloudflare に実際に置いて動かした小さなプロダク�
 ---
 
 ::: {.callout-note title="検証状態"}
-最終確認日: 2026-12-10 / 対象: Cloudflare Workers（wrangler 4.77.0）。
+最終確認日: 2026-12-10 / 対象: `cf` 1.0.0、Cloudflare Vite plugin 2.0、Vite 8.4.2。
 このセクションのツールは実際に Cloudflare へデプロイし、公開 URL で動作確認しています。
 :::
 
@@ -16,7 +16,7 @@ description: "Cloudflare に実際に置いて動かした小さなプロダク�
 
 | 実践例 | 何を作ったか | 使ったもの |
 |---|---|---|
-| [Carousel Navi](carousel-navi.qmd) | 国立国会図書館「リサーチ・ナビ」を carousel でめぐるビューア | Workers / Static Assets / Cache API / レファ協 API 2.0 |
+| [Carousel Navi](carousel-navi.qmd) | 国立国会図書館「リサーチ・ナビ」を carousel でめぐるビューア。Wrangler から cf 1.0 への移行記録も兼ねる | cf 1.0 / Workers / Vite / Cache API / レファ協 API 2.0 |
 
 ## 実践例を読むときの約束
 

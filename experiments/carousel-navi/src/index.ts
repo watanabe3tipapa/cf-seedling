@@ -2,10 +2,10 @@ import { XMLParser } from "fast-xml-parser";
 
 interface Env {
   ASSETS: Fetcher;
+  CRD_API_ORIGIN: string;
+  NDL_LIB_ID: string;
 }
 
-const API_BASE = "https://crd.ndl.go.jp/api/refsearch";
-const LIB_ID = "1110001";
 const CACHE_TTL_SECONDS = 60 * 60;
 const DEFAULT_LIMIT = 20;
 const MAX_LIMIT = 50;
@@ -47,7 +47,7 @@ export default {
     const url = new URL(request.url);
 
     if (url.pathname === "/api/search") {
-      return handleSearch(request, ctx);
+      return handleSearch(request, env, ctx);
     }
 
     if (url.pathname === "/api/health") {
@@ -58,7 +58,7 @@ export default {
   },
 } satisfies ExportedHandler<Env>;
 
-async function handleSearch(request: Request, ctx: ExecutionContext): Promise<Response> {
+async function handleSearch(request: Request, env: Env, ctx: ExecutionContext): Promise<Response> {
   if (request.method === "OPTIONS") {
     return new Response(null, { status: 204, headers: corsHeaders() });
   }
@@ -94,7 +94,7 @@ async function handleSearch(request: Request, ctx: ExecutionContext): Promise<Re
     }
   }
 
-  const upstream = buildUpstreamUrl(query, type, limit);
+  const upstream = buildUpstreamUrl(query, type, limit, env);
 
   let response: Response;
   try {
@@ -141,16 +141,16 @@ function clampLimit(value: string | null): number {
   return Math.min(Math.max(parsed, 1), MAX_LIMIT);
 }
 
-function buildUpstreamUrl(query: string, type: ResultType, limit: number): string {
+function buildUpstreamUrl(query: string, type: ResultType, limit: number, env: Env): string {
   const cql = `anywhere any ${query}`;
   const params = new URLSearchParams({
     type,
-    "lib-id": LIB_ID,
+    "lib-id": env.NDL_LIB_ID,
     query: cql,
     results_num: String(limit),
     results_format: "xml",
   });
-  return `${API_BASE}?${params.toString()}`;
+  return `${env.CRD_API_ORIGIN}/api/refsearch?${params.toString()}`;
 }
 
 function parseSearchXml(xml: string, query: string, type: ResultType): SearchPayload {

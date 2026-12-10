@@ -98,7 +98,7 @@ Cloudflare に実際に置いて動かした小さなプロダクトです。
 
 | 実践例 | 内容 | 公開 |
 |---|---|---|
-| [Carousel Navi](works/carousel-navi.qmd) | 国立国会図書館「リサーチ・ナビ」を carousel でめぐるビューア | [Workers](https://cf-seedling-carousel-navi.watanabe3ti.workers.dev/) |
+| [Carousel Navi](works/carousel-navi.qmd) | 国立国会図書館「リサーチ・ナビ」を carousel でめぐるビューア。Wrangler から cf 1.0 への移行記録も兼ねる | [Workers](https://cf-seedling-carousel-navi.watanabe3ti.workers.dev/) |
 
 ## Gadget 一覧（58 本）
 
@@ -235,7 +235,7 @@ Cloudflare OS 本体は Wrangler と Vite で動く別系統のプロジェク�
 `experiments/` に、サイト本体（Quarto）とは独立した実験用プロジェクトを置いています。
 
 - `experiments/hello-worker/` — cf CLI 1.0 で動かす最小の Worker
-- `experiments/carousel-navi/` — Cloudflare Workers で公開中の Carousel Navi
+- `experiments/carousel-navi/` — cf 1.0 + Vite で公開中の Carousel Navi
 
 ```bash
 cd experiments/hello-worker
@@ -247,8 +247,8 @@ pnpm deploy     # cf deploy（要 cf auth login）
 ```bash
 cd experiments/carousel-navi
 pnpm install
-pnpm dev        # wrangler dev
-pnpm deploy     # wrangler deploy
+pnpm dev        # cf dev
+pnpm deploy     # cf deploy（要 cf auth login）
 ```
 
 ## このサイトの裏側
