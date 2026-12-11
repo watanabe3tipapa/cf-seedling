@@ -88,6 +88,8 @@ website:
           - works/index.qmd
           - works/hello-worker.qmd
           - works/kv-counter.qmd
+          - works/d1-memo.qmd
+          - works/previews.qmd
           - works/carousel-navi.qmd
       - section: "基本セットアップ"
         contents:
@@ -179,7 +181,9 @@ format:
     code-copy: true
     code-overflow: wrap
     smooth-scroll: true
+    include-in-header: styles/og-header.html
 
 resources:
   - images
   - styles
+  - 404.html

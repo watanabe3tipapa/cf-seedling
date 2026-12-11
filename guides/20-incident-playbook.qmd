@@ -84,6 +84,10 @@ cd cloudflare-os && pnpm run-local &
 - [ ] 復旧手順がスクリプト化 or ログに残る
 - [ ] レポートテンプレが埋まる
 
+## 出典
+
+- Cloudflare OS 公式リポジトリ: https://github.com/cloudflare/cloudflare-os
+
 ## 次に読む
 
 - 戻し方 → [21-rollback-procedure](21-rollback-procedure.qmd)

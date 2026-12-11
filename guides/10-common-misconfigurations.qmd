@@ -64,6 +64,10 @@ git log --all --oneline -- .dev.vars
 - [ ] `ADMINS` が既定 `admin` ではなく、JSON 配列になっている
 - [ ] ログ保存が有効
 
+## 出典
+
+- https://`
+
 ## 次に読む
 
 - 変更前チェック → [24-checklists-before-change](24-checklists-before-change.qmd)

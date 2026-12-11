@@ -98,6 +98,10 @@ async fetch(request, env) {
 - [ ] INSERT → SELECT が一貫して動く
 - [ ] マイグレーションをやり直しても冪等である
 
+## 出典
+
+- https://developers.cloudflare.com/d1/
+
 ## 次に読む
 
 - オブジェクト保存 → [40-r2-storage](40-r2-storage.qmd)

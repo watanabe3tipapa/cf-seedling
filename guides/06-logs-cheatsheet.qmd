@@ -60,6 +60,10 @@ cat .wrangler/state/v3/*   # 例：状態ファイルの中身を確認
 - [ ] ログの出力をファイルに残す運用ができる（`tee` など）
 - [ ] エラー行を「症状」として検索できる状態になっている
 
+## 出典
+
+- Cloudflare OS 公式リポジトリ: https://github.com/cloudflare/cloudflare-os
+
 ## 次に読む
 
 - 症状から探す → [05-troubleshoot-guide](05-troubleshoot-guide.qmd)

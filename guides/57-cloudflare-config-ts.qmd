@@ -14,7 +14,7 @@ description: "cf 1.0 の型付き設定ファイル cloudflare.config.ts の最�
 ::: {.callout-note title="検証状態"}
 2026-12-09 時点の公式ドキュメントと `cf` 1.0.0 の型定義情報を基準にしています。
 本リポジトリの `experiments/hello-worker` は同じ形で用意していますが、
-`cf` 本体はこの執筆環境に未インストールのため、実機ビルドは未検証です。
+`cf` 本体は実践例（[最小の cf Worker](../works/hello-worker.qmd) など）で実機確認していますが、個別ページの手順は実行前に手元のバージョンで確認してください。
 :::
 
 ## 目的
@@ -186,6 +186,10 @@ cf deploy --dry-run --mode staging
 - [ ] `.cloudflare/` を `.gitignore` に入れている
 - [ ] `cf build --mode <name>` がモードごとに通る
 - [ ] `cf deploy --dry-run` でバインディングが想定どおり表示される
+
+## 出典
+
+- https://developers.cloudflare.com/cf/projects/config-explorer/
 
 ## 次に読む
 

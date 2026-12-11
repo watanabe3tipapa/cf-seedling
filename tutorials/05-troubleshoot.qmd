@@ -97,3 +97,8 @@ cat .wrangler/state/v3/*   # 例
 - 公式: https://github.com/cloudflare/cloudflare-os (Issues / Discussions)
 - このサイトの [GitHub リポジトリ](https://github.com/watanabe3tipapa/cf-seedling) にも
   発見した事象を追記して共有してください。
+
+## 出典
+
+- https://github.com/cloudflare/cloudflare-os
+- https://github.com/watanabe3tipapa/cf-seedling

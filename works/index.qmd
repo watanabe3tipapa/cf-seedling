@@ -18,6 +18,8 @@ description: "Cloudflare に実際に置いて動かした小さなプロダク�
 |---|---|---|
 | [最小の cf Worker](hello-worker.qmd) | `Hello World!` を返すだけの最小構成。cf init の基本形と型チェックの落とし穴を確認 | cf 1.0 / Workers / `bindings.text()` |
 | [KV Counter](kv-counter.qmd) | KV に数値を保存するカウンタ。`bindings.kv()` の自動プロビジョンと結果整合を確認 | cf 1.0 / Workers / Workers KV |
+| [D1 Memo](d1-memo.qmd) | D1 にメモを保存する CRUD アプリ。`bindings.d1()` の自動プロビジョンと KV との対比を確認 | cf 1.0 / Workers / D1 |
+| [プレビューと事前ビルド](previews.qmd) | `cf previews deploy` と `cf deploy --prebuilt` の実験記録。本番を置き換えない確認方法 | cf 1.0 / previews / prebuilt |
 | [Carousel Navi](carousel-navi.qmd) | 国立国会図書館「リサーチ・ナビ」を carousel でめぐるビューア。Wrangler から cf 1.0 への移行記録も兼ねる | cf 1.0 / Workers / Vite / Cache API / レファ協 API 2.0 |
 
 ## 実践例を読むときの約束

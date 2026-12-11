@@ -95,6 +95,10 @@ npx wrangler tail     # 本番ログを見る
 - [ ] 1 つのバインディングを `wrangler dev` で使える
 - [ ] `wrangler tail` で本番ログが見える
 
+## 出典
+
+- https://developers.cloudflare.com/workers/
+
 ## 次に読む
 
 - 状態を持つ → [37-durable-objects](37-durable-objects.qmd)

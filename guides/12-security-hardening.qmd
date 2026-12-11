@@ -127,6 +127,10 @@ http のまま公開すると認証連携もまず動きません
 - [ ] HTTPS でアクセスでき、かつ Access / VPN などで認証されている
 - [ ] ログが保存されている
 
+## 出典
+
+- Cloudflare OS 公式リポジトリ: https://github.com/cloudflare/cloudflare-os
+
 ## 次に読む
 
 - ネットワーク構成 → [13-networking-basics](13-networking-basics.qmd)

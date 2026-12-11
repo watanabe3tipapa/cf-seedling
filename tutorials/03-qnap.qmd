@@ -18,7 +18,7 @@ Cloudflare OS の動かし方は 3 つに分かれます。
 - **Cloudflare アカウントへデプロイ**: 公式の
   [deploy フロー](https://os.cloudflare.app/deploy) と
   [cloudflare-os-starter](https://github.com/cloudflare/cloudflare-os-starter)
-- **自前サーバーで workerd**: 公式手順は **COMING SOON**（2026-12 時点）
+- **自前サーバーで workerd**: 公式手順はまだ公開されていません（2026-12 時点）
 
 このページの QNAP 常駐は、3 つ目の代替として `pnpm run-local` を常駐させる構成です。
 :::
@@ -109,3 +109,8 @@ AI リソースを使える可能性があります。
 
 [入門 4：Gatekeeper 連携](04-gatekeeper.qmd) で外部サービスを繋ぎ、
 [入門 5：トラブルシューティング](05-troubleshoot.qmd) でよくある問題に備えてください。
+
+## 出典
+
+- https://os.cloudflare.app/deploy
+- https://github.com/cloudflare/cloudflare-os-starter

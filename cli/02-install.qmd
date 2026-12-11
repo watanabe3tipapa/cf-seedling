@@ -131,6 +131,10 @@ CI では 1 の API トークンを使います。`.env` はコミットしな�
 - [ ] `cf zones list > zones.json` で標準出力だけが保存される
 - [ ] `.env` やトークンをリポジトリにコミットしていない
 
+## 出典
+
+- cf CLI 1.0 公式ドキュメント: https://developers.cloudflare.com/cf/
+
 ## 次に読む
 
 - コマンドを探す → [CLI 入門 3：コマンド探索とリソース操作](03-explore.qmd)

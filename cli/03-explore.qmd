@@ -143,6 +143,10 @@ cf dns records delete <RECORD_ID> --zone example.com --force
 - [ ] dry-run で method / URL / body を確認した
 - [ ] 削除前に `--force` の意味を確認した
 
+## 出典
+
+- cf CLI 1.0 公式ドキュメント: https://developers.cloudflare.com/cf/
+
 ## 次に読む
 
 - 最初の Worker → [CLI 入門 4：最初の Worker を作る](04-first-worker.qmd)

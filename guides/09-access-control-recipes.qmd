@@ -80,6 +80,10 @@ description: "Gatekeeper を「どの用途で使うか」に応じて設定テ�
 - [ ] Scope が最小である
 - [ ] アクセスログが保存・レビューできる
 
+## 出典
+
+- Cloudflare OS 公式リポジトリ: https://github.com/cloudflare/cloudflare-os
+
 ## 次に読む
 
 - 連携そのもの → [04-gatekeeper-integration](04-gatekeeper-integration.qmd)

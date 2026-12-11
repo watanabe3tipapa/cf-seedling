@@ -160,6 +160,10 @@ cf deploy --dry-run --mode staging
 - [ ] `cf build` と `cf deploy --dry-run` が通る
 - [ ] Cloudflare OS 側には `cf migrate` を実行していない
 
+## 出典
+
+- cf CLI 1.0 公式ドキュメント: https://developers.cloudflare.com/cf/
+
 ## 次に読む
 
 - よく使う形 → [5：レシピとつまずき](06-recipes.qmd)

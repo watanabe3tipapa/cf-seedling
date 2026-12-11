@@ -1,0 +1,137 @@
+---
+title: "実践例：D1 Memo（bindings.d1() の自動プロビジョン）"
+description: "cloudflare.config.ts の bindings.d1() で D1 を自動プロビジョンし、メモのCRUDを公開URLで確認した記録。KVとの対比も含める"
+---
+
+::: {.callout-note title="検証状態"}
+最終確認日: 2026-12-12 / 対象: `cf` 1.0.0、`@cloudflare/vite-plugin` 2.0 系、Vite 8.4.2。
+`cf build` / `cf deploy --dry-run` / `cf deploy` を実機で実行し、
+公開 URL でメモの追加・一覧・削除を確認済みです。
+:::
+
+::: {.callout-tip title="公開中"}
+- ツール: <https://cf-seedling-d1-memo.watanabe3ti.workers.dev/>
+- コード: <https://github.com/watanabe3tipapa/cf-seedling/tree/main/experiments/d1-memo>
+:::
+
+## これは何か
+
+D1 Memo は、メモを Cloudflare D1（SQL データベース）に保存する小さなアプリです。
+
+- 画面からメモを追加・一覧・削除できる
+- データは D1 の `memos` テーブルに保存され、再読み込みしても残る
+
+目的は、**`cloudflare.config.ts` の `bindings.d1()` がどう効くか**を実物で確認することです。
+KV Counter（[KV Counter](kv-counter.qmd)）と同じ形で、保存先だけが KV から D1 に変わります。
+
+## 実際の画面
+
+<iframe src="https://cf-seedling-d1-memo.watanabe3ti.workers.dev/" title="D1 Memo のライブデモ" style="width:100%;height:480px;border:1px solid #ddd;border-radius:12px;background:#fff;" loading="lazy"></iframe>
+
+↑ 埋め込みが表示されない場合は [公開 URL](https://cf-seedling-d1-memo.watanabe3ti.workers.dev/) を直接開いてください。
+
+::: {.callout-warning title="認証なしの公開メモです"}
+このメモ帳には認証がありません。誰でも読み書き・削除できます。
+個人情報や秘密を書かないでください。本格運用では認証を付けてください。
+:::
+
+## 設定ファイル
+
+```ts
+import { bindings, defineConfig } from "cf/config";
+import * as entrypoint from "./src/index.ts" with { type: "cf-worker" };
+
+export default defineConfig({
+  worker: {
+    name: "cf-seedling-d1-memo",
+    compatibilityDate: "2026-12-09",
+    entrypoint,
+    observability: {
+      enabled: true,
+    },
+    env: {
+      MEMOS: bindings.d1({ name: "cf-seedling-d1-memo" }),
+    },
+  },
+});
+```
+
+### 読むポイント
+
+- **`bindings.d1({ name: ... })`**: データベース名だけ指定し、ID は書きません。
+- **自動プロビジョン**: `cf deploy` 時に D1 データベースが作成されます（下記）。
+- **Worker 側の型は `D1Database`**: `prepare().bind().run()` / `all()` で SQL を実行します。
+
+## 自動プロビジョンの実測
+
+`cf deploy --dry-run` では次のように表示されます。
+
+```text
+env.MEMOS (cf-seedling-d1-memo)      D1 Database
+```
+
+実際の `cf deploy` では、要プロビジョンとして検出され、データベースが作成されました。
+
+```text
+Provisioning MEMOS (D1 Database)...
+Resource name found in config: cf-seedling-d1-memo
+Creating new D1 Database "cf-seedling-d1-memo"...
+MEMOS provisioned
+```
+
+KV（`bindings.kv()`）とは違い、こちらは最初から名前を指定する形です。
+名前を付けると、プロビジョン時にもその名前で作られることが出力から確認できます。
+
+## スキーマは初回リクエストで用意する
+
+マイグレーションの仕組みを入れず、初回リクエスト時にテーブルを作成します。
+
+```ts
+let schemaReady: Promise<void> | undefined;
+
+function ensureSchema(db: D1Database): Promise<void> {
+  schemaReady ??= db
+    .prepare(
+      "CREATE TABLE IF NOT EXISTS memos (id INTEGER PRIMARY KEY AUTOINCREMENT, body TEXT NOT NULL, created_at TEXT NOT NULL)",
+    )
+    .run()
+    .then(() => undefined);
+  return schemaReady;
+}
+```
+
+小さな実験ではこれで十分ですが、本格運用では migration でスキーマを管理してください。
+
+## KVとの対比
+
+| 観点 | KV Counter | D1 Memo |
+|---|---|---|
+| バインディング | `bindings.kv()` | `bindings.d1({ name })` |
+| 保存の形 | キーと値（`count`） | SQL テーブルと行 |
+| モデル | 結果整合（読み取りが遅れることがある） | リレーショナルなクエリ、一覧・絞り込みが自然 |
+| 向く用途 | 設定・キャッシュ・単純な状態 | 一覧性のあるデータ、関係のあるデータ |
+
+「キーに 1 つ置く」なら KV、「一覧して検索したい」なら D1、という選び方の実例です。
+
+## 検証結果
+
+| 項目 | 結果 |
+|---|---|
+| `pnpm run check` | 成功 |
+| `cf build` | 成功 |
+| `cf deploy --dry-run` | 成功（`env.MEMOS` を表示） |
+| `cf deploy` | 成功（D1 を自動作成、Version ID `c042fe37-6398-4f09-8c43-a368a4dd4cda`） |
+| 公開 URL `/` | 200 / HTML |
+| `GET /api/memos`（空） | `{"memos":[]}` |
+| `POST /api/memos` | 201、保存した行を返す |
+| `GET /api/memos`（追加後） | 保存したメモを含む |
+| 空文字の POST | 400 |
+| `DELETE /api/memos?id=1` | 削除成功、その後の一覧は空 |
+| 未知パス | 404 / JSON |
+
+## 次に読む
+
+- バインディングの宣言 → [config.ts 特集：バインディング](../config/03-bindings.qmd)
+- D1 の基礎 → [Gadget 39：D1 データベース](../guides/39-d1-database.qmd)
+- KV 版の対比 → [実践例：KV Counter](kv-counter.qmd)
+- 最小の Worker → [実践例：最小の cf Worker](hello-worker.qmd)

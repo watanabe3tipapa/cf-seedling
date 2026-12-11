@@ -64,6 +64,10 @@ VITE_BACKEND_HOST=localhost:9200 pnpm run-local
 - [ ] 本番秘密が `wrangler secret` 管理
 - [ ] 環境ごとの設定一覧（[21](22-environment-variables.qmd)）と突き合わせられる
 
+## 出典
+
+- Cloudflare OS 公式リポジトリ: https://github.com/cloudflare/cloudflare-os
+
 ## 次に読む
 
 - マルチインスタンス → [50-multi-instance](50-multi-instance.qmd)

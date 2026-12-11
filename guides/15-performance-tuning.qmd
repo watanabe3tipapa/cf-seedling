@@ -82,6 +82,10 @@ time curl -s -o /dev/null http://localhost:8787   # 応答時間
 - [ ] CPU / メモリ使用率が上限を超えていない
 - [ ] 対策前後の指標を記録済み
 
+## 出典
+
+- Cloudflare OS 公式リポジトリ: https://github.com/cloudflare/cloudflare-os
+
 ## 次に読む
 
 - リソース見積り → [16-resource-sizing](16-resource-sizing.qmd)

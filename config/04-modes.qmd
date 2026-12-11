@@ -131,6 +131,10 @@ export default defineConfig(({ mode, isPreview }) => {
 - [ ] `isPreview` の分岐が意図どおりになっている
 - [ ] 既定モードの挙動を `cf dev --help` で確認した
 
+## 出典
+
+- cf CLI 1.0 公式ドキュメント: https://developers.cloudflare.com/cf/
+
 ## 次に読む
 
 - Wrangler から移行する → [4：Wrangler 設定から移行する](05-migration.qmd)

@@ -23,7 +23,7 @@ description: "ベクターデータベース Vectorize を使った RAG 形式�
 
 ## RAG の流れ
 
-```
+```text
 [ドキュメント] --Embedding--> [Vectorize(ベクトルDB)]
 [質問] --Embedding--> [類似検索 topK] --結果--> [LLM に再構成] --回答-->
 ```
@@ -82,6 +82,10 @@ const res = await env.AI.run("@cf/meta/llama-3-8b-instruct", {
 - [ ] upsert → query で類似文書が返る
 - [ ] LLM が文脈つきの回答を返す
 - [ ] 更新（upsert）の運用が決まっている
+
+## 出典
+
+- https://developers.cloudflare.com/vectorize/
 
 ## 次に読む
 

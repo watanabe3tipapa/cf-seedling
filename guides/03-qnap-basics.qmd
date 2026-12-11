@@ -18,7 +18,7 @@ QNAP 実機での再検証は行っていません。
 
 ## 前提条件
 
-- **QNAP は x86_64（Intel/AMD）前提。ARM（armv8 / arm64）機は未検証**（ネイティブ依存の問題）
+- **QNAP は x86_64（Intel/AMD）前提。ARM（armv8 / arm64）機は未確認**（ネイティブ依存の問題）
 - Container Station が動くこと（x86_64 機の QTS / QuTS hero）
 - ポート `8787` を LAN に公開できること
 
@@ -29,7 +29,7 @@ Cloudflare OS の動かし方は 3 つに分かれます。
 - **Cloudflare アカウントへデプロイ**: 公式の
   [deploy フロー](https://os.cloudflare.app/deploy) と
   [cloudflare-os-starter](https://github.com/cloudflare/cloudflare-os-starter)
-- **自前サーバーで workerd**: 公式手順は **COMING SOON**（2026-12 時点）
+- **自前サーバーで workerd**: 公式手順はまだ公開されていません（2026-12 時点）
 
 NAS 運用は 3 つ目の代替として、`pnpm run-local` を常駐させる構成です。
 :::
@@ -92,6 +92,12 @@ docker run -d --name cfos \
 - [ ] NAS 再起動後も自動で UI が立ち上がる
 - [ ] ワークスペース・Gadget のデータが消えない（ボリュームに残っている）
 - [ ] LAN 内 `http://<NAS-IP>:8787` でアクセスできる
+
+## 出典
+
+- https://os.cloudflare.app/deploy
+- https://github.com/cloudflare/cloudflare-os-starter
+- https://github.com/cloudflare/cloudflare-os.git
 
 ## 次に読む
 

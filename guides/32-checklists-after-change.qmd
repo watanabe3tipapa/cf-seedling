@@ -80,6 +80,10 @@ free -h / df -h                 # リソース・容量
 - [ ] 直近変更の記録が残っている
 - [ ] NG 時の戻す手順を再確認した
 
+## 出典
+
+- Cloudflare OS 公式リポジトリ: https://github.com/cloudflare/cloudflare-os
+
 ## 次に読む
 
 - 変更前チェック → [24-checklists-before-change](24-checklists-before-change.qmd)

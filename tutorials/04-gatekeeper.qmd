@@ -53,8 +53,8 @@ Cloudflare OS の核となる「Gatekeeper」は、外部サービス（GitHub /
 2. 取得した **Client ID / Secret** を `.dev.vars` に書く
 
    ```dotenv
-   GITHUB_CLIENT_ID=xxxx
-   GITHUB_CLIENT_SECRET=xxxx
+   GITHUB_CLIENT_ID=<your-client-id>
+   GITHUB_CLIENT_SECRET=<your-client-secret>
    ```
 
 3. 起動して、UI 上で「Add resource（リソース追加）」→ 目的のリポジトリを履歴追加
@@ -93,3 +93,7 @@ Cloudflare OS は、デフォルトではエージェント・Gadget は **ど�
 
 - [cloudflare-os README](https://github.com/cloudflare/cloudflare-os)
 - 次: [入門 5：トラブルシューティング](05-troubleshoot.qmd)
+
+## 出典
+
+- https://github.com/cloudflare/cloudflare-os

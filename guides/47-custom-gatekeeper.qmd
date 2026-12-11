@@ -79,6 +79,10 @@ pnpm run-local        # 自動で service binding に含まれる
 - [ ] UI から接続 → 外部 API 呼び出しが成功する
 - [ ] README（設定値・スコープ・注意）がある
 
+## 出典
+
+- https://api.example.com${url.pathname}`
+
 ## 次に読む
 
 - 標準の連携 → [04-gatekeeper-integration](04-gatekeeper-integration.qmd)

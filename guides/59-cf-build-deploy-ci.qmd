@@ -136,6 +136,10 @@ jobs:
 - [ ] `CLOUDFLARE_API_TOKEN` の権限が最小限になっている
 - [ ] build と deploy の `--mode` が一致している
 
+## 出典
+
+- cf CLI 1.0 公式ドキュメント: https://developers.cloudflare.com/cf/
+
 ## 次に読む
 
 - 設定ファイル → [Gadget 57：cloudflare.config.ts](57-cloudflare-config-ts.qmd)

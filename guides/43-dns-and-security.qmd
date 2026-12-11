@@ -74,6 +74,11 @@ URI PATH contains "/admin" and not IP.src in { 自宅のIP } -> Block
 - [ ] WAF Managed Rules が有効
 - [ ] 管理 URL が特定 IP のみ許可されている
 
+## 出典
+
+- https://developers.cloudflare.com/dns/
+- https://developers.cloudflare.com/waf/
+
 ## 次に読む
 
 - TLS / 証明書 → [14-certificates-and-tls](14-certificates-and-tls.qmd)

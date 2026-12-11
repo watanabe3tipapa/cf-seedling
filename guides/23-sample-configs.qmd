@@ -67,7 +67,7 @@ find "$DEST" -name 'cfos-*.tgz' -mtime +30 -delete   # 30 日分保持
 
 ### 例 D：Caddy で TLS リバースプロキシ
 
-```
+```caddyfile
 cf.example.com {
     reverse_proxy 127.0.0.1:8787
 }
@@ -89,6 +89,10 @@ cf.example.com {
 - [ ] 使う例の注意書きを確認した
 - [ ] 適用後のヘルステストを実施した
 - [ ] 機密情報が git 管理外
+
+## 出典
+
+- Cloudflare OS 公式リポジトリ: https://github.com/cloudflare/cloudflare-os
 
 ## 次に読む
 

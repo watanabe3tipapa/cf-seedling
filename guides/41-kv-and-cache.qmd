@@ -84,6 +84,11 @@ new Response(body, {
 - [ ] 静的リソースが CDN キャッシュされている
 - [ ] キャッシュ戦略（max-age / purge）を決めた
 
+## 出典
+
+- https://developers.cloudflare.com/kv/
+- https://developers.cloudflare.com/cache/
+
 ## 次に読む
 
 - リレーショナル → [39-d1-database](39-d1-database.qmd)

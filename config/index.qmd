@@ -81,3 +81,7 @@ cloudflare.config.ts
 - ビルド・デプロイ・CI → [Gadget 59：cf のビルドとデプロイ](../guides/59-cf-build-deploy-ci.qmd)
 - 手を動かして作る → [CLI 入門 4：最初の Worker を作る](../cli/04-first-worker.qmd)
 - 最小プロジェクト → `experiments/hello-worker`
+
+## 出典
+
+- cf CLI 1.0 公式ドキュメント: https://developers.cloudflare.com/cf/

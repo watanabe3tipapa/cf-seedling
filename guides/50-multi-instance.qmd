@@ -79,6 +79,10 @@ curl -sf http://localhost:9797 >/dev/null && echo beta-ok
 - [ ] データが分離されている（片方の変更が他方に無影響）
 - [ ] 監視・ログがインスタンス単位で分かれている
 
+## 出典
+
+- Cloudflare OS 公式リポジトリ: https://github.com/cloudflare/cloudflare-os
+
 ## 次に読む
 
 - 環境変数を極める → [51-dev-vars-mastery](51-dev-vars-mastery.qmd)

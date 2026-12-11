@@ -76,6 +76,10 @@ OAuth コールバック URL が `https://<hostname>/...` と完全一致して�
 - [ ] 期限日（`-enddate`）が 30 日以上先
 - [ ] 自動更新の dry-run が成功する
 
+## 出典
+
+- https://`
+
 ## 次に読む
 
 - ネットワーク構成 → [13-networking-basics](13-networking-basics.qmd)

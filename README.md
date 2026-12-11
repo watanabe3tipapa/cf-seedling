@@ -29,7 +29,7 @@ Cloudflare OS を一通り動かすための入門チュートリアルを同居
 - **CLI 入門**: cf CLI 1.0 の導入から最初の Worker、デプロイ、CI・エージェント連携まで
 - **config.ts 特集**: `cloudflare.config.ts` の基本形、バインディング、モード分離、移行、レシピ
 - **Cloudflare 図鑑**: 全体像、リクエスト、Cloudflare OS、cf CLI、ライフサイクル、データを図で眺める
-- **実践例**: Cloudflare に実際に置いて動かした小さなプロダクト（最小の cf Worker、KV Counter、Carousel Navi）
+- **実践例**: Cloudflare に実際に置いて動かした小さなプロダクト（最小の cf Worker、KV Counter、D1 Memo、プレビュー実験、Carousel Navi）
 - **Gadget 59 本**: セットアップ、運用、障害対応、Cloudflare プラットフォーム、cf CLI 1.0、裏技
 - **experiments/**: cf CLI 1.0 の最小 Worker と、公開中の Workers アプリ
 - **scripts/**: リンク・frontmatter・画像 alt などのコンテンツ検査
@@ -51,7 +51,7 @@ Seedling は「苗木」です。苗木は、植えた瞬間に完成するも�
 - 共通テンプレート（目的 / 前提条件 / 手順 / よくある失敗 / 確認 / 次に読む）で品質を揃える
 - Cloudflare OS と cf CLI 1.0 を **別系統として扱い**、混同しない方針を明記
 - ガイドの知見を `experiments/` の実プロジェクトで試せる
-- 実際に Cloudflare へデプロイした実践例（最小の cf Worker、KV Counter、Carousel Navi）を公開
+- 実際に Cloudflare へデプロイした実践例（最小の cf Worker、KV Counter、D1 Memo、プレビュー実験、Carousel Navi）を公開
 - 内部リンク・frontmatter・画像 alt を検査するスクリプトを同梱
 
 ## 前提条件
@@ -142,11 +142,14 @@ cf-seedling/
 │   ├── index.qmd
 │   ├── hello-worker.qmd
 │   ├── kv-counter.qmd
+│   ├── d1-memo.qmd
+│   ├── previews.qmd
 │   └── carousel-navi.qmd
 ├── guides/                      # Gadget 本体（58 本、01〜60）
 ├── experiments/                 # 実験・公開プロジェクト
 │   ├── hello-worker/            # cf CLI 1.0 の最小 Worker
 │   ├── kv-counter/              # bindings.kv() のカウンタ
+│   ├── d1-memo/                 # bindings.d1() のメモ
 │   └── carousel-navi/           # cf 1.0 + Vite の公開アプリ
 ├── scripts/                     # コンテンツ検査
 │   └── check-content.py

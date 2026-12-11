@@ -297,8 +297,7 @@ pnpm run deploy         # cf deploy
 - KV / D1 にお気に入りを保存する（端末をまたぐ）
 - 検索履歴から「関連する起点」を提案する
 - Workers AI で概要をやさしく言い換える
-- `cf previews deploy` で PR ごとのプレビューを試す
-- `cf deploy --prebuilt` を使う CI に寄せる
+- プレビューと事前ビルドは [実践例：プレビューと事前ビルド](previews.qmd) で実験済み
 
 ## 次に読む
 

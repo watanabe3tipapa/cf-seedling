@@ -87,6 +87,10 @@ nslookup <NAS-IP>
 - [ ] OAuth 連携が https で通る
 - [ ] 不要なポートが外部に開いていない
 
+## 出典
+
+- Cloudflare OS 公式リポジトリ: https://github.com/cloudflare/cloudflare-os
+
 ## 次に読む
 
 - 証明書・TLS → [14-certificates-and-tls](14-certificates-and-tls.qmd)

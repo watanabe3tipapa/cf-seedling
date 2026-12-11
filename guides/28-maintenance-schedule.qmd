@@ -69,6 +69,10 @@ Q4: 10月
 - [ ] リマインドが設定されている
 - [ ] 直近 1 か月分の実施記録が残っている
 
+## 出典
+
+- Cloudflare OS 公式リポジトリ: https://github.com/cloudflare/cloudflare-os
+
 ## 次に読む
 
 - 自動化 → [27-automation-scripts](27-automation-scripts.qmd)

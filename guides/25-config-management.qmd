@@ -49,7 +49,7 @@ git diff -- ./scripts/ ./configs/         # 設定をリポジトリ管理して
 
 ### 3. 変更履歴の記録
 
-```
+```markdown
 # CHANGELOG 形式（[33](34-upgrade-notes-styleguide.qmd)）に 1 行ずつ
 ## 2026-08-10
 - 監視閾値を 80%→85% に変更（nginx のメモリ緩和）
@@ -69,6 +69,10 @@ git diff -- ./scripts/ ./configs/         # 設定をリポジトリ管理して
 - [ ] 設定の雛形・スクリプトがバージョン管理されている
 - [ ] 直近の変更に「理由」が書いてある
 - [ ] 戻す手順とバックアップがある
+
+## 出典
+
+- Cloudflare OS 公式リポジトリ: https://github.com/cloudflare/cloudflare-os
 
 ## 次に読む
 

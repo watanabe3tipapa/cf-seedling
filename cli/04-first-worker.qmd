@@ -156,6 +156,10 @@ cf deploy --dry-run
 - [ ] `cf deploy --dry-run` が認証なしで通った
 - [ ] `.cloudflare/` を `.gitignore` に入れた
 
+## 出典
+
+- cf CLI 1.0 公式ドキュメント: https://developers.cloudflare.com/cf/
+
 ## 次に読む
 
 - デプロイと運用 → [CLI 入門 5：デプロイと運用](05-deploy.qmd)

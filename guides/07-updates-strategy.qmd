@@ -78,6 +78,10 @@ pnpm run-local &
 - [ ] 更新後 24 時間の運用で問題が無い
 - [ ] 戻し手順（rollback）を一度は実行してみた（検証済み）
 
+## 出典
+
+- Cloudflare OS 公式リポジトリ: https://github.com/cloudflare/cloudflare-os
+
 ## 次に読む
 
 - 戻し方 → [21-rollback-procedure](21-rollback-procedure.qmd)

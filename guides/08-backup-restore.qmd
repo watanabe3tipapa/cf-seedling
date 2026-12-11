@@ -81,6 +81,10 @@ cd cloudflare-os && pnpm install --frozen-lockfile && pnpm run-local &
 - [ ] 検証（復元テスト）を四半期に1回以上実施している
 - [ ] 復元手順が YAML/スクリプト化されている
 
+## 出典
+
+- Cloudflare OS 公式リポジトリ: https://github.com/cloudflare/cloudflare-os
+
 ## 次に読む
 
 - 対象データの所在 → [17-storage-persistence](17-storage-persistence.qmd)

@@ -154,6 +154,10 @@ cf workers secrets update API_TOKEN --worker my-worker --type secret_text
 - [ ] `.dev.vars*` が gitignore されている
 - [ ] `cf workers types` で型が更新される
 
+## 出典
+
+- https://developers.cloudflare.com/cf/projects/config-explorer/
+
 ## 次に読む
 
 - 環境を分ける → [3：mode と isPreview](04-modes.qmd)
