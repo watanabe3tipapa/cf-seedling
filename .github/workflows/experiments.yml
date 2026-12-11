@@ -1,0 +1,59 @@
+name: Experiments (cf build check)
+
+# experiments/ のプロジェクトが cf 1.0 でビルド・検証できることを自動確認する。
+# cf deploy 本体は認証が必要なため、CI では認証不要の --dry-run までを確認する。
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "experiments/**"
+      - ".github/workflows/experiments.yml"
+  pull_request:
+    paths:
+      - "experiments/**"
+      - ".github/workflows/experiments.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    name: ${{ matrix.project }}
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        project: [hello-worker, carousel-navi]
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v5
+
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v4
+        with:
+          version: 10
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+          cache: pnpm
+          cache-dependency-path: experiments/${{ matrix.project }}/pnpm-lock.yaml
+
+      - name: Install dependencies
+        working-directory: experiments/${{ matrix.project }}
+        run: pnpm install --frozen-lockfile
+
+      - name: Type check
+        working-directory: experiments/${{ matrix.project }}
+        run: pnpm run check
+
+      - name: Build
+        working-directory: experiments/${{ matrix.project }}
+        run: pnpm run build
+
+      - name: Deploy dry-run
+        working-directory: experiments/${{ matrix.project }}
+        run: pnpm exec cf deploy --dry-run

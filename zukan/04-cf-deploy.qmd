@@ -7,6 +7,11 @@ cf CLI 1.0 で Worker を公開するまでの流れを、**設定 → ビルド
 デプロイ → 観測** の順で整理した図です。どの段階で止まるのか、どこから
 戻るのかを確認するために使います。
 
+::: {.callout-tip title="この図はインタラクティブです"}
+下の図は静止画ではありません。ズーム、検索、テーマ切替、関係のトレースができます。
+操作しにくい場合は「別タブで大きく開く」から開いてください。
+:::
+
 ```{=html}
 <iframe src="diagrams/04-cf-deploy.html" title="cf CLI 1.0 のデプロイ" style="width:100%;height:760px;border:0;border-radius:12px;background:#0b1220;" loading="lazy"></iframe>
 ```

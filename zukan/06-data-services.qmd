@@ -7,6 +7,11 @@ Cloudflare のデータサービスを、**入力 → 処理 → 保存 → 検�
 流れで整理した図です。どのデータをどこに置き、どのサービスで検索し、どこで
 生成するかを決めるときのたたき台になります。
 
+::: {.callout-tip title="この図はインタラクティブです"}
+下の図は静止画ではありません。ズーム、検索、テーマ切替、関係のトレースができます。
+操作しにくい場合は「別タブで大きく開く」から開いてください。
+:::
+
 ```{=html}
 <iframe src="diagrams/06-data-services.html" title="Cloudflare データサービスの使い分け" style="width:100%;height:720px;border:0;border-radius:12px;background:#0b1220;" loading="lazy"></iframe>
 ```
