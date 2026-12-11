@@ -733,3 +733,8 @@ v0.1.0 は公開プレビューとして公開済み。以下は v0.2.0 以降�
   - 各章テーブルの「はじめに」を 1 とし、本文の章番号はファイル名の番号と一致させた（`zukan/` は既に 1 始まりのため変更なし）
   - 欠番（旧 17/18 の除外）は繰り上げ後も 18/19 の欠番として保持。旧来の参照番号は読み替える（例: 旧 Gadget 00 → 現 Gadget 01、旧 55〜59 → 56〜60）
   - 公開 URL が変わるため、外部からの旧リンクは切れる（リダイレクトは付けていない）
+
+- 2026-12-12: 実践例を 2 本追加（計 3 本）。
+  - `works/hello-worker.qmd`: 最小 Worker を実デプロイ（Version ID `d32ff8f9-7642-4f34-a982-7e1984bd589f`）。`cloudflare:workers` の env 直接参照が生成型との循環で型チェック失敗になる実例を記録
+  - `experiments/kv-counter/` と `works/kv-counter.qmd`: `bindings.kv()`（ID なし）が `cf deploy` 時に namespace を自動プロビジョンすることを確認（Version ID `270a61df-bb99-4e0b-8e10-fd7b98239724`）。cf は検証基準に合わせ 1.0.0 で固定
+  - `_quarto.yml` サイドバー、LP、README 日英、experiments README、CI マトリクス（kv-counter 追加）へ配線

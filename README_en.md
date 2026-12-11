@@ -30,7 +30,7 @@ Current structure:
 - **CLI tutorial**: installing cf CLI 1.0, finding commands, building a first Worker, deploying, and wiring up CI and agents
 - **config.ts corner**: `cloudflare.config.ts` from the basic shape through bindings, modes, migration, and recipes
 - **Cloudflare illustrated guide**: six interactive diagrams covering the platform, request path, Cloudflare OS, cf CLI, lifecycle, and data services
-- **Works**: small products actually deployed to Cloudflare (Carousel Navi)
+- **Works**: small products actually deployed to Cloudflare (minimal cf Worker, KV Counter, Carousel Navi)
 - **58 Gadgets**: setup, operations, incident response, the Cloudflare platform, cf CLI 1.0, and advanced tricks
 - **experiments/**: a minimal cf CLI 1.0 Worker plus a live Workers app
 - **scripts/**: content checks for links, frontmatter, image alt text, and more
@@ -52,7 +52,7 @@ separate, it can help both my future self and anyone who gets stuck in the same 
 - A shared template (purpose / prerequisites / steps / common failures / verification / next reads) for consistency
 - A clear policy of treating **Cloudflare OS and cf CLI 1.0 as separate lineages** that should not be confused
 - Real projects under `experiments/` where guide knowledge can be tested
-- A practical example actually deployed to Cloudflare (Carousel Navi)
+- A practical example actually deployed to Cloudflare (minimal cf Worker, KV Counter, Carousel Navi)
 - A script that checks internal links, frontmatter, and image alt text
 
 ## Prerequisites
@@ -141,10 +141,13 @@ cf-seedling/
 │   └── specs/                   # Diagram specification JSON
 ├── works/                       # Practical examples deployed to Cloudflare
 │   ├── index.qmd
+│   ├── hello-worker.qmd
+│   ├── kv-counter.qmd
 │   └── carousel-navi.qmd
-├── guides/                      # Gadgets (58 files, 00–59)
+├── guides/                      # Gadgets (58 files, 01–60)
 ├── experiments/                 # Experiment and live projects
 │   ├── hello-worker/            # Minimal cf CLI 1.0 Worker
+│   ├── kv-counter/              # bindings.kv() counter
 │   └── carousel-navi/           # Live cf 1.0 + Vite app
 ├── scripts/                     # Content checks
 │   └── check-content.py
@@ -200,13 +203,27 @@ Entry points by goal:
 `experiments/` holds projects that are independent of the Quarto site.
 
 `experiments/hello-worker/` is a minimal Worker for checking the `cloudflare.config.ts` and
-Vite plugin setup of cf CLI 1.0.
+Vite plugin setup of cf CLI 1.0. It is the live [minimal cf Worker](works/hello-worker.qmd) example.
 
 ```bash
 cd experiments/hello-worker
 pnpm install
 pnpm dev                  # cf dev
 pnpm build                # cf build
+pnpm exec cf deploy --dry-run
+pnpm deploy               # cf deploy (requires cf auth login)
+```
+
+`experiments/kv-counter/` is a counter using Workers KV via `bindings.kv()`.
+It is the live [KV Counter](works/kv-counter.qmd) example and shows automatic
+namespace provisioning on deploy.
+
+```bash
+cd experiments/kv-counter
+pnpm install
+pnpm dev                  # cf dev
+pnpm run check            # cf workers types + tsc
+pnpm run build            # cf build
 pnpm exec cf deploy --dry-run
 pnpm deploy               # cf deploy (requires cf auth login)
 ```

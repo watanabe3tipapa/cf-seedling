@@ -86,6 +86,8 @@ website:
       - section: "実践例"
         contents:
           - works/index.qmd
+          - works/hello-worker.qmd
+          - works/kv-counter.qmd
           - works/carousel-navi.qmd
       - section: "基本セットアップ"
         contents:

@@ -1,0 +1,148 @@
+---
+title: "実践例：KV Counter（bindings.kv() の自動プロビジョン）"
+description: "cloudflare.config.ts の bindings.kv() だけで Workers KV を用意し、カウンタを公開URLで確認した記録。結果整合という KV の性質も含めて残す"
+---
+
+::: {.callout-note title="検証状態"}
+最終確認日: 2026-12-12 / 対象: `cf` 1.0.0、`@cloudflare/vite-plugin` 2.0 系、Vite 8.4.2。
+`cf dev` / `cf build` / `cf deploy --dry-run` / `cf deploy` を実機で実行し、
+公開 URL の画面と API の応答、値の永続化を確認済みです。
+:::
+
+::: {.callout-tip title="公開中"}
+- ツール: <https://cf-seedling-kv-counter.watanabe3ti.workers.dev/>
+- コード: <https://github.com/watanabe3tipapa/cf-seedling/tree/main/experiments/kv-counter>
+:::
+
+## これは何か
+
+KV Counter は、Workers KV に数値を 1 つ保存するだけの小さなアプリです。
+
+- 画面を開くと現在の値を表示する
+- ボタンで値を 1 増やす（`POST /api/count`）
+- 値は KV の `count` キーに保存され、再読み込みしても残る
+
+目的は機能ではなく、**`cloudflare.config.ts` の `bindings.kv()` がどう効くか**を
+実物で確認することです。
+
+## 実際の画面
+
+<iframe src="https://cf-seedling-kv-counter.watanabe3ti.workers.dev/" title="KV Counter のライブデモ" style="width:100%;height:420px;border:1px solid #ddd;border-radius:12px;background:#fff;" loading="lazy"></iframe>
+
+↑ 埋め込みが表示されない場合は [公開 URL](https://cf-seedling-kv-counter.watanabe3ti.workers.dev/) を直接開いてください。
+
+## 設定ファイル
+
+```ts
+import { bindings, defineConfig } from "cf/config";
+import * as entrypoint from "./src/index.ts" with { type: "cf-worker" };
+
+export default defineConfig({
+  worker: {
+    name: "cf-seedling-kv-counter",
+    compatibilityDate: "2026-12-09",
+    entrypoint,
+    observability: {
+      enabled: true,
+    },
+    env: {
+      COUNTER: bindings.kv(),
+    },
+  },
+});
+```
+
+### 読むポイント
+
+- **`bindings.kv()` は引数なしで書ける**: namespace ID を自分で用意しなくても、
+  デプロイ時に cf が自動でプロビジョンします（下記）。
+- **Worker 側の型は `KVNamespace`**: `env.COUNTER.get()` / `put()` で読み書きします。
+  `cf workers types` が生成型を作るため、補完が効きます。
+
+## 自動プロビジョンの実測
+
+`cf deploy --dry-run` の時点では、次のように「要プロビジョン」と表示されます。
+
+```text
+The following bindings need to be provisioned:
+  env.COUNTER         KV Namespace
+```
+
+実際の `cf deploy` では namespace が作成され、そのままデプロイが続きました。
+
+```text
+Provisioning COUNTER (KV Namespace)...
+Creating new KV Namespace "cf-seedling-kv-counter-counter"...
+COUNTER provisioned
+env.COUNTER (...)      KV Namespace
+Uploaded cf-seedling-kv-counter
+```
+
+出力には「ID を設定ファイルに書いてもよいが、書かなくても次回以降のデプロイは動作する」と
+案内されます。namespace をコードの外で先に作る運用もできますが、
+小さな実験ではこの自動プロビジョンで十分です。
+
+## Worker 側
+
+```ts
+interface Env {
+  COUNTER: KVNamespace;
+}
+
+export default {
+  async fetch(request: Request, env: Env): Promise<Response> {
+    const url = new URL(request.url);
+
+    if (url.pathname === "/api/count" && request.method === "GET") {
+      return jsonResponse({ count: await readCount(env) });
+    }
+
+    if (url.pathname === "/api/count" && request.method === "POST") {
+      const next = (await readCount(env)) + 1;
+      await env.COUNTER.put("count", String(next));
+      return jsonResponse({ count: next });
+    }
+
+    // "/" は画面 HTML を返す
+  },
+} satisfies ExportedHandler<Env>;
+```
+
+## KV の性質：結果整合を前提にする
+
+KV は結果整合（eventual consistency）です。ここでも次の点に注意が必要です。
+
+- 書き込み直後の読み取りが古い値を返すことがある
+- 「読む → +1 → 書く」を同時に行うと、更新が競合して取りこぼすことがある
+
+厳密なカウンタや排他制御が必要なら、Durable Objects や D1 を検討してください。
+このアプリは「KV の最小サンプル」として、性質を割り切って置いています。
+
+ローカルの `cf dev` では KV はシミュレーションされ、公開環境の値とは共有されません。
+
+## バージョンの固定について
+
+新規に `pnpm install` すると、範囲指定（`^1.0.0`）の影響で cf 1.1.0 に解決されました。
+このサイトの検証基準（cf 1.0.0）に合わせ、lockfile で 1.0.0 に固定しています。
+新しい実験でも、まず基準バージョンで動くことを確認してから上げるのが安全です。
+
+## 検証結果
+
+| 項目 | 結果 |
+|---|---|
+| `pnpm run check` | 成功 |
+| `cf build` | 成功 |
+| `cf deploy --dry-run` | 成功（`env.COUNTER` が要プロビジョン表示） |
+| `cf dev` | ローカルで画面・API・増減を確認 |
+| `cf deploy` | 成功（KV namespace を自動作成、Version ID `270a61df-bb99-4e0b-8e10-fd7b98239724`） |
+| 公開 URL `/` | 200 / HTML、カウンタを表示 |
+| `GET /api/count` | `{"count":1}`（POST 後も永続化を確認） |
+| `POST /api/count` | 値を 1 増やして返す |
+| 未知パス | 404 / JSON |
+
+## 次に読む
+
+- バインディングの宣言の仕方 → [config.ts 特集：バインディング](../config/03-bindings.qmd)
+- KV とキャッシュの使い分け → [Gadget 41：KV とキャッシュ](../guides/41-kv-and-cache.qmd)
+- 設定ファイルの基本形 → [config.ts 特集：基本形を読む](../config/02-anatomy.qmd)
+- 最小の Worker → [実践例：最小の cf Worker](hello-worker.qmd)
