@@ -75,6 +75,10 @@ cat packages/workshop-backend/wrangler.dev.jsonc   # バインディング確認
 - [ ] `wrangler.dev.jsonc` で bind 状況を確認できる
 - [ ] 見つけた原因をレポート（[32](33-template-bug-report.qmd)）に残せる
 
+## 出典
+
+- Cloudflare OS 公式リポジトリ: https://github.com/cloudflare/cloudflare-os
+
 ## 次に読む
 
 - バグ報告 → [33-template-bug-report](33-template-bug-report.qmd)

@@ -76,6 +76,10 @@ curl -v https://<hostname>           # TLS・プロキシ
 - [ ] 切り分けコマンドが手元にコピーできる
 - [ ] 結果を [32](33-template-bug-report.qmd) に残せる
 
+## 出典
+
+- Cloudflare OS 公式リポジトリ: https://github.com/cloudflare/cloudflare-os
+
 ## 次に読む
 
 - ネットワーク基礎 → [13-networking-basics](13-networking-basics.qmd)

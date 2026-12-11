@@ -62,6 +62,10 @@ description: "ギーク向け。Cloudflare OS をもっと使い倒す裏技を�
 - [ ] 事前バックアップがある
 - [ ] 元に戻す手順を把握している
 
+## 出典
+
+- Cloudflare OS 公式リポジトリ: https://github.com/cloudflare/cloudflare-os
+
 ## 次に読む
 
 - まず解剖 → [46-internals-run-local](46-internals-run-local.qmd)

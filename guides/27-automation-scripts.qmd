@@ -64,6 +64,10 @@ description: "日次・週次の運用タスクをスクリプト化して、忘
 - [ ] 実行ログが毎日確認できている
 - [ ] 誰でも同じ手順で再現できるドキュメントがある
 
+## 出典
+
+- Cloudflare OS 公式リポジトリ: https://github.com/cloudflare/cloudflare-os
+
 ## 次に読む
 
 - 保守カレンダー → [28-maintenance-schedule](28-maintenance-schedule.qmd)

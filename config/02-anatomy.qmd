@@ -176,6 +176,10 @@ pnpm run check
 - [ ] `cf workers types` で型が生成される
 - [ ] `pnpm run check`（または `tsc --noEmit`）が通る
 
+## 出典
+
+- cf CLI 1.0 公式ドキュメント: https://developers.cloudflare.com/cf/
+
 ## 次に読む
 
 - バインディングを増やす → [2：バインディング](03-bindings.qmd)

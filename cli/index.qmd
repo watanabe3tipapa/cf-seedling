@@ -62,6 +62,10 @@ npm --version
 `cf dev` / `cf build` / `cf deploy` を実行しないでください。
 既存設定を無視した `cloudflare.config.ts` が生成されることがあります。
 
+## 出典
+
+- cf CLI 1.0 公式ドキュメント: https://developers.cloudflare.com/cf/
+
 ## 次に読む
 
 - まずは環境構築 → [CLI 入門 2：インストールとサインイン](02-install.qmd)

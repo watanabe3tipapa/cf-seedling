@@ -93,6 +93,10 @@ pnpm run-local
 - [ ] `pnpm run-local` 起動後に `http://localhost:8787` で UI 表示
 - [ ] `.wrangler/` が生成されている（＝データ保存先がある）
 
+## 出典
+
+- https://github.com/cloudflare/cloudflare-os.git
+
 ## 次に読む
 
 - 3 分で起動したい → [01-quickstart](01-quickstart.qmd)

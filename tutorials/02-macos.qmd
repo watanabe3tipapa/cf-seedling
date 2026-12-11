@@ -36,7 +36,7 @@ pnpm run-local
 
 起動に成功すると、最後に次のような表示がでます:
 
-```
+```text
 Starting: wrangler dev [...]
 ```
 
@@ -78,8 +78,8 @@ Starting: wrangler dev [...]
 リポジトリ直下の `.dev.vars`（gitignored）に外部サービスとの OAuth や tokens を書きます。
 
 ```dotenv
-GITHUB_CLIENT_ID=xxxx
-GITHUB_CLIENT_SECRET=xxxx
+GITHUB_CLIENT_ID=<your-client-id>
+GITHUB_CLIENT_SECRET=<your-client-secret>
 ```
 
 `run-local` は起動時にこのファイルを読み込み、各 Worker の設定値に注入します。
@@ -102,3 +102,7 @@ pnpm dev-client   # フロントを Vite で起動  → http://localhost:3000
 
 ローカルで動いたら、次は外部サービス連携（[入門 4：Gatekeeper](04-gatekeeper.qmd)）、
 そして常時稼働（[入門 3：QNAP NAS](03-qnap.qmd)）へ進みましょう。
+
+## 出典
+
+- https://github.com/cloudflare/cloudflare-os.git

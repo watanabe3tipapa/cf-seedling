@@ -40,8 +40,8 @@ OAuth の Client Secret など秘密情報は `.dev.vars` にだけ書き、リ�
 3. 秘密情報を `.dev.vars` に記載（gitignored）
 
 ```dotenv
-GITHUB_CLIENT_ID=xxxx
-GITHUB_CLIENT_SECRET=xxxx
+GITHUB_CLIENT_ID=<your-client-id>
+GITHUB_CLIENT_SECRET=<your-client-secret>
 ```
 
 4. `pnpm run-local` を再起動して反映
@@ -78,6 +78,10 @@ Home Assistant / Slack / Spotify / ZoomInfo。
 - [ ] `.dev.vars` が git 管理外であること
 - [ ] UI で Gatekeeper が `connected` になる
 - [ ] 実際に外部サービスへアクセスする Gadget が動作する（例: issue 作成）
+
+## 出典
+
+- Cloudflare OS 公式リポジトリ: https://github.com/cloudflare/cloudflare-os
 
 ## 次に読む
 

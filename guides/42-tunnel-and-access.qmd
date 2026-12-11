@@ -78,6 +78,11 @@ cloudflared tunnel run cfos --url http://localhost:8787
 - [ ] Access のログインを突破できない（未認証は弾かれる）
 - [ ] 落ちたら自動復帰する（常駐・監視）
 
+## 出典
+
+- https://developers.cloudflare.com/cloudflare-one/
+- https://cf.example.com`
+
 ## 次に読む
 
 - TLS / 証明書 → [14-certificates-and-tls](14-certificates-and-tls.qmd)

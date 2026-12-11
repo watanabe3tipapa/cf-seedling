@@ -86,7 +86,7 @@ cf migrate
 
 ### 4. 手動対応項目を解消する
 
-生成された `cloudflare.config.ts` には `TODO(@cloudflare)` コメントが残ることがあります。
+生成された `cloudflare.config.ts` には、cf が付ける要対応の TODO コメントが残ることがあります。
 ビルドは、必須項目が残っている間は失敗します。
 
 代表的な手動対応:
@@ -145,6 +145,10 @@ cf deploy
 - [ ] `cf deploy --dry-run` でバインディングとトリガーが想定どおり
 - [ ] ステージングがある場合、`--mode` でも検証した
 - [ ] Cloudflare OS 側には `cf migrate` を実行していない
+
+## 出典
+
+- cf CLI 1.0 公式ドキュメント: https://developers.cloudflare.com/cf/
 
 ## 次に読む
 

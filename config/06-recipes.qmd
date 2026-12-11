@@ -143,6 +143,10 @@ CI の全体像は [Gadget 59：cf のビルドとデプロイ](../guides/59-cf-
 - [ ] CI に型チェックと dry-run を入れている
 - [ ] レビュー観点を PR のテンプレートにできる
 
+## 出典
+
+- cf CLI 1.0 公式ドキュメント: https://developers.cloudflare.com/cf/
+
 ## 次に読む
 
 - 1 ページのリファレンス → [Gadget 57：cloudflare.config.ts](../guides/57-cloudflare-config-ts.qmd)

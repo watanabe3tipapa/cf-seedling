@@ -100,6 +100,10 @@ const item = { id: 1, label: "a" };
 - [ ] Workers の分離・コールドスタートを「isolate の視点」で説明できる
 - [ ] メモリ設計（GC 非制御）を踏まえたデータ配置が考えられる
 
+## 出典
+
+- https://v8.dev/
+
 ## 次に読む
 
 - workerd 素振り → [54-workerd-runtime](54-workerd-runtime.qmd)

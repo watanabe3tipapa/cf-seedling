@@ -68,6 +68,10 @@ Cloudflare OS は Workers＋Durable Objects 上で動いています。
 - [ ] 使う機能の課金モデルを把握している
 - [ ] 優先度順に次のアクションを 1 つ決めた
 
+## 出典
+
+- Cloudflare 公式ドキュメント: https://developers.cloudflare.com/workers/
+
 ## 次に読む
 
 - Workers → [36-workers-basics](36-workers-basics.qmd)

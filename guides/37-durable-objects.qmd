@@ -27,7 +27,7 @@ Cloudflare OS の「ワークスペース・Gadget」を支える Durable Object
 - 特定のオブジェクトに対し、**同時に 1 箇所**でのみ実行（単一スレッド的）
 - 状態は **Storage API** で永続化（Key-Value のほか SQLite も可）
 
-```
+```text
 [Worker] --bind(CALLOUT)--> [Durable Object]  ... 状態を保持
    |                              |
    +-- 同一キーへの並列アクセスは DO が直列化
@@ -93,6 +93,10 @@ async fetch(request, env, ctx) {
 - [ ] 最小 DO（Counter）が動き、再起動後も値が残る
 - [ ] 並列アクセスしても値が壊れない（直列化を確認）
 - [ ] ローカルの `.wrangler` に状態が保存される
+
+## 出典
+
+- https://developers.cloudflare.com/durable-objects/
 
 ## 次に読む
 

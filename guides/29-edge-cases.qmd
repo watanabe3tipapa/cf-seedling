@@ -82,6 +82,10 @@ description: "ネットワーク制限・企業LAN・VPNなど、想定外の環
 - [ ] 該当ケースの対策を適用して通る
 - [ ] 環境特有の注意点をメモに残した
 
+## 出典
+
+- Cloudflare OS 公式リポジトリ: https://github.com/cloudflare/cloudflare-os
+
 ## 次に読む
 
 - TLS / 公開 → [14-certificates-and-tls](14-certificates-and-tls.qmd)

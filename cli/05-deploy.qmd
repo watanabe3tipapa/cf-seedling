@@ -126,6 +126,10 @@ build と deploy の `--mode` は必ず一致させてください。
 - [ ] シークレットが `cloudflare.config.ts` に入っていない
 - [ ] build と deploy の `--mode` が一致している
 
+## 出典
+
+- cf CLI 1.0 公式ドキュメント: https://developers.cloudflare.com/cf/
+
 ## 次に読む
 
 - CI とエージェント → [CLI 入門 6：CI とエージェント](06-ci-agents.qmd)

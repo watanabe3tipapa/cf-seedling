@@ -25,7 +25,7 @@ Cloudflare OS を自分のデバイスで初めて起動するための最短ル
 | pnpm | 11.x（corepack で揃える） | コンテナ内に導入 |
 | Docker | 不要 | Container Station |
 | Cloudflare アカウント | 不要（run-local の場合） | 外部公開時のみ |
-| CPU | x86_64 | **x86_64 前提**（ARM は未検証） |
+| CPU | x86_64 | **x86_64 前提**（ARM は未確認） |
 
 ::: {.callout-warning title="Cloudflare アカウントは不要（ただし例外あり）"}
 `pnpm run-local` は通常 **Cloudflare アカウント不要**で動きます。
@@ -93,6 +93,10 @@ QNAP の場合はストレージ設計や永続化（`.wrangler/` の退避）�
 - [ ] `pnpm run-local` がエラーなく立ち上がる
 - [ ] `http://localhost:8787`（または `http://<NAS-IP>:8787`）で UI が表示される
 - [ ] 新規ワークスペースを作り、Gadget を 1 個作れる
+
+## 出典
+
+- https://github.com/cloudflare/cloudflare-os.git
 
 ## 次に読む
 

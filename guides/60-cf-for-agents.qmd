@@ -104,6 +104,10 @@ cf deploy --dry-run
 - [ ] `cloudflare-os` に `cf migrate` を実行していない
 - [ ] Wrangler プロジェクトでは移行順序を守っている
 
+## 出典
+
+- cf CLI 1.0 公式ドキュメント: https://developers.cloudflare.com/cf/
+
 ## 次に読む
 
 - cf の全体像 → [Gadget 56：cf CLI 1.0 概要](56-cf-cli-1.0.qmd)

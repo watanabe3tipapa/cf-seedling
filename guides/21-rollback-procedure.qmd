@@ -72,6 +72,10 @@ pnpm run-local &
 - [ ] バックアップ tarball の開封テスト済み
 - [ ] 戻し手順がスクリプト化 or メモ化されている
 
+## 出典
+
+- Cloudflare OS 公式リポジトリ: https://github.com/cloudflare/cloudflare-os
+
 ## 次に読む
 
 - 更新戦略 → [07-updates-strategy](07-updates-strategy.qmd)

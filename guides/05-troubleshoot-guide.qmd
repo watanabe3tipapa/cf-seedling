@@ -93,6 +93,10 @@ description: "Cloudflare OS を自前で動かすときによくあるトラブ�
 - [ ] ブラウザで UI 表示・ログインができる
 - [ ] 対象の Gatekeeper 連携が `connected` に戻る
 
+## 出典
+
+- Cloudflare OS 公式リポジトリ: https://github.com/cloudflare/cloudflare-os
+
 ## 次に読む
 
 - ログの読み方 → [06-logs-cheatsheet](06-logs-cheatsheet.qmd)

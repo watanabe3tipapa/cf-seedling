@@ -83,6 +83,10 @@ const matches = await env.VECTORIZE.query(embeddings.data[0], { topK: 5 });
 - [ ] Embedding の出力を Vectorize へ保存できる
 - [ ] 料金ダッシュボードの確認場所を知っている
 
+## 出典
+
+- https://developers.cloudflare.com/workers-ai/
+
 ## 次に読む
 
 - ベクトルDB → [44-vectorize-and-ai](44-vectorize-and-ai.qmd)

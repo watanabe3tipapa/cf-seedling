@@ -76,6 +76,10 @@ docker run -d --name cfos \
 - [ ] `.wrangler` がボリューム/共有フォルダにある
 - [ ] バックアップが別途存在（二重化）
 
+## 出典
+
+- Cloudflare OS 公式リポジトリ: https://github.com/cloudflare/cloudflare-os
+
 ## 次に読む
 
 - バックアップ → [08-backup-restore](08-backup-restore.qmd)

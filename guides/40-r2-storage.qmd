@@ -82,6 +82,10 @@ rclone copy ./cfos-backup r2:cfos-backup/backups --checksum
 - [ ] rclone でローカル→R2 の定期同期が動く
 - [ ] 保持ポリシー（削除・期間）を設定した
 
+## 出典
+
+- https://developers.cloudflare.com/r2/
+
 ## 次に読む
 
 - バックアップ運用 → [08-backup-restore](08-backup-restore.qmd)

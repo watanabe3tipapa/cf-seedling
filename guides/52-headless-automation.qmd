@@ -70,6 +70,10 @@ UI の DevTools（Network タブ）で実際のリクエストを見るのが最
 - [ ] 失敗時に通知される
 - [ ] API メモ（URL・引数）が共有できる形で残る
 
+## 出典
+
+- Cloudflare OS 公式リポジトリ: https://github.com/cloudflare/cloudflare-os
+
 ## 次に読む
 
 - 自動化 → [27-automation-scripts](27-automation-scripts.qmd)

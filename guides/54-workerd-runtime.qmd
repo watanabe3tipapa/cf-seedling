@@ -73,6 +73,10 @@ npx wrangler dev        # workerd 上で単体起動
 - [ ] 別ディレクトリで Worker 単体を起動できた
 - [ ] 単体と `run-local` の違いが説明できる
 
+## 出典
+
+- Cloudflare OS 公式リポジトリ: https://github.com/cloudflare/cloudflare-os
+
 ## 次に読む
 
 - run-local 解剖 → [46-internals-run-local](46-internals-run-local.qmd)
