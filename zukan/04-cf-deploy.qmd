@@ -29,9 +29,9 @@ cf CLI 1.0 で Worker を公開するまでの流れを、**設定 → ビルド
 
 ## 次に読む
 
-- CLI 入門 3：最初の Worker → [CLI 入門 3](../cli/03-first-worker.qmd)
-- CLI 入門 4：デプロイと運用 → [CLI 入門 4](../cli/04-deploy.qmd)
-- 設定ファイル → [Gadget 56：cloudflare.config.ts](../guides/56-cloudflare-config-ts.qmd)
+- CLI 入門 3：最初の Worker → [CLI 入門 3](../cli/04-first-worker.qmd)
+- CLI 入門 4：デプロイと運用 → [CLI 入門 4](../cli/05-deploy.qmd)
+- 設定ファイル → [Gadget 57：cloudflare.config.ts](../guides/57-cloudflare-config-ts.qmd)
 - 設定を順に読み解く → [config.ts 特集](../config/index.qmd)
-- ビルドと CI → [Gadget 58：cf のビルドとデプロイ](../guides/58-cf-build-deploy-ci.qmd)
-- ロールバック → [Gadget 20：ロールバック手順](../guides/20-rollback-procedure.qmd)
+- ビルドと CI → [Gadget 59：cf のビルドとデプロイ](../guides/59-cf-build-deploy-ci.qmd)
+- ロールバック → [Gadget 21：ロールバック手順](../guides/21-rollback-procedure.qmd)

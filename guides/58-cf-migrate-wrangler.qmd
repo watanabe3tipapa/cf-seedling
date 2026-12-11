@@ -1,0 +1,155 @@
+---
+title: "Gadget 58：cf migrate で Wrangler から移行する"
+description: "既存の Wrangler プロジェクトを cf 1.0 の cloudflare.config.ts へ移行する手順と、手動対応が必要な項目を整理する"
+---
+
+::: {.callout-note title="検証状態"}
+最終確認日: 2026-12-10 / 対象: Cloudflare OS main（2026-12）、`cf` 1.0 系（該当ページ）。
+公式ドキュメントや上流 README を基準に整理しています。すべての手順を実機で再検証したものではないため、
+実行前に手元のバージョンで確認してください。
+:::
+
+`cf migrate` は、既存の `wrangler.jsonc` / `wrangler.json` / `wrangler.toml` を読み、
+`cloudflare.config.ts` を生成する移行コマンドです。バインディング、ルート、トリガー、
+環境を変換し、`cf` を devDependency に追加します。
+
+ただし、**すべてが自動で終わるわけではありません**。Durable Objects の migration、
+Workflows、Containers、一部のスクリプトなどは手動対応が必要です。
+
+::: {.callout-tip title="実際の移行例"}
+Wrangler 4.77.0 で公開していた Carousel Navi を、cf 1.0 + Vite へ移行した記録があります。
+`cf migrate` の生成物、`assets.directory` の扱い、`cf deploy` までの流れを
+[実践例：Carousel Navi を cf 1.0 へ移行する](../works/carousel-navi.qmd) で読めます。
+:::
+
+::: {.callout-warning title="Cloudflare OS には実行しない"}
+このリポジトリの `cloudflare-os` は Wrangler + `pnpm run-local` のまま運用します。
+`cf migrate` の対象は、自分で管理している通常の Wrangler プロジェクトだけです。
+:::
+
+## 目的
+
+- 移行前に何が変わるかを `--dry-run` で確認する
+- 自動変換される項目と、手動で直す項目を切り分ける
+- 移行後に `cf dev` / `cf build` / `cf deploy --dry-run` で検証する
+
+## 前提条件
+
+| 項目 | 要件 |
+|---|---|
+| Git | 作業ツリーが clean であること（`--force` で回避可能） |
+| Wrangler | 設定ファイルが 1 つに特定できること |
+| Node.js | cf が対応するバージョン |
+| バックアップ | 移行前のコミットまたはブランチ |
+
+## 手順
+
+### 1. 作業ツリーを clean にする
+
+```bash
+git status
+git switch -c migrate-to-cf
+```
+
+未コミットの変更があると `cf migrate` は中止します。
+`--force` で回避できますが、差分が追えなくなるためおすすめしません。
+
+### 2. 移行内容をプレビューする
+
+```bash
+cf migrate --dry-run
+```
+
+設定ファイルがカレントディレクトリにない場合はパスを渡します。
+
+```bash
+cf migrate packages/api/wrangler.jsonc --dry-run
+```
+
+`--dry-run` は変更予定のファイルと、手動対応が必要な項目を表示します。
+ファイル内容までは表示しません。
+
+### 3. 移行を実行する
+
+```bash
+cf migrate
+```
+
+主に次のファイルが変わります。
+
+| ファイル | 変更 |
+|---|---|
+| `cloudflare.config.ts` | 新規作成 |
+| `wrangler.config.ts` | Wrangler バンドラを使う場合のみ作成 |
+| `package.json` | `cf` の追加、スクリプト調整 |
+| lockfile | パッケージマネージャに応じて更新 |
+
+### 4. 手動対応項目を解消する
+
+生成された `cloudflare.config.ts` には `TODO(@cloudflare)` コメントが残ることがあります。
+ビルドは、必須項目が残っている間は失敗します。
+
+代表的な手動対応:
+
+| 項目 | 対応 |
+|---|---|
+| Durable Objects の migration | `exports` のライフサイクル宣言に置き換える |
+| Durable Object バインディング | 生成された設定を確認し、手動で調整する |
+| Workflows | 公式の移行手順に従う |
+| Containers | 公式の移行手順に従う |
+| `env.<NAME>` | `switch (ctx.mode)` のケースに変換する |
+| `previews` | `ctx.isPreview` の分岐に変換する（必須） |
+| `site` | Workers Static Assets へ移す（`site` は非対応） |
+| D1 の migrations 設定 | `cf d1 migrations apply` の `--dir` / `--pattern` / `--table` に移す |
+
+### 5. ローカルで検証する
+
+```bash
+cf dev
+cf build
+cf deploy --dry-run
+```
+
+`cf deploy --dry-run` は認証なしで動き、アップロードも API リクエストも行いません。
+環境がある場合は、モードごとにも確認します。
+
+```bash
+cf build --mode staging
+cf deploy --dry-run --mode staging
+```
+
+### 6. デプロイする
+
+```bash
+cf auth login
+cf deploy
+```
+
+## よくある失敗
+
+| 症状 | 原因 | 対処 |
+|---|---|---|
+| 移行が中止される | Git 作業ツリーが clean でない | コミットまたは stash する |
+| `cloudflare.config.ts already exists` | 過去の移行・自動生成が残っている | 中身を確認して TODO を解消する。上書きはされない |
+| Wrangler が見つからない / 古い | Wrangler が未導入または古い | Wrangler を更新するか、移行後に手動で設定する |
+| `cf dev` が既存設定を無視した | 移行前に `cf dev/build/deploy` を実行した | 変更を戻し、`cf migrate` を先に実行する |
+| ビルドが TODO で失敗する | 必須の手動対応が残っている | 生成ファイルの TODO をすべて解消する |
+| 環境切り替えが効かない | `--env` を使っている | `--mode` に置き換える |
+
+## 確認
+
+- [ ] `git status` で意図したファイルだけが変わっている
+- [ ] `cloudflare.config.ts` に TODO が残っていない
+- [ ] `cf dev` でローカル起動できる
+- [ ] `cf build` が通る
+- [ ] `cf deploy --dry-run` でバインディングとトリガーが想定どおり
+- [ ] ステージングがある場合、`--mode` でも検証した
+- [ ] Cloudflare OS 側には `cf migrate` を実行していない
+
+## 次に読む
+
+- 設定ファイルの詳細 → [Gadget 57：cloudflare.config.ts](57-cloudflare-config-ts.qmd)
+- 設定を順に読み解く → [config.ts 特集](../config/index.qmd)
+- デプロイと CI → [Gadget 59：cf のビルドとデプロイ](59-cf-build-deploy-ci.qmd)
+- cf の全体像 → [Gadget 56：cf CLI 1.0 概要](56-cf-cli-1.0.qmd)
+- Wrangler 時代の運用 → [Gadget 07：更新戦略](07-updates-strategy.qmd)

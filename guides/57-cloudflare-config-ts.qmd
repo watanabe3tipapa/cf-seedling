@@ -1,0 +1,196 @@
+---
+title: "Gadget 57：cloudflare.config.ts"
+description: "cf 1.0 の型付き設定ファイル cloudflare.config.ts の最小構成、バインディング、モード分岐、つまずきどころを整理する"
+---
+
+`cloudflare.config.ts` は、cf 1.0 における Workers プロジェクトの設定ファイルです。
+`wrangler.toml` / `wrangler.jsonc` の置き換えにあたりますが、単なる JSON ではなく
+**TypeScript のモジュール**として書きます。
+
+このページでは、最小構成からバインディング、環境ごとのモード分岐までを整理します。
+基本形から移行までを順に読みたい場合は、[config.ts 特集](../config/index.qmd) が
+5 本のページで掘り下げています。
+
+::: {.callout-note title="検証状態"}
+2026-12-09 時点の公式ドキュメントと `cf` 1.0.0 の型定義情報を基準にしています。
+本リポジトリの `experiments/hello-worker` は同じ形で用意していますが、
+`cf` 本体はこの執筆環境に未インストールのため、実機ビルドは未検証です。
+:::
+
+## 目的
+
+- `cloudflare.config.ts` の最小構成を、コピペできる形で理解する
+- バインディングと型推論の仕組みを押さえる
+- `mode` / `isPreview` による環境分岐の考え方を知る
+
+## 前提条件
+
+| 項目 | 要件 |
+|---|---|
+| Node.js | cf が対応する LTS / active release |
+| `package.json` | `"type": "module"` が必須 |
+| `cf` | プロジェクトの devDependency、またはグローバル |
+| TypeScript | エディタ補完を使う場合は推奨 |
+
+## 最小構成
+
+```ts
+import { bindings, defineConfig } from "cf/config";
+import * as entrypoint from "./src/index.ts" with { type: "cf-worker" };
+
+export default defineConfig({
+  worker: {
+    name: "my-worker",
+    entrypoint,
+    compatibilityDate: "2026-12-09",
+    env: {
+      WORLD: bindings.text("World"),
+    },
+  },
+});
+```
+
+ポイント:
+
+- `defineConfig` と `bindings` は `cf/config` から import する
+- `entrypoint` は `with { type: "cf-worker" }` を付けてモジュールとして import する
+- `compatibilityDate` は必須
+- `env` の値は `bindings.text()` などのビルダーで宣言する
+- `false` / `null` / `undefined` を渡したバインディングは省略される
+
+## package.json と tsconfig
+
+```json
+{
+  "name": "my-worker",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "cf dev",
+    "build": "cf build",
+    "deploy": "cf deploy",
+    "check": "cf workers types && tsc --noEmit"
+  },
+  "devDependencies": {
+    "@cloudflare/vite-plugin": "^2.0.0",
+    "cf": "^1.0.0",
+    "typescript": "^7.0.0",
+    "vite": "^8.0.0"
+  }
+}
+```
+
+`tsconfig.json` では、生成される型と設定ファイルを `include` に入れます。
+
+```json
+{
+  "compilerOptions": {
+    "target": "ES2022",
+    "module": "ESNext",
+    "moduleResolution": "bundler",
+    "types": ["vite/client"],
+    "strict": true,
+    "noEmit": true,
+    "allowImportingTsExtensions": true,
+    "isolatedModules": true,
+    "verbatimModuleSyntax": true,
+    "skipLibCheck": true
+  },
+  "include": ["src", "cloudflare.config.ts", "vite.config.ts", ".cloudflare/types"]
+}
+```
+
+`.cloudflare/` はビルド成果物と生成型の置き場です。`.gitignore` に追加してください。
+
+```gitignore
+.cloudflare/
+.wrangler/
+.dev.vars*
+.env*
+node_modules/
+```
+
+## バインディングの例
+
+```ts
+import { bindings, defineConfig } from "cf/config";
+import * as entrypoint from "./src/index.ts" with { type: "cf-worker" };
+
+export default defineConfig({
+  worker: {
+    name: "api",
+    entrypoint,
+    compatibilityDate: "2026-12-09",
+    env: {
+      DB: bindings.d1({ id: "<D1_DATABASE_ID>" }),
+      LOG_LEVEL: bindings.text("info"),
+    },
+  },
+});
+```
+
+`bindings.d1()` のようにリソース種別ごとのビルダーを使います。
+どのビルダーがあるかは、エディタの補完か
+[Configuration explorer](https://developers.cloudflare.com/cf/projects/config-explorer/) で確認できます。
+
+## モードで環境を分ける
+
+Wrangler の `env.<NAME>` のような継承・マージはありません。
+`cloudflare.config.ts` は **モードごとに 1 つの完全な設定を返します**。
+
+```ts
+import { bindings, defineConfig } from "cf/config";
+import * as entrypoint from "./src/index.ts" with { type: "cf-worker" };
+
+export default defineConfig(({ mode, isPreview }) => {
+  const isStaging = mode === "staging";
+
+  return {
+    worker: {
+      name: isStaging ? "api-staging" : "api",
+      entrypoint,
+      compatibilityDate: "2026-12-09",
+      env: {
+        LOG_LEVEL: bindings.text(isPreview ? "debug" : "info"),
+      },
+    },
+  };
+});
+```
+
+- `mode` は `--mode` で指定する
+- `isPreview` は Preview ビルドかどうか
+- コマンド側は `--env` ではなく `--mode` を使う
+
+```bash
+cf dev --mode staging
+cf build --mode staging
+cf deploy --dry-run --mode staging
+```
+
+## よくある失敗
+
+| 症状 | 原因 | 対処 |
+|---|---|---|
+| `Cannot use import statement outside a module` | `"type": "commonjs"` になっている | `"type": "module"` にする |
+| 毎回 Node.js の警告が出る | `"type": "module"` がない | `package.json` に追加する |
+| Bun で設定読み込みに失敗する | Bun 非対応 | Node.js で実行する |
+| 環境ごとの設定が消える | Wrangler の `env` 継承を期待している | モードごとに完全な設定を返す |
+| 型が補完されない | `.cloudflare/types` を `include` していない | `tsconfig.json` を見直す |
+| `cloudflare.config.ts` が既にあると言われる | 過去の自動生成が残っている | 中身を確認し、TODO を解消してから移行する |
+
+## 確認
+
+- [ ] `package.json` に `"type": "module"` がある
+- [ ] `cloudflare.config.ts` に `name` / `compatibilityDate` / `entrypoint` がある
+- [ ] `.cloudflare/` を `.gitignore` に入れている
+- [ ] `cf build --mode <name>` がモードごとに通る
+- [ ] `cf deploy --dry-run` でバインディングが想定どおり表示される
+
+## 次に読む
+
+- cf の全体像 → [Gadget 56：cf CLI 1.0 概要](56-cf-cli-1.0.qmd)
+- 設定を順に読み解く → [config.ts 特集](../config/index.qmd)
+- Wrangler からの移行 → [Gadget 58：cf migrate](58-cf-migrate-wrangler.qmd)
+- デプロイと CI → [Gadget 59：cf のビルドとデプロイ](59-cf-build-deploy-ci.qmd)
+- 実際の最小プロジェクト → `experiments/hello-worker`

@@ -30,6 +30,6 @@ Cloudflare OS を構成する部品と、外部サービスとの接続を 1 枚
 ## 次に読む
 
 - Cloudflare OS 入門 → [入門](../tutorials/index.qmd)
-- Gatekeeper 連携 → [入門 3：Gatekeeper 連携](../tutorials/03-gatekeeper.qmd)
-- Gatekeeper の作り方 → [Gadget 03：Gatekeeper 連携](../guides/03-gatekeeper-integration.qmd)
-- 独自 Gatekeeper → [Gadget 46：カスタム Gatekeeper](../guides/46-custom-gatekeeper.qmd)
+- Gatekeeper 連携 → [入門 3：Gatekeeper 連携](../tutorials/04-gatekeeper.qmd)
+- Gatekeeper の作り方 → [Gadget 04：Gatekeeper 連携](../guides/04-gatekeeper-integration.qmd)
+- 独自 Gatekeeper → [Gadget 47：カスタム Gatekeeper](../guides/47-custom-gatekeeper.qmd)

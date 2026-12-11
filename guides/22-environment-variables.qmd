@@ -1,0 +1,82 @@
+---
+title: "Gadget 22：環境変数一覧"
+description: "Cloudflare OS の運用手順で出る環境変数の意味・値・落とし穴"
+---
+
+運用でよく触れる環境変数を一覧で整理します。
+
+::: {.callout-note title="検証状態"}
+2026-12-10 時点の上流 `docs/public-server.md` / `docs/oauth-signin.md` と
+`packages/workshop-backend/src/auth/config.ts` を確認して更新しています。
+:::
+
+## 目的
+
+- どの変数が何を制御するかを迷わず確認できる
+- 設定ミス（余白・未注入）を防ぐ
+
+## 前提条件
+
+- `.dev.vars` の仕組み（[04-gatekeeper-integration](04-gatekeeper-integration.qmd)）
+- ログ確認（[06-logs-cheatsheet](06-logs-cheatsheet.qmd)）
+
+## 変数一覧
+
+| 変数 | 意味 | 設定例 | 落とし穴 |
+|---|---|---|---|
+| `ADMINS` | 管理者の一覧（ログイン許可リストではない） | `["you@example.com"]`（JSON 配列） | 素の文字列は JSON 解釈に失敗。既定 `["admin"]` は開発用 |
+| `AUTH_GATEKEEPERS` | サインインに使う Gatekeeper の allowlist | `cloudflare,google,github` | 空だと OAuth サインインは出ない |
+| `DISABLE_PASSWORD_AUTH` | パスワード認証を隠す | `true` | `AUTH_GATEKEEPERS` が空だと無視される（ロックアウト防止） |
+| `GITHUB_CLIENT_ID` / `_SECRET` | GitHub OAuth | `xxxx` | Secret は git 管理外 |
+| `GOOGLE_CLIENT_ID` / `_SECRET` | Google OAuth | `xxxx` | コールバック URL 完全一致 |
+| `VITE_BACKEND_HOST` | 開発時の backend ホスト | `localhost:9000` | ポート指定と整合させる |
+| 各 Gatekeeper の `*_CLIENT_ID/SECRET` | 各連携の認証 | README 準拠 | 余白・引用符でパース失敗 |
+| `.dev.vars` の取り込み | run-local が自動注入 | — | **再起動しないと反映されない** |
+
+::: {.callout-note title="サインアップは環境変数ではない"}
+サインアップの有効/無効は管理画面の設定（`signupsEnabled`）で切り替えます。
+既定は **有効** です。`ADMINS` を絞っても、サインアップが開いていれば
+第三者はアカウントを作れます。LAN 公開だけでも無効化してください
+（[12-security-hardening](12-security-hardening.qmd)）。
+:::
+
+```bash
+# 注入確認
+env | grep -iE "github|google|admin"
+```
+
+## 手順（安全に管理する）
+
+1. `.env.example` を作り、**実値なし**で種類だけ公開
+2. 実値は `.dev.vars`（gitignored）へ
+3. 再起動で反映
+4. 履歴に誤コミットした場合はローテート（値の再発行）
+
+::: {.callout-warning title="値をログに出さない"}
+デバッグで `env` を丸ごと貼り付けると Secret が漏れます。
+`env | grep -iE "client_id|secret"` は慎重に。
+:::
+
+## よくある失敗
+
+| 症状 | 原因 | 対処 |
+|---|---|---|
+| 変数が反映されない | 再起動していない | 再起動して確認 |
+| 認証時に `ADMINS must be ... array` | `.dev.vars` に素の文字列を書いた | `ADMINS=["you@example.com"]` の JSON 配列にする |
+| OAuth が失敗する | Secret に余白・`"` | 余計な文字を除去 |
+| パスワードログインが消えない | `AUTH_GATEKEEPERS` が空 | allowlist を設定してから `DISABLE_PASSWORD_AUTH=true` |
+| Secret が git に残っている | 過去コミット | 履歴から削除＋ローテート |
+
+## 確認
+
+- [ ] 導入する変数の一覧が `.env.example` にある
+- [ ] `.dev.vars` が gitignored
+- [ ] `ADMINS` が JSON 配列になっている
+- [ ] サインアップと認証方式を意図通りに設定した
+- [ ] 再起動で注入されることを確認済み
+
+## 次に読む
+
+- 設定ミス → [10-common-misconfigurations](10-common-misconfigurations.qmd)
+- コピペ用テンプレ → [23-sample-configs](23-sample-configs.qmd)
+- 変更前チェック → [24-checklists-before-change](24-checklists-before-change.qmd)

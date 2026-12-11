@@ -1,0 +1,125 @@
+---
+title: "Gadget 56：cf CLI 1.0 概要"
+description: "Cloudflare 全体を 1 つの CLI で扱う cf 1.0 の位置づけ、Wrangler との違い、最初に覚えるコマンドを整理する"
+---
+
+Cloudflare CLI（`cf`）は、Cloudflare の公開 API と Workers プロジェクトを
+1 つのコマンドラインから扱うための CLI です。2026-12-08 に 1.0 が GA になり、
+新規・既存プロジェクトともに「既定の CLI」と位置づけられました。
+
+このページでは、**Wrangler との違い**と、**Cloudflare OS には適用しない**という
+このリポジトリの方針を整理します。
+
+::: {.callout-note title="検証状態"}
+本ページは 2026-12-09 時点の公式ドキュメント、npm のメタデータ、公開チェンジログを
+基準に整理しています。すべてのコマンドを実機で網羅検証したものではありません。
+実行前に `cf --help` と公式ドキュメントを確認してください。
+:::
+
+## 目的
+
+- `cf` 1.0 が何を担当し、Wrangler とどう住み分けるかを理解する
+- 最初に使うコマンド（検索・スキーマ・認証・デプロイ）を押さえる
+- Cloudflare OS と cf を混同しないための判断基準を持つ
+
+## 前提条件
+
+| 項目 | 要件 |
+|---|---|
+| Node.js | 最新の LTS と最新の active release（npm の `engines` は `^22.23.0 || ^24.22.0 || ^26.12.0`） |
+| Bun | **非対応**。`cloudflare.config.ts` の読み込みに失敗する |
+| アカウント | API コマンドの実行には Cloudflare アカウントが必要 |
+| 認証 | `cf auth login`（対話）または `CLOUDFLARE_API_TOKEN`（CI / エージェント） |
+
+## cf と Wrangler の違い
+
+| 観点 | Wrangler | cf |
+|---|---|---|
+| 担当範囲 | Workers と一部製品 | 公開 Cloudflare API 全体（2,900 以上のコマンド） |
+| プロジェクト設定 | `wrangler.jsonc` / `wrangler.toml` | `cloudflare.config.ts` |
+| ログイン | `wrangler login` | `cf auth login`（別系統の資格情報） |
+| ビルド | Wrangler のバンドラ | Vite（Vite+）または Wrangler バンドラ |
+| 出力 | 人間向けテキスト中心 | JSON が既定。進捗・プロンプトは stderr |
+| 破壊的操作 | 確認プロンプト | 非対話では `--force` がないと中止 |
+
+**重要**: `cf dev` / `cf build` / `cf deploy` は `cloudflare.config.ts` を読みます。
+`wrangler.jsonc` があるプロジェクトで、移行前にこれらを実行してはいけません。
+既存 Wrangler プロジェクトは先に [`cf migrate`](58-cf-migrate-wrangler.qmd) を通します。
+
+## Cloudflare OS との関係
+
+このリポジトリでは、**Cloudflare OS 本体は Wrangler + `pnpm run-local` のまま**運用します。
+
+- Cloudflare OS は `pnpm@11.17.0`、Wrangler、Vite 7 系で構成された別系統のモノレポです。
+- cf 1.0 の Vite 8 / `cloudflare.config.ts` は **cf プロジェクト側の話**です。
+- `cloudflare-os` に対して `cf migrate` を実行しないでください。
+- cf 1.0 は、自分で新規に作る Worker や Gadget の実験（`experiments/`）で使います。
+
+## 最初に覚えるコマンド
+
+```bash
+# バージョン確認
+cf --version
+
+# インストール（グローバル）
+npm install --global cf@latest
+# または pnpm add --global cf@latest
+
+# ログイン
+cf auth login
+
+# 自然言語からコマンドを探す（ログイン不要）
+cf cli search "create a DNS record"
+
+# 生成コマンドの API パス・引数・body を確認
+cf schema dns records create
+
+# 公式ドキュメントをターミナルから検索
+cf docs search "proxy a DNS record"
+
+# JSON を jq に渡す
+cf zones list | jq -r '.[].name'
+```
+
+`cf` は API コマンドの結果を **stdout に JSON**、プロンプトや進捗を **stderr** に出す設計です。
+そのため、パイプやエージェントから扱いやすいのが特徴です。
+
+## プロジェクトコマンド
+
+```bash
+cf init my-worker       # 新規プロジェクト
+cd my-worker
+cf dev                  # 開発サーバー
+cf build                # ビルド（.cloudflare/output/v1/ へ）
+cf deploy --dry-run     # アップロードせず検証
+cf deploy               # デプロイ
+cf migrate --dry-run    # 既存 Wrangler プロジェクトの移行プレビュー
+cf migrate              # 移行実行
+```
+
+## よくある失敗
+
+| 症状 | 原因 | 対処 |
+|---|---|---|
+| `cloudflare.config.ts` が読めない | Bun で実行している | Node.js に切り替える（Bun 非対応） |
+| 設定ファイルで警告が出る | `package.json` に `"type": "module"` がない | `"type": "module"` を追加する |
+| `cf dev` が既存設定を無視した | Wrangler プロジェクトを未移行のまま実行した | 変更を戻し、先に `cf migrate` を実行する |
+| CI で認証できない | 対話ログインを前提にしている | `CLOUDFLARE_API_TOKEN` と `CLOUDFLARE_ACCOUNT_ID` を設定する |
+| 破壊的コマンドが中止される | 非対話セッションで `--force` がない | 内容を確認したうえで `--force` を付ける |
+| 別の `cf` コマンドと衝突する | 同名の別ツールが PATH にある | `cloudflare` コマンドを使う |
+
+## 確認
+
+- [ ] `cf --version` が 1.0 系を返す
+- [ ] `cf cli search "..."` が候補を返す
+- [ ] `cf schema <command>` で引数を確認できる
+- [ ] `cf deploy --dry-run` が認証なしで通る
+- [ ] 既存 Wrangler プロジェクトでは、移行前に `cf dev/build/deploy` を実行していない
+
+## 次に読む
+
+- 設定ファイルの書き方 → [Gadget 57：cloudflare.config.ts](57-cloudflare-config-ts.qmd)
+- 既存プロジェクトの移行 → [Gadget 58：cf migrate](58-cf-migrate-wrangler.qmd)
+- ビルド・デプロイ・CI → [Gadget 59：cf のビルドとデプロイ](59-cf-build-deploy-ci.qmd)
+- エージェントからの利用 → [Gadget 60：コーディングエージェントと cf](60-cf-for-agents.qmd)
+- Cloudflare 全体像 → [Gadget 35：Cloudflare 概観](35-cloudflare-overview.qmd)

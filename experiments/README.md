@@ -6,6 +6,7 @@ Quarto のレンダリング対象には含めていません。
 | ディレクトリ | 内容 |
 |---|---|
 | `hello-worker/` | `cloudflare.config.ts` と Vite プラグインの最小構成 |
+| `kv-counter/` | `bindings.kv()` で KV を使うカウンタ（自動プロビジョンの実例） |
 | `carousel-navi/` | cf 1.0 + Vite で公開中の実践例。Wrangler からの移行記録も兼ねる |
 
 ## 動作確認済み環境と CI
@@ -20,7 +21,8 @@ Quarto のレンダリング対象には含めていません。
 | cf | 1.0.0 |
 | Vite | 8.4.2 |
 
-GitHub Actions（`.github/workflows/experiments.yml`）で、`hello-worker` と `carousel-navi` の
+GitHub Actions（`.github/workflows/experiments.yml`）で、`hello-worker` / `kv-counter` /
+`carousel-navi` の
 `pnpm install --frozen-lockfile` / `pnpm run check` / `pnpm run build` / `cf deploy --dry-run`
 を自動確認しています。`cf deploy` 本体は認証が必要なため CI では dry-run までを確認します。
 

@@ -43,7 +43,7 @@ website:
       - text: "実践例"
         file: works/index.qmd
       - text: "cf CLI 1.0 リファレンス"
-        file: guides/55-cf-cli-1.0.qmd
+        file: guides/56-cf-cli-1.0.qmd
     right:
       - text: "GitHub"
         href: https://github.com/watanabe3tipapa/cf-seedling
@@ -54,26 +54,26 @@ website:
       - section: "Cloudflare OS 入門"
         contents:
           - tutorials/index.qmd
-          - tutorials/01-macos.qmd
-          - tutorials/02-qnap.qmd
-          - tutorials/03-gatekeeper.qmd
-          - tutorials/04-troubleshoot.qmd
+          - tutorials/02-macos.qmd
+          - tutorials/03-qnap.qmd
+          - tutorials/04-gatekeeper.qmd
+          - tutorials/05-troubleshoot.qmd
       - section: "CLI 入門"
         contents:
           - cli/index.qmd
-          - cli/01-install.qmd
-          - cli/02-explore.qmd
-          - cli/03-first-worker.qmd
-          - cli/04-deploy.qmd
-          - cli/05-ci-agents.qmd
+          - cli/02-install.qmd
+          - cli/03-explore.qmd
+          - cli/04-first-worker.qmd
+          - cli/05-deploy.qmd
+          - cli/06-ci-agents.qmd
       - section: "config.ts 特集"
         contents:
           - config/index.qmd
-          - config/01-anatomy.qmd
-          - config/02-bindings.qmd
-          - config/03-modes.qmd
-          - config/04-migration.qmd
-          - config/05-recipes.qmd
+          - config/02-anatomy.qmd
+          - config/03-bindings.qmd
+          - config/04-modes.qmd
+          - config/05-migration.qmd
+          - config/06-recipes.qmd
       - section: "Cloudflare 図鑑"
         contents:
           - zukan/index.qmd
@@ -86,85 +86,87 @@ website:
       - section: "実践例"
         contents:
           - works/index.qmd
+          - works/hello-worker.qmd
+          - works/kv-counter.qmd
           - works/carousel-navi.qmd
       - section: "基本セットアップ"
         contents:
-          - guides/00-quickstart.qmd
-          - guides/01-macos-setup.qmd
-          - guides/02-qnap-basics.qmd
+          - guides/01-quickstart.qmd
+          - guides/02-macos-setup.qmd
+          - guides/03-qnap-basics.qmd
       - section: "連携・アクセス制御"
         contents:
-          - guides/03-gatekeeper-integration.qmd
-          - guides/08-access-control-recipes.qmd
-          - guides/09-common-misconfigurations.qmd
-          - guides/11-security-hardening.qmd
+          - guides/04-gatekeeper-integration.qmd
+          - guides/09-access-control-recipes.qmd
+          - guides/10-common-misconfigurations.qmd
+          - guides/12-security-hardening.qmd
       - section: "ネットワーク・TLS"
         contents:
-          - guides/12-networking-basics.qmd
-          - guides/13-certificates-and-tls.qmd
-          - guides/28-edge-cases.qmd
-          - guides/29-dns-debugging.qmd
+          - guides/13-networking-basics.qmd
+          - guides/14-certificates-and-tls.qmd
+          - guides/29-edge-cases.qmd
+          - guides/30-dns-debugging.qmd
       - section: "トラブル・ログ"
         contents:
-          - guides/04-troubleshoot-guide.qmd
-          - guides/05-logs-cheatsheet.qmd
+          - guides/05-troubleshoot-guide.qmd
+          - guides/06-logs-cheatsheet.qmd
       - section: "運用・保守"
         contents:
-          - guides/06-updates-strategy.qmd
-          - guides/07-backup-restore.qmd
-          - guides/14-performance-tuning.qmd
-          - guides/15-resource-sizing.qmd
-          - guides/16-storage-persistence.qmd
-          - guides/24-config-management.qmd
-          - guides/25-quotas-and-spend-control.qmd
-          - guides/26-automation-scripts.qmd
-          - guides/27-maintenance-schedule.qmd
+          - guides/07-updates-strategy.qmd
+          - guides/08-backup-restore.qmd
+          - guides/15-performance-tuning.qmd
+          - guides/16-resource-sizing.qmd
+          - guides/17-storage-persistence.qmd
+          - guides/25-config-management.qmd
+          - guides/26-quotas-and-spend-control.qmd
+          - guides/27-automation-scripts.qmd
+          - guides/28-maintenance-schedule.qmd
       - section: "障害対応"
         contents:
-          - guides/19-incident-playbook.qmd
-          - guides/20-rollback-procedure.qmd
+          - guides/20-incident-playbook.qmd
+          - guides/21-rollback-procedure.qmd
       - section: "リファレンス"
         contents:
-          - guides/21-environment-variables.qmd
-          - guides/22-sample-configs.qmd
-          - guides/23-checklists-before-change.qmd
-          - guides/30-compatibility-matrix.qmd
-          - guides/31-checklists-after-change.qmd
-          - guides/32-template-bug-report.qmd
-          - guides/33-upgrade-notes-styleguide.qmd
-          - guides/10-faq.qmd
+          - guides/22-environment-variables.qmd
+          - guides/23-sample-configs.qmd
+          - guides/24-checklists-before-change.qmd
+          - guides/31-compatibility-matrix.qmd
+          - guides/32-checklists-after-change.qmd
+          - guides/33-template-bug-report.qmd
+          - guides/34-upgrade-notes-styleguide.qmd
+          - guides/11-faq.qmd
       - section: "Cloudflare プラットフォーム"
         contents:
-          - guides/34-cloudflare-overview.qmd
-          - guides/35-workers-basics.qmd
-          - guides/36-durable-objects.qmd
-          - guides/37-workers-ai.qmd
-          - guides/38-d1-database.qmd
-          - guides/39-r2-storage.qmd
-          - guides/40-kv-and-cache.qmd
-          - guides/41-tunnel-and-access.qmd
-          - guides/42-dns-and-security.qmd
-          - guides/43-vectorize-and-ai.qmd
+          - guides/35-cloudflare-overview.qmd
+          - guides/36-workers-basics.qmd
+          - guides/37-durable-objects.qmd
+          - guides/38-workers-ai.qmd
+          - guides/39-d1-database.qmd
+          - guides/40-r2-storage.qmd
+          - guides/41-kv-and-cache.qmd
+          - guides/42-tunnel-and-access.qmd
+          - guides/43-dns-and-security.qmd
+          - guides/44-vectorize-and-ai.qmd
       - section: "cf CLI 1.0 リファレンス"
         contents:
-          - guides/55-cf-cli-1.0.qmd
-          - guides/56-cloudflare-config-ts.qmd
-          - guides/57-cf-migrate-wrangler.qmd
-          - guides/58-cf-build-deploy-ci.qmd
-          - guides/59-cf-for-agents.qmd
+          - guides/56-cf-cli-1.0.qmd
+          - guides/57-cloudflare-config-ts.qmd
+          - guides/58-cf-migrate-wrangler.qmd
+          - guides/59-cf-build-deploy-ci.qmd
+          - guides/60-cf-for-agents.qmd
       - section: "裏技シリーズ"
         contents:
-          - guides/44-pro-tips-catalog.qmd
-          - guides/45-internals-run-local.qmd
-          - guides/46-custom-gatekeeper.qmd
-          - guides/47-blueprint-crafting.qmd
-          - guides/48-data-mining-wrangler.qmd
-          - guides/49-multi-instance.qmd
-          - guides/50-dev-vars-mastery.qmd
-          - guides/51-headless-automation.qmd
-          - guides/52-debugging-hacks.qmd
-          - guides/53-workerd-runtime.qmd
-          - guides/54-chrome-v8.qmd
+          - guides/45-pro-tips-catalog.qmd
+          - guides/46-internals-run-local.qmd
+          - guides/47-custom-gatekeeper.qmd
+          - guides/48-blueprint-crafting.qmd
+          - guides/49-data-mining-wrangler.qmd
+          - guides/50-multi-instance.qmd
+          - guides/51-dev-vars-mastery.qmd
+          - guides/52-headless-automation.qmd
+          - guides/53-debugging-hacks.qmd
+          - guides/54-workerd-runtime.qmd
+          - guides/55-chrome-v8.qmd
 
 format:
   html:

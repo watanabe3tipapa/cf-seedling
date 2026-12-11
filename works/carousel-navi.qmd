@@ -55,7 +55,7 @@ Carousel Navi は次の条件を満たしていたため、移行の題材に向
 
 一方で、**Cloudflare OS 本体は Wrangler + `pnpm run-local` のまま** にしています。
 cf 1.0 は自前の Worker 実験で使い、既存の運用系には `cf migrate` を適用しません。
-この切り分けは [Gadget 55](../guides/55-cf-cli-1.0.qmd) にまとめています。
+この切り分けは [Gadget 56](../guides/56-cf-cli-1.0.qmd) にまとめています。
 
 ## 移行の流れ（実際に実行した順）
 
@@ -303,7 +303,7 @@ pnpm run deploy         # cf deploy
 ## 次に読む
 
 - 設定ファイルの基本 → [config.ts 特集](../config/index.qmd)
-- Wrangler からの移行手順 → [Gadget 57：cf migrate](../guides/57-cf-migrate-wrangler.qmd)
-- ビルドとデプロイ → [Gadget 58：cf のビルド・デプロイと CI](../guides/58-cf-build-deploy-ci.qmd)
-- Worker の基本 → [Gadget 35：Workers の基本](../guides/35-workers-basics.qmd)
-- キャッシュ設計 → [Gadget 40：KV とキャッシュ](../guides/40-kv-and-cache.qmd)
+- Wrangler からの移行手順 → [Gadget 58：cf migrate](../guides/58-cf-migrate-wrangler.qmd)
+- ビルドとデプロイ → [Gadget 59：cf のビルド・デプロイと CI](../guides/59-cf-build-deploy-ci.qmd)
+- Worker の基本 → [Gadget 36：Workers の基本](../guides/36-workers-basics.qmd)
+- キャッシュ設計 → [Gadget 41：KV とキャッシュ](../guides/41-kv-and-cache.qmd)

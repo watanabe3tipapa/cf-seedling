@@ -1,0 +1,184 @@
+---
+title: "config.ts の基本形を読む"
+description: "cloudflare.config.ts の最小構成を 1 行ずつ解剖し、entrypoint・compatibilityDate・env の役割と package.json / tsconfig の前提を整理する"
+---
+
+::: {.callout-note title="検証状態"}
+最終確認日: 2026-12-10 / 対象: Cloudflare OS main（2026-12）、`cf` 1.0 系（該当ページ）。
+公式ドキュメントや上流 README を基準に整理しています。すべての手順を実機で再検証したものではないため、
+実行前に手元のバージョンで確認してください。
+:::
+
+`cf init` が生成する `cloudflare.config.ts` は、20 行ほどの小さなファイルです。
+まずはこの最小形を「読める」状態にします。ここが分かれば、バインディングが増えても、
+モード分岐が入っても、構造は同じだと見通せます。
+
+## 目的
+
+- 最小構成の 1 行ずつが何をしているかを説明できる
+- `package.json` と `tsconfig.json` の前提を揃える
+- 型を生成して、設定とコードのつながりを確認する
+
+## 前提条件
+
+| 項目 | 要件 |
+|---|---|
+| Node.js | cf が対応する LTS / active release |
+| `cf` | 1.0 系 |
+| プロジェクト | `cf init` 済み、または `experiments/hello-worker` を参照 |
+| エディタ | TypeScript の補完が効く状態を推奨 |
+
+## 最小構成
+
+```ts
+import { bindings, defineConfig } from "cf/config";
+import * as entrypoint from "./src/index.ts" with { type: "cf-worker" };
+
+export default defineConfig({
+  worker: {
+    name: "my-worker",
+    entrypoint,
+    compatibilityDate: "2026-12-09",
+    env: {
+      WORLD: bindings.text("World"),
+    },
+  },
+});
+```
+
+## 1 行ずつ見る
+
+### `import { bindings, defineConfig } from "cf/config";`
+
+設定用の DSL を読み込みます。
+
+- `defineConfig`: 設定オブジェクトを型チェックするためのラッパー
+- `bindings`: `env` に置くバインディングを作るビルダー群
+
+`cf/config` は cf 本体に含まれる設定用の入口です。`wrangler` の import ではありません。
+
+### `import * as entrypoint from "./src/index.ts" with { type: "cf-worker" };`
+
+Worker のコードを **entrypoint として登録** します。
+
+- パスは拡張子まで書く（`./src/index.ts`）
+- `with { type: "cf-worker" }` が「これは Worker の入口である」という印
+- 名前空間として import し、設定の `entrypoint` に渡す
+
+この import 属性がないと、ただの TypeScript モジュールとして扱われ、
+Worker の入口として認識されません。
+
+### `export default defineConfig({ ... })`
+
+設定は **default export** します。`defineConfig` は渡したオブジェクトの型を検査し、
+エディタの補完を効かせます。
+
+### `worker.name`
+
+デプロイ先での Worker 名です。環境ごとに変える場合は、後述の `mode` で分岐します。
+
+### `worker.entrypoint`
+
+先ほど import した Worker の入口を渡します。
+
+### `worker.compatibilityDate`
+
+Workers ランタイムの互換日です。**必須** です。
+新規プロジェクトでは生成日が入ります。上げるときは、挙動の変更を確認してからにします。
+
+### `worker.env`
+
+バインディングの宣言です。`WORLD: bindings.text("World")` は、
+Worker 側から `env.WORLD` で読める文字列になります。
+
+`false` / `null` / `undefined` を渡したバインディングは省略されます。
+条件によってバインディングを出し分けたいときに使えます。
+
+## package.json の前提
+
+```json
+{
+  "name": "my-worker",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "cf dev",
+    "build": "cf build",
+    "deploy": "cf deploy",
+    "check": "cf workers types && tsc --noEmit"
+  },
+  "devDependencies": {
+    "@cloudflare/vite-plugin": "^2.0.0",
+    "cf": "^1.0.0",
+    "typescript": "^7.0.0",
+    "vite": "^8.0.0"
+  }
+}
+```
+
+`"type": "module"` がないと、設定の読み込みで警告や失敗が出ます。
+最初に確認するのはここです。
+
+## tsconfig.json の前提
+
+```json
+{
+  "compilerOptions": {
+    "target": "ES2022",
+    "module": "ESNext",
+    "moduleResolution": "bundler",
+    "types": ["vite/client"],
+    "strict": true,
+    "noEmit": true,
+    "allowImportingTsExtensions": true,
+    "isolatedModules": true,
+    "verbatimModuleSyntax": true,
+    "skipLibCheck": true
+  },
+  "include": ["src", "cloudflare.config.ts", "vite.config.ts", ".cloudflare/types"]
+}
+```
+
+`.cloudflare/types` を `include` に入れると、生成されたバインディング型が
+エディタに認識されます。
+
+## 型を生成する
+
+```bash
+cf workers types
+```
+
+`.cloudflare/types/index.d.ts` に、バインディングとランタイムの型が生成されます。
+`package.json` の `check` スクリプトを用意しておくと、設定とコードのズレを
+CI でも検出できます。
+
+```bash
+pnpm run check
+```
+
+## よくある失敗
+
+| 症状 | 原因 | 対処 |
+|---|---|---|
+| `Cannot use import statement outside a module` | `"type": "commonjs"` になっている | `package.json` を `"type": "module"` にする |
+| 設定読み込みで毎回警告が出る | `"type": "module"` がない | `package.json` に追加する |
+| Bun で設定を読めない | Bun 非対応 | Node.js で実行する |
+| `env.WORLD` の型が `unknown` になる | `.cloudflare/types` を `include` していない | `tsconfig.json` を見直し、`cf workers types` を実行する |
+| entrypoint が見つからない | パスの拡張子や位置が違う | `./src/index.ts` を実ファイルと突き合わせる |
+| `compatibilityDate` がないと言われる | 必須項目が抜けている | `worker.compatibilityDate` を追加する |
+
+## 確認
+
+- [ ] `package.json` に `"type": "module"` がある
+- [ ] `cloudflare.config.ts` に `name` / `entrypoint` / `compatibilityDate` がある
+- [ ] `entrypoint` の import に `with { type: "cf-worker" }` が付いている
+- [ ] `.cloudflare/` を `.gitignore` に入れている
+- [ ] `cf workers types` で型が生成される
+- [ ] `pnpm run check`（または `tsc --noEmit`）が通る
+
+## 次に読む
+
+- バインディングを増やす → [2：バインディング](03-bindings.qmd)
+- 環境を分ける → [3：mode と isPreview](04-modes.qmd)
+- 1 ページのリファレンス → [Gadget 57：cloudflare.config.ts](../guides/57-cloudflare-config-ts.qmd)
+- 実際に動かす → [CLI 入門 4：最初の Worker を作る](../cli/04-first-worker.qmd)

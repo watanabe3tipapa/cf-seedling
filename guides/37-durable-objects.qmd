@@ -1,0 +1,101 @@
+---
+title: "Gadget 37：Durable Objects 深掘り"
+description: "強整合性を持つステートフルな実行ユニット Durable Objects を深掘り"
+---
+
+::: {.callout-note title="検証状態"}
+最終確認日: 2026-12-10 / 対象: Cloudflare OS main（2026-12）、`cf` 1.0 系（該当ページ）。
+公式ドキュメントや上流 README を基準に整理しています。すべての手順を実機で再検証したものではないため、
+実行前に手元のバージョンで確認してください。
+:::
+
+Cloudflare OS の「ワークスペース・Gadget」を支える Durable Objects（DO）を理解します。
+
+## 目的
+
+- DO が「何が強く・何が苦手か」を正確に把握する
+- リアルタイム共同編集・状態管理の設計感を身につける
+
+## 前提条件
+
+- Workers 基礎（[36-workers-basics](36-workers-basics.qmd)）
+- 公式 Doc: https://developers.cloudflare.com/durable-objects/
+
+## DO とは
+
+- エッジ上の**強整合性**を持つ状態フルな実行ユニット
+- 特定のオブジェクトに対し、**同時に 1 箇所**でのみ実行（単一スレッド的）
+- 状態は **Storage API** で永続化（Key-Value のほか SQLite も可）
+
+```
+[Worker] --bind(CALLOUT)--> [Durable Object]  ... 状態を保持
+   |                              |
+   +-- 同一キーへの並列アクセスは DO が直列化
+```
+
+## 手順（最小構成）
+
+### 1. Worker に DO を宣言
+
+```toml
+[[durable_objects.bindings]]
+name = "COUNTER"
+class_name = "Counter"
+
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["Counter"]   # SQLite ストレージを使う場合
+```
+
+### 2. DO クラスを実装
+
+```js
+export class Counter {
+  constructor(state, env) {
+    this.state = state;
+  }
+  async fetch(request) {
+    let value = (await this.state.storage.get("value")) || 0;
+    value += 1;
+    await this.state.storage.put("value", value);
+    return new Response(String(value));
+  }
+}
+```
+
+### 3. Worker 側から呼び出す
+
+```js
+async fetch(request, env, ctx) {
+  const id = env.COUNTER.idFromName("global-counter");
+  const obj = env.COUNTER.get(id);
+  return obj.fetch(request);
+}
+```
+
+## CFOS との関係（理解の手がかり）
+
+- **ワークスペース / Gadget ごとに DO が裏打ち**され、リアルタイム同時編集を実現
+- `.wrangler/` は DO のローカル永続データ（[16](17-storage-persistence.qmd)）
+- 「複数人で同時に触れる」のは DO の強整合性のおかげ
+
+## よくある失敗
+
+| 症状 | 原因 | 対処 |
+|---|---|---|
+| 状態が消える | ストレージに保存していない | `storage.put` を忘れない |
+| 並列処理で競合 | DO の直列化を誤解 | 1 キー 1 DO を設計の基本に |
+| マイグレーション失敗 | migrations タグ不一致 | クラス追加時に必ず migration を更新 |
+| コスト増 | DO を細かく作りすぎ | 粒度をまとめる（1 キー 1 DO の範囲で） |
+
+## 確認
+
+- [ ] 最小 DO（Counter）が動き、再起動後も値が残る
+- [ ] 並列アクセスしても値が壊れない（直列化を確認）
+- [ ] ローカルの `.wrangler` に状態が保存される
+
+## 次に読む
+
+- 永続化設計 → [17-storage-persistence](17-storage-persistence.qmd)
+- SQLite 的な持続がしたい → [39-d1-database](39-d1-database.qmd)
+- Workers 基礎 → [36-workers-basics](36-workers-basics.qmd)

@@ -28,7 +28,7 @@ Worker を「作る → 試す → 検証する → 公開する → 戻す」�
 
 ## 次に読む
 
-- 更新と復旧 → [Gadget 06：更新戦略](../guides/06-updates-strategy.qmd)
-- ロールバック → [Gadget 20：ロールバック手順](../guides/20-rollback-procedure.qmd)
-- 変更後チェック → [Gadget 31：変更後チェックリスト](../guides/31-checklists-after-change.qmd)
-- ビルドと CI → [Gadget 58：cf のビルドとデプロイ](../guides/58-cf-build-deploy-ci.qmd)
+- 更新と復旧 → [Gadget 07：更新戦略](../guides/07-updates-strategy.qmd)
+- ロールバック → [Gadget 21：ロールバック手順](../guides/21-rollback-procedure.qmd)
+- 変更後チェック → [Gadget 32：変更後チェックリスト](../guides/32-checklists-after-change.qmd)
+- ビルドと CI → [Gadget 59：cf のビルドとデプロイ](../guides/59-cf-build-deploy-ci.qmd)

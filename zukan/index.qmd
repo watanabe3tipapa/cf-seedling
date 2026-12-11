@@ -30,11 +30,11 @@ Cloudflare は、サービスも用語も多く、文章だけを追うと全体
 図は「全体の形」を、Gadget は「1 トピックの手順」を担当します。
 図で見取り図をつかんでから、必要な Gadget へ進む読み方を想定しています。
 
-- 全体像 → [Gadget 34：Cloudflare 概観](../guides/34-cloudflare-overview.qmd)
-- Workers → [Gadget 35：Workers の基本](../guides/35-workers-basics.qmd)
-- データ → [Gadget 38：D1](../guides/38-d1-database.qmd) / [Gadget 39：R2](../guides/39-r2-storage.qmd) / [Gadget 40：KV とキャッシュ](../guides/40-kv-and-cache.qmd)
-- AI → [Gadget 37：Workers AI](../guides/37-workers-ai.qmd) / [Gadget 43：Vectorize と AI](../guides/43-vectorize-and-ai.qmd)
-- cf CLI → [CLI 入門](../cli/index.qmd) / [Gadget 55：cf CLI 1.0 概要](../guides/55-cf-cli-1.0.qmd)
+- 全体像 → [Gadget 35：Cloudflare 概観](../guides/35-cloudflare-overview.qmd)
+- Workers → [Gadget 36：Workers の基本](../guides/36-workers-basics.qmd)
+- データ → [Gadget 39：D1](../guides/39-d1-database.qmd) / [Gadget 40：R2](../guides/40-r2-storage.qmd) / [Gadget 41：KV とキャッシュ](../guides/41-kv-and-cache.qmd)
+- AI → [Gadget 38：Workers AI](../guides/38-workers-ai.qmd) / [Gadget 44：Vectorize と AI](../guides/44-vectorize-and-ai.qmd)
+- cf CLI → [CLI 入門](../cli/index.qmd) / [Gadget 56：cf CLI 1.0 概要](../guides/56-cf-cli-1.0.qmd)
 - 設定ファイル → [config.ts 特集](../config/index.qmd)
 
 ## 図の再生成

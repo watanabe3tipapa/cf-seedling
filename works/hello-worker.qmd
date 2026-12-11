@@ -1,0 +1,151 @@
+---
+title: "実践例：最小の cf Worker（hello-worker）"
+description: "cf init の基本形を実際にデプロイして確認した記録。cloudflare.config.ts の読み方と、生成型との循環参照で型チェックが失敗した実例も残す"
+---
+
+::: {.callout-note title="検証状態"}
+最終確認日: 2026-12-12 / 対象: `cf` 1.0.0、`@cloudflare/vite-plugin` 2.0 系、Vite 8.4.2、TypeScript 7.0.2。
+`cf dev` / `cf build` / `cf deploy --dry-run` / `cf deploy` を実機で実行し、公開 URL で応答を確認済みです。
+:::
+
+::: {.callout-tip title="公開中"}
+- ツール: <https://cf-seedling-hello-worker.watanabe3ti.workers.dev/>（`Hello World!` を返す）
+- コード: <https://github.com/watanabe3tipapa/cf-seedling/tree/main/experiments/hello-worker>
+:::
+
+## これは何か
+
+`hello-worker` は、cf CLI 1.0 で Worker を作るときの最小構成です。
+画面も DB も持たず、`/` にアクセスすると `Hello World!` と返すだけです。
+
+小さすぎるくらいが丁度よく、次を確認できます。
+
+- `cloudflare.config.ts` の基本形
+- `bindings.text()` で環境変数を宣言する書き方
+- `cf dev` → `cf build` → `cf deploy --dry-run` → `cf deploy` の実測の流れ
+- GitHub Actions（`experiments.yml`）で自動確認する際の前提
+
+## 実際の応答
+
+<iframe src="https://cf-seedling-hello-worker.watanabe3ti.workers.dev/" title="hello-worker のライブデモ" style="width:100%;height:180px;border:1px solid #ddd;border-radius:12px;background:#fff;" loading="lazy"></iframe>
+
+↑ 埋め込みが表示されない場合は [公開 URL](https://cf-seedling-hello-worker.watanabe3ti.workers.dev/) を直接開いてください。
+
+## 設定ファイル
+
+```ts
+import { bindings, defineConfig } from "cf/config";
+import * as entrypoint from "./src/index.ts" with { type: "cf-worker" };
+
+export default defineConfig({
+  worker: {
+    name: "cf-seedling-hello-worker",
+    entrypoint,
+    compatibilityDate: "2026-12-09",
+    env: {
+      WORLD: bindings.text("World"),
+    },
+  },
+});
+```
+
+### 読むポイント
+
+- **`entrypoint` は import する**: `with { type: "cf-worker" }` を付けると、
+  Worker の export が設定側から参照され、型推論の起点になります。
+- **`env.WORLD` は `bindings.text()`**: 設定値そのものではなくビルダーを通して宣言します。
+  Worker 側では `env.WORLD` として読めます。
+- **Vite プラグインがビルドを担う**: `vite.config.ts` に `cloudflare()` を入れるだけです。
+  静的アセットを持たない場合は SSR ビルドだけが生成されます。
+
+## Worker 側
+
+```ts
+interface Env {
+  WORLD: string;
+}
+
+export default {
+  fetch(_request: Request, env: Env): Response {
+    return new Response(`Hello ${env.WORLD}!`);
+  },
+} satisfies ExportedHandler<Env>;
+```
+
+`env` は handler の引数として受け取り、型は自分で明示します。
+この書き方にした理由は、下の「つまずいたこと」にあります。
+
+## 実際に実行した手順
+
+```bash
+cd experiments/hello-worker
+pnpm install
+pnpm run check      # cf workers types + tsc --noEmit
+pnpm run build      # cf build
+pnpm exec cf deploy --dry-run
+pnpm exec cf dev    # ローカル確認
+pnpm run deploy     # cf deploy（要 cf auth login）
+```
+
+デプロイ時の出力（抜粋）:
+
+```text
+Total Upload: 0.18 KiB / gzip: 0.16 KiB
+env.WORLD ("World")      Environment Variable
+Uploaded cf-seedling-hello-worker
+https://cf-seedling-hello-worker.watanabe3ti.workers.dev
+```
+
+## つまずいたこと：生成型との循環参照
+
+当初、`src/index.ts` は `cloudflare:workers` の `env` を直接参照する書き方でした。
+
+```ts
+import { env } from "cloudflare:workers";
+
+export default {
+  fetch() {
+    return new Response(`Hello ${env.WORLD}!`);
+  },
+} satisfies ExportedHandler;
+```
+
+この形では `pnpm run check`（`cf workers types` + `tsc --noEmit`）が次で失敗しました。
+
+```text
+error TS7022: 'default' implicitly has type 'any' because it does not have a type annotation
+  and is referenced directly or indirectly in its own initializer.
+error TS2339: Property 'WORLD' does not exist on type 'Env'.
+```
+
+cf 1.0.0 / 1.1.0、TypeScript 7.0.2 / 5.9.3 の組み合わせで再現を確認しています。
+原因は、生成型（`.cloudflare/types/`）が `cloudflare.config.ts` を参照し、
+設定が `entrypoint` 経由で `src/index.ts` を参照する循環です。
+
+対処は、handler の `env` 引数と明示的な `Env` 型を使うことです（上のコード）。
+最小構成でも「型チェックを通す」ことまで含めて確認すると、こうした落とし穴に早く気づけます。
+
+## 検証結果
+
+| 項目 | 結果 |
+|---|---|
+| `pnpm run check` | 成功（`.cloudflare/types/` 生成 + `tsc --noEmit`） |
+| `cf build` | 成功（SSR バンドルのみ、0.18 KiB） |
+| `cf deploy --dry-run` | 成功（`env.WORLD` を表示） |
+| `cf dev` | `Hello World!` を確認 |
+| `cf deploy` | 成功（Version ID `d32ff8f9-7642-4f34-a982-7e1984bd589f`） |
+| 公開 URL `/` | 200 / `Hello World!`（`text/plain`） |
+
+## CI での自動確認
+
+このプロジェクトは GitHub Actions（`.github/workflows/experiments.yml`）でも確認します。
+`pnpm install --frozen-lockfile` から `cf deploy --dry-run` までを、
+`carousel-navi` と一緒に自動実行しています。
+
+## 次に読む
+
+- 最初の一歩から通しで試す → [CLI 入門 4：最初の Worker を作る](../cli/04-first-worker.qmd)
+- 設定ファイルの基本形 → [config.ts 特集：基本形を読む](../config/02-anatomy.qmd)
+- cf CLI 1.0 の全体像 → [Gadget 56：cf CLI 1.0 概要](../guides/56-cf-cli-1.0.qmd)
+- Worker の基本 → [Gadget 36：Workers の基本](../guides/36-workers-basics.qmd)
+- 静的アセットを持つ実例 → [実践例：Carousel Navi を cf 1.0 へ移行する](carousel-navi.qmd)
