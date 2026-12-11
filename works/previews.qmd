@@ -1,0 +1,114 @@
+---
+title: "実践例：プレビューと事前ビルド（previews deploy / --prebuilt）"
+description: "cf previews deploy で本番を置き換えずにプレビューを公開し、cf deploy --prebuilt でビルドとデプロイを分けた実験の記録"
+---
+
+::: {.callout-note title="検証状態"}
+最終確認日: 2026-12-12 / 対象: `cf` 1.0.0、`experiments/hello-worker`。
+`cf previews deploy` と `cf build` → `cf deploy --prebuilt` を実機で実行し、
+プレビュー URL と本番 URL の応答を確認済みです。プレビュー URL は実験時点のもので、残り続ける保証はありません。
+:::
+
+## これは何か
+
+このページは 2 つの実験の記録です。
+
+1. **`cf previews deploy`**: 本番（通常の workers.dev URL）を置き換えずに、プレビュー URL で同じ Worker を確認する
+1. **`cf deploy --prebuilt`**: `cf build` で作った成果物をそのままデプロイし、ビルドとデプロイを分ける
+
+どちらも [最小の cf Worker](hello-worker.qmd)（`Hello World!` を返すだけ）で試しました。
+中身が単純なほど、「デプロイの仕組み」だけが見えます。
+
+## previews deploy の実測
+
+作業ブランチ `chore/remaining-work` のチェックアウトで実行しました。
+
+```bash
+cd experiments/hello-worker
+pnpm exec cf previews deploy
+```
+
+出力（JSON、要約）:
+
+```json
+{
+  "type": "preview",
+  "version": 1,
+  "preview_id": "c69943074c43473382c7b2eb26b3dd2e",
+  "preview_name": "chore/remaining-work",
+  "preview_slug": "chore-remaining-work",
+  "preview_urls": [
+    "https://chore-remaining-work-cf-seedling-hello-worker.watanabe3ti.workers.dev"
+  ],
+  "deployment_id": "1ceae3e8-7045-4fa6-97c5-58a4da5652ea",
+  "deployment_urls": [
+    "https://1ceae3e8-cf-seedling-hello-worker.watanabe3ti.workers.dev"
+  ]
+}
+```
+
+### 読むポイント
+
+- **プレビュー名は git ブランチから決まる**: `chore/remaining-work` がそのまま
+  `preview_name` になり、`preview_slug` と URL に使われます。
+  PR ごとのプレビューを想定した作りです。
+- **URL が 2 種類出る**: ブランチ名ベースのプレビュー URL と、
+  デプロイ ID ベースの URL です。どちらも同じ内容を返しました。
+- **JSON で返る**: 実行結果をスクリプトで拾って、PR コメントなどに載せやすい形です。
+
+### 応答の確認
+
+| URL | 結果 |
+|---|---|
+| プレビュー URL | 200 / `Hello World!` |
+| デプロイ ID の URL | 200 / `Hello World!` |
+| 本番 URL | 200 / `Hello World!`（変化なし） |
+
+::: {.callout-note title="プレビュー URL の寿命について"}
+プレビューは実験時点の URL です。新しいプレビューデプロイや時間の経過で
+使えなくなることがあります。恒久的な紹介には本番 URL を使い、
+プレビューは「その時点の確認用」として扱ってください。
+:::
+
+## --prebuilt の実測
+
+```bash
+pnpm run build                # cf build（先にビルドしておく）
+pnpm exec cf deploy --prebuilt
+```
+
+出力の違いは分かりやすいです。通常の `cf deploy` は「Build」フェーズから始まりますが、
+`--prebuilt` ではビルドなしで「Deploy」から始まります。
+
+```text
+├  Deploy
+│  Total Upload: 0.18 KiB / gzip: 0.16 KiB
+│  env.WORLD ("World")      Environment Variable
+│  Uploaded cf-seedling-hello-worker
+│  Current Version ID: 1d6e1af6-649d-4184-bbfa-cd053a939035
+```
+
+### なぜ分けるのか（CI での意味）
+
+- ビルドを 1 回だけ行い、**検証した成果物そのもの**をデプロイできる
+- 「ビルドは通ったが、デプロイ時に再ビルドして中身が違う」を防げる
+- CI では「build ジョブで成果物を作る → deploy ジョブで `--prebuilt`」と分けられる
+
+このサイトの `experiments.yml` は現在、dry-run までの自動確認です。
+実際に CI からデプロイする場合は、この分離が土台になります。
+
+## 検証結果
+
+| 項目 | 結果 |
+|---|---|
+| `cf previews deploy` | 成功（プレビュー URL とデプロイ ID URL を発行） |
+| プレビュー URL の応答 | 200 / `Hello World!` |
+| プレビュー投入後の本番 URL | 200 / 変化なし |
+| `cf build` → `cf deploy --prebuilt` | 成功（ビルドなしでデプロイ、Version ID `1d6e1af6-649d-4184-bbfa-cd053a939035`） |
+| prebuilt 後の本番 URL | 200 / `Hello World!` |
+
+## 次に読む
+
+- ビルドとデプロイ、CI の全体像 → [Gadget 59：cf のビルド・デプロイと CI](../guides/59-cf-build-deploy-ci.qmd)
+- 最小の Worker → [実践例：最小の cf Worker](hello-worker.qmd)
+- cf CLI 1.0 の全体像 → [Gadget 56：cf CLI 1.0 概要](../guides/56-cf-cli-1.0.qmd)

@@ -1,0 +1,19 @@
+{
+  "name": "cf-seedling-d1-memo",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "description": "cf 1.0 の bindings.d1() で D1 を使う最小の実践例。",
+  "scripts": {
+    "dev": "cf dev",
+    "build": "cf build",
+    "deploy": "cf deploy",
+    "check": "cf workers types && tsc --noEmit"
+  },
+  "devDependencies": {
+    "@cloudflare/vite-plugin": "^2.0.1",
+    "cf": "1.0.0",
+    "typescript": "^7.0.2",
+    "vite": "^8.4.2"
+  }
+}
