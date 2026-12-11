@@ -1,0 +1,139 @@
+---
+title: "CLI 入門 2：インストールとサインイン"
+description: "cf CLI 1.0 をインストールし、Cloudflare アカウントでサインインして、最初の API コマンドを実行する"
+---
+
+::: {.callout-note title="検証状態"}
+最終確認日: 2026-12-10 / 対象: Cloudflare OS main（2026-12）、`cf` 1.0 系（該当ページ）。
+公式ドキュメントや上流 README を基準に整理しています。すべての手順を実機で再検証したものではないため、
+実行前に手元のバージョンで確認してください。
+:::
+
+`cf` は Node.js 製の CLI です。グローバルにインストールし、Cloudflare アカウントで
+サインインすれば、API コマンドとプロジェクトコマンドの両方を使えます。
+
+## 目的
+
+- `cf` 1.0 をインストールしてバージョンを確認する
+- サインインし、自分のアカウントとゾーンを確認する
+- JSON 出力と標準エラーの分離を体感する
+
+## 前提条件
+
+| 項目 | 要件 |
+|---|---|
+| Node.js | 最新の LTS と最新の active release |
+| Cloudflare アカウント | サインインと API 操作に必要 |
+| Bun | **非対応**。`cloudflare.config.ts` の読み込みに失敗する |
+
+```bash
+node --version
+```
+
+Node.js が古い場合は、nvm / mise などで LTS に切り替えてください。
+
+## 手順
+
+### 1. `cf` をインストールする
+
+```bash
+npm install --global cf@latest
+```
+
+pnpm を使う場合:
+
+```bash
+pnpm add --global cf@latest
+```
+
+パッケージは `cf` と `cloudflare` の 2 つのコマンドを提供します。
+別の `cf` が PATH にある場合は `cloudflare` を使います。
+
+### 2. バージョンを確認する
+
+```bash
+cf --version
+```
+
+1.0 系が表示されれば OK です。更新は `cf self-update` でも行えます。
+
+```bash
+cf self-update --dry-run
+cf self-update
+```
+
+### 3. サインインする
+
+```bash
+cf auth login
+```
+
+ブラウザが開き、ワンタイムコードの確認を求められます。承認後、次のコマンドで
+ログイン状態を確認します。
+
+```bash
+cf auth whoami
+```
+
+SSH やコンテナなどブラウザを開けない環境では `--no-browser` を付けます。
+
+```bash
+cf auth login --no-browser
+```
+
+### 4. 最初のコマンドを実行する
+
+```bash
+cf zones list
+```
+
+結果は **stdout に JSON**、進捗やプロンプトは **stderr** に出ます。
+ファイルに保存するときは、そのままリダイレクトできます。
+
+```bash
+cf zones list > zones.json
+```
+
+`jq` がある場合は、ゾーン名だけを抽出できます。
+
+```bash
+cf zones list | jq -r '.[].name'
+```
+
+### 5. 資格情報の優先順位を知る
+
+`cf` は次の順で資格情報を選びます。
+
+1. `CLOUDFLARE_API_TOKEN` 環境変数（`.env` を含む）
+2. `--profile <NAME>` で指定したプロファイル
+3. `CLOUDFLARE_AUTH_PROFILE` で指定したプロファイル
+4. カレントディレクトリに紐付けたプロファイル
+5. 既定プロファイル（`cf auth login` で作成）
+
+CI では 1 の API トークンを使います。`.env` はコミットしないでください。
+
+## よくある失敗
+
+| 症状 | 原因 | 対処 |
+|---|---|---|
+| `cf: command not found` | グローバルインストールされていない | `npm install --global cf@latest` を実行する |
+| 別の `cf` が動く | 同名の別ツールが PATH にある | `cloudflare` コマンドを使う |
+| サインインできない | ブラウザを開けない環境 | `cf auth login --no-browser` を使う |
+| アカウントが選べない | 複数アカウントにアクセスできる | `CLOUDFLARE_ACCOUNT_ID` を設定する |
+| Bun で設定読み込みに失敗する | Bun 非対応 | Node.js で実行する |
+| API トークンが使われない | プロファイルより環境変数が優先される | `CLOUDFLARE_API_TOKEN` を確認する |
+
+## 確認
+
+- [ ] `cf --version` が 1.0 系を返す
+- [ ] `cf auth whoami` が自分のアカウントを返す
+- [ ] `cf zones list` が JSON を返す
+- [ ] `cf zones list > zones.json` で標準出力だけが保存される
+- [ ] `.env` やトークンをリポジトリにコミットしていない
+
+## 次に読む
+
+- コマンドを探す → [CLI 入門 3：コマンド探索とリソース操作](03-explore.qmd)
+- 最初の Worker → [CLI 入門 4：最初の Worker を作る](04-first-worker.qmd)
+- 認証の詳細 → [Gadget 56：cf CLI 1.0 概要](../guides/56-cf-cli-1.0.qmd)
+- Cloudflare OS 側の入門 → [Cloudflare OS 入門](../tutorials/index.qmd)

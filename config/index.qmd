@@ -7,7 +7,7 @@ description: "cf 1.0 の設定ファイル cloudflare.config.ts を、基本形�
 TypeScript ファイルに集約する仕組みです。`wrangler.toml` / `wrangler.jsonc` の
 後継にあたりますが、JSON ではなく **実行可能な TypeScript** である点が大きく違います。
 
-この特集は、[Gadget 56](../guides/56-cloudflare-config-ts.qmd) のリファレンスを入口にしつつ、
+この特集は、[Gadget 57](../guides/57-cloudflare-config-ts.qmd) のリファレンスを入口にしつつ、
 「読める」「書ける」「移行できる」を分けて掘り下げるコーナーです。
 
 ::: {.callout-note title="検証状態"}
@@ -27,13 +27,12 @@ TypeScript ファイルに集約する仕組みです。`wrangler.toml` / `wrang
 
 | # | ページ | 内容 |
 |---|---|---|
-| 0 | [はじめに](index.qmd) | 特集の全体像と 3 つのルール |
-| 1 | [基本形を読む](01-anatomy.qmd) | 最小構成を 1 行ずつ解剖する |
-| 2 | [バインディング](02-bindings.qmd) | `env` に何をどう宣言するか |
-| 3 | [mode と isPreview](03-modes.qmd) | 環境分離の考え方と落とし穴 |
-| 4 | [Wrangler から移行する](04-migration.qmd) | `cf migrate` と手動対応の切り分け |
-| 5 | [レシピとつまずき](05-recipes.qmd) | よく使う形と失敗の直し方 |
-
+| 1 | [はじめに](index.qmd) | 特集の全体像と 3 つのルール |
+| 2 | [基本形を読む](02-anatomy.qmd) | 最小構成を 1 行ずつ解剖する |
+| 3 | [バインディング](03-bindings.qmd) | `env` に何をどう宣言するか |
+| 4 | [mode と isPreview](04-modes.qmd) | 環境分離の考え方と落とし穴 |
+| 5 | [Wrangler から移行する](05-migration.qmd) | `cf migrate` と手動対応の切り分け |
+| 6 | [レシピとつまずき](06-recipes.qmd) | よく使う形と失敗の直し方 |
 **読み方の目安**:
 
 - これから `cf init` する → 1 → 2 → 3
@@ -76,9 +75,9 @@ cloudflare.config.ts
 
 ## 関連ページ
 
-- 1 ページのリファレンス → [Gadget 56：cloudflare.config.ts](../guides/56-cloudflare-config-ts.qmd)
-- cf 1.0 の全体像 → [Gadget 55：cf CLI 1.0 概要](../guides/55-cf-cli-1.0.qmd)
-- Wrangler からの移行 → [Gadget 57：cf migrate](../guides/57-cf-migrate-wrangler.qmd)
-- ビルド・デプロイ・CI → [Gadget 58：cf のビルドとデプロイ](../guides/58-cf-build-deploy-ci.qmd)
-- 手を動かして作る → [CLI 入門 3：最初の Worker を作る](../cli/03-first-worker.qmd)
+- 1 ページのリファレンス → [Gadget 57：cloudflare.config.ts](../guides/57-cloudflare-config-ts.qmd)
+- cf 1.0 の全体像 → [Gadget 56：cf CLI 1.0 概要](../guides/56-cf-cli-1.0.qmd)
+- Wrangler からの移行 → [Gadget 58：cf migrate](../guides/58-cf-migrate-wrangler.qmd)
+- ビルド・デプロイ・CI → [Gadget 59：cf のビルドとデプロイ](../guides/59-cf-build-deploy-ci.qmd)
+- 手を動かして作る → [CLI 入門 4：最初の Worker を作る](../cli/04-first-worker.qmd)
 - 最小プロジェクト → `experiments/hello-worker`

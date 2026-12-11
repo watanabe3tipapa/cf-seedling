@@ -1,0 +1,116 @@
+---
+title: "CLI 入門 6：CI とエージェント"
+description: "cf を GitHub Actions とコーディングエージェントに組み込むときの認証、dry-run、安全ルールを整理する"
+---
+
+::: {.callout-note title="検証状態"}
+最終確認日: 2026-12-10 / 対象: Cloudflare OS main（2026-12）、`cf` 1.0 系（該当ページ）。
+公式ドキュメントや上流 README を基準に整理しています。すべての手順を実機で再検証したものではないため、
+実行前に手元のバージョンで確認してください。
+:::
+
+`cf` は、人間が対話的に使うだけでなく、CI とコーディングエージェントから
+使われることを前提に設計されています。API コマンドは JSON を stdout、
+進捗を stderr に出すため、パイプラインやエージェントが結果を扱いやすいのが特徴です。
+
+## 目的
+
+- CI では API トークンで認証する
+- PR は dry-run、main はデプロイという型を作る
+- エージェントに許可する操作と禁止する操作を決める
+
+## 前提条件
+
+- [CLI 入門 5](05-deploy.qmd) を完了している
+- GitHub Actions などの CI 環境
+- Cloudflare の API トークンを作成できる権限
+- 利用量の上限やアラートを設定できる
+
+## 手順
+
+### 1. CI 用の認証情報を用意する
+
+CI では `cf auth login` を使わず、次の環境変数を渡します。
+
+| 変数 | 用途 |
+|---|---|
+| `CLOUDFLARE_API_TOKEN` | API 認証。必要な最小権限にする |
+| `CLOUDFLARE_ACCOUNT_ID` | 対象アカウントの固定 |
+
+トークンはリポジトリの Secrets に保存し、コードや `.env` にコミットしません。
+
+### 2. PR では dry-run する
+
+```bash
+cf deploy --dry-run
+```
+
+`--dry-run` はビルドと検証を行い、アップロードも API リクエストも行いません。
+認証不要なので、fork からの PR でも実行できます。
+
+### 3. main ではビルドしてデプロイする
+
+```bash
+cf build --mode production
+cf deploy --prebuilt --mode production
+```
+
+`--prebuilt` を使うと、ビルド済みの Build Output をそのままデプロイできます。
+build と deploy の `--mode` は一致させます。
+
+GitHub Actions の最小例は [Gadget 59](../guides/59-cf-build-deploy-ci.qmd) にあります。
+
+### 4. エージェント向けのルールを決める
+
+エージェントには、次のような制約を `AGENTS.md` などで明示します。
+
+```markdown
+## Cloudflare CLI (cf)
+
+- 変更系の操作は、まず --dry-run で内容を確認する。
+- 削除系は、人間の承認なしに --force を付けない。
+- Cloudflare OS には cf migrate を実行しない。
+- Wrangler 設定があるプロジェクトでは、cf migrate 前に cf dev/build/deploy を実行しない。
+- CI では CLOUDFLARE_API_TOKEN と CLOUDFLARE_ACCOUNT_ID を使う。
+```
+
+エージェントがコマンドを忘れた場合は、推測させずに次の順で確認させます。
+
+```bash
+cf cli search "create a DNS record"
+cf schema dns records create
+cf docs search "proxy a DNS record"
+```
+
+### 5. 利用量の上限を設定する
+
+Cloudflare の利用量はアカウント全体に影響します。エージェントに触らせる前に、
+Workers / Durable Objects などの上限やメールアラートを設定しておきます。
+上限に達すると、同じアカウントの他のアプリにも影響する点に注意してください。
+
+## よくある失敗
+
+| 症状 | 原因 | 対処 |
+|---|---|---|
+| PR の CI で認証エラー | fork の PR に Secrets がない | PR は `--dry-run` のみにする |
+| デプロイがモード不一致で止まる | build と deploy の `--mode` が違う | 同じモードを指定する |
+| 既存 Wrangler 設定が無視される | 移行前にプロジェクトコマンドを実行した | 変更を戻し、`cf migrate` を先に実行する |
+| エージェントが存在しないコマンドを実行する | コマンドを推測している | `cf cli search` → `cf schema` を必須にする |
+| 意図しないリソースが消える | `--force` の意味を誤解している | 削除前に `--help` を確認する |
+| 課金が想定より増える | 上限・アラート未設定 | アカウント単位の上限や通知を設定する |
+
+## 確認
+
+- [ ] CI に `CLOUDFLARE_API_TOKEN` と `CLOUDFLARE_ACCOUNT_ID` がある
+- [ ] PR は dry-run、main はデプロイになっている
+- [ ] build と deploy の `--mode` が一致している
+- [ ] エージェント向けの禁止事項が `AGENTS.md` にある
+- [ ] 利用量の上限またはアラートを設定した
+- [ ] `cloudflare-os` に `cf migrate` を実行していない
+
+## 次に読む
+
+- エージェント向けの詳細 → [Gadget 60：コーディングエージェントと cf](../guides/60-cf-for-agents.qmd)
+- CI の詳細 → [Gadget 59：cf のビルドとデプロイ](../guides/59-cf-build-deploy-ci.qmd)
+- 費用と上限 → [Gadget 26：クォータと支出管理](../guides/26-quotas-and-spend-control.qmd)
+- CLI 入門の入口 → [CLI 入門](index.qmd)

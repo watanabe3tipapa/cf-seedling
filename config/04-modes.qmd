@@ -1,0 +1,139 @@
+---
+title: "mode と isPreview で環境を分ける"
+description: "cloudflare.config.ts の関数形式を使い、staging / production / preview を分ける方法と、Wrangler の env 継承との違いを整理する"
+---
+
+::: {.callout-note title="検証状態"}
+最終確認日: 2026-12-10 / 対象: Cloudflare OS main（2026-12）、`cf` 1.0 系（該当ページ）。
+公式ドキュメントや上流 README を基準に整理しています。すべての手順を実機で再検証したものではないため、
+実行前に手元のバージョンで確認してください。
+:::
+
+Wrangler では、`env.staging` のように環境ごとの差分だけを書き、トップレベルの
+設定を継承させられました。`cloudflare.config.ts` ではこの仕組みがありません。
+**モードごとに、完全な設定を 1 つ返します。**
+
+このページでは、その考え方と、実際の分岐パターンを整理します。
+
+## 目的
+
+- Wrangler の `env` 継承との違いを説明できる
+- `mode` / `isPreview` で設定を出し分けられる
+- build と deploy のモードを揃える重要性を理解する
+
+## 前提条件
+
+- [1：config.ts の基本形](02-anatomy.qmd) を読んでいる
+- [2：バインディング](03-bindings.qmd) を読んでいる
+- `cf` 1.0 系
+
+## 関数形式の基本
+
+```ts
+import { bindings, defineConfig } from "cf/config";
+import * as entrypoint from "./src/index.ts" with { type: "cf-worker" };
+
+export default defineConfig(({ mode, isPreview }) => {
+  const isStaging = mode === "staging";
+
+  return {
+    worker: {
+      name: isStaging ? "api-staging" : "api",
+      entrypoint,
+      compatibilityDate: "2026-12-09",
+      env: {
+        LOG_LEVEL: bindings.text(isPreview ? "debug" : "info"),
+      },
+    },
+  };
+});
+```
+
+- `mode` は `--mode` で指定する文字列
+- `isPreview` は Preview ビルドかどうかの真偽値
+- 返すのは、そのモードで完結した設定オブジェクト
+
+`defineConfig` には、オブジェクトだけでなく関数を渡せます。
+関数の引数が、そのときの実行コンテキストです。
+
+## モードを設計する
+
+最小構成では、次の 2 つで足りることが多いです。
+
+| モード | 用途 | Worker 名の例 |
+|---|---|---|
+| 既定（`--mode` 省略） | ローカル開発 | `api` |
+| `production` | 本番 | `api` |
+| `staging` | 本番前の確認 | `api-staging` |
+
+モード名は自由に決められます。ただし、**build と deploy で同じ名前** を使います。
+
+```bash
+cf dev
+cf build --mode staging
+cf deploy --dry-run --mode staging
+cf build --mode production
+cf deploy --prebuilt --mode production
+```
+
+## 共通部分を関数に切り出す
+
+モードが増えてきたら、TypeScript の関数で共通化できます。
+Wrangler の継承に頼らず、自分で明示的に組み立てるのがポイントです。
+
+```ts
+import { bindings, defineConfig } from "cf/config";
+import * as entrypoint from "./src/index.ts" with { type: "cf-worker" };
+
+function workerConfig(name: string, logLevel: string) {
+  return {
+    name,
+    entrypoint,
+    compatibilityDate: "2026-12-09",
+    env: {
+      LOG_LEVEL: bindings.text(logLevel),
+    },
+  };
+}
+
+export default defineConfig(({ mode, isPreview }) => {
+  const staging = mode === "staging";
+
+  return {
+    worker: workerConfig(
+      staging ? "api-staging" : "api",
+      isPreview ? "debug" : staging ? "debug" : "info",
+    ),
+  };
+});
+```
+
+設定ファイルは TypeScript なので、このように関数へ切り出しても構いません。
+「1 モード = 1 つの完全な設定」という結果が守られていれば十分です。
+
+## よくある失敗
+
+| 症状 | 原因 | 対処 |
+|---|---|---|
+| 環境ごとの設定が消える | Wrangler の `env` 継承を期待している | モードごとに完全な設定を返す |
+| `--env` が効かない | cf は `--mode` を使う | `--mode` に置き換える |
+| デプロイがモード不一致で止まる | build と deploy で別のモードを指定した | 同じ `--mode` を揃える |
+| 本番でデバッグログが出る | `isPreview` の分岐が逆 | Preview のときだけ debug にする |
+| ステージングが本番 Worker を上書きした | Worker 名を分けていない | `api-staging` のように名前を分ける |
+| 既定モードの名前が分からない | バージョンで変わり得る | `cf dev --help` で確認する |
+
+## 確認
+
+- [ ] モードごとに完全な設定を返している
+- [ ] `env.<NAME>` の継承を前提にしていない
+- [ ] `--mode` を build と deploy で揃えている
+- [ ] staging と production で Worker 名またはアカウントを分けている
+- [ ] `isPreview` の分岐が意図どおりになっている
+- [ ] 既定モードの挙動を `cf dev --help` で確認した
+
+## 次に読む
+
+- Wrangler から移行する → [4：Wrangler 設定から移行する](05-migration.qmd)
+- よく使う形 → [5：レシピとつまずき](06-recipes.qmd)
+- ビルドとデプロイの詳細 → [Gadget 59：cf のビルドとデプロイ](../guides/59-cf-build-deploy-ci.qmd)
+- 設定のリファレンス → [Gadget 57：cloudflare.config.ts](../guides/57-cloudflare-config-ts.qmd)

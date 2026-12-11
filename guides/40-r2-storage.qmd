@@ -1,0 +1,89 @@
+---
+title: "Gadget 40：R2 オブジェクトストレージ"
+description: "S3 互換・送信課金なしの R2 を、バックアップやメディア保存に使い倒す"
+---
+
+::: {.callout-note title="検証状態"}
+最終確認日: 2026-12-10 / 対象: Cloudflare OS main（2026-12）、`cf` 1.0 系（該当ページ）。
+公式ドキュメントや上流 README を基準に整理しています。すべての手順を実機で再検証したものではないため、
+実行前に手元のバージョンで確認してください。
+:::
+
+大きなバイナリ（バックアップ・画像・動画）を置くなら R2 です。
+
+## 目的
+
+- バックアップやメディアの保存先として R2 を導入する
+- S3 互換 API での運用方法を把握する
+
+## 前提条件
+
+- Workers 基礎（[36-workers-basics](36-workers-basics.qmd)）
+- 公式: https://developers.cloudflare.com/r2/
+
+## R2 とは
+
+- **S3 互換**のオブジェクトストレージ
+- ダウンロード（送信）料金が無料（一般の CDN と違い課金されない）
+- ファイル・画像・バックアップの保存に向く
+
+### 使い分け（再掲）
+
+| 要件 | 選ぶもの |
+|---|---|
+| リレーショナル・SQL | D1（[38](39-d1-database.qmd)） |
+| 高速キャッシュ的 KV | KV（[40](41-kv-and-cache.qmd)） |
+| 大きなバイナリ | **R2** |
+| 強整合の状態 | DO Storage（[36](37-durable-objects.qmd)） |
+
+## 手順
+
+### 1. バケット作成とバインド
+
+```bash
+npx wrangler r2 bucket create cfos-backup
+```
+
+```toml
+[[r2_buckets]]
+binding = "BACKUP"
+bucket_name = "cfos-backup"
+```
+
+### 2. Worker から使う
+
+```js
+async fetch(request, env) {
+  const obj = await env.BACKUP.get("backups/cfos-2026-08-10.tgz");
+  if (!obj) return new Response("Not found", { status: 404 });
+  return obj.body;
+}
+```
+
+### 3. S3 互換ツールからも操作（rclone）
+
+```bash
+rclone config      # S3 provider → R2 を選択、Account ID / Access Key / Secret
+rclone copy ./cfos-backup r2:cfos-backup/backups --checksum
+```
+
+## よくある失敗
+
+| 症状 | 原因 | 対処 |
+|---|---|---|
+| rclone で認証失敗 | Account ID / キーの設定誤り | Cloudflare ダッシュボードの R2 API トークンから再設定 |
+| 公開 URL が要るのに 404 | バケット未公開設定 | カスタムドメイン or 公開バケット設定を検討 |
+| バックアップが増え続ける | 保持管理なし | ライフサイクル / 定期削除を設定 |
+| 課金を誤解 | 送信無料を「全無料」と誤解 | 操作料金は存在。ダッシュボードで確認 |
+
+## 確認
+
+- [ ] バケットへアップロード・ダウンロードできる
+- [ ] rclone でローカル→R2 の定期同期が動く
+- [ ] 保持ポリシー（削除・期間）を設定した
+
+## 次に読む
+
+- バックアップ運用 → [08-backup-restore](08-backup-restore.qmd)
+- S3 的な保存の代替 → [39-d1-database](39-d1-database.qmd)
+- キャッシュ的高速な保存 → [41-kv-and-cache](41-kv-and-cache.qmd)

@@ -90,6 +90,6 @@ pnpm exec cf deploy --dry-run
 ## 参考
 
 - [実践例：Carousel Navi を cf 1.0 へ移行する](../../works/carousel-navi.qmd)
-- [Gadget 56：cloudflare.config.ts](../../guides/56-cloudflare-config-ts.qmd)
-- [Gadget 57：cf migrate](../../guides/57-cf-migrate-wrangler.qmd)
-- [Gadget 58：cf のビルド・デプロイと CI](../../guides/58-cf-build-deploy-ci.qmd)
+- [Gadget 57：cloudflare.config.ts](../../guides/57-cloudflare-config-ts.qmd)
+- [Gadget 58：cf migrate](../../guides/58-cf-migrate-wrangler.qmd)
+- [Gadget 59：cf のビルド・デプロイと CI](../../guides/59-cf-build-deploy-ci.qmd)

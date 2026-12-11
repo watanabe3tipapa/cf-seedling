@@ -1,0 +1,81 @@
+---
+title: "Gadget 43：DNS と WAF / セキュリティ"
+description: "Cloudflare DNS のフル活用と WAF・ボット対策でサイトを守る"
+---
+
+::: {.callout-note title="検証状態"}
+最終確認日: 2026-12-10 / 対象: Cloudflare OS main（2026-12）、`cf` 1.0 系（該当ページ）。
+公式ドキュメントや上流 README を基準に整理しています。すべての手順を実機で再検証したものではないため、
+実行前に手元のバージョンで確認してください。
+:::
+
+Cloudflare にドメインを載せたら「DNS の高度活用」と「WAF による防御」を組みます。
+
+## 目的
+
+- DNS レコードを正しく深く使う（プロキシ/のみ/ワイルドカード）
+- WAF・レート制限・ボット対策で攻撃面を減らす
+
+## 前提条件
+
+- ドメイン保有と Cloudflare への移管（[41](42-tunnel-and-access.qmd)）
+- 公式: https://developers.cloudflare.com/dns/ / https://developers.cloudflare.com/waf/
+
+## 手順
+
+### 1. DNS の基本フル活用
+
+| レコード種別 | 使いどころ |
+|---|---|
+| A / AAAA | サーバー IP へ向ける（直結時） |
+| CNAME | サブドメインを別ホストへ（Tunnel でも使う） |
+| CNAME Flattening | apex でも CNAME 相当が使える（Cloudflare の特徴） |
+| ワイルドカード | `*.example.com` を一括で扱いたい場合 |
+
+```bash
+dig +short cf.example.com          # 解決確認
+dig +short cf.example.com @1.1.1.1 # Cloudflare DNS で確認
+```
+
+### 2. プロキシ（オレンジ雲）を理解する
+
+- オレンジ雲 = Cloudflare を経由（CDN・WAF・保護対象）
+- 灰色雲 = 直接接続（DNS only）
+- **公開サービスは基本オレンジ雲**。WAF が効きます
+
+### 3. WAF で守る
+
+Cloudflare ダッシュボード → WAF:
+
+| 項目 | 推奨設定 |
+|---|---|
+| Managed Rules | 全有効（既定で十分） |
+| Custom Rules | 管理 URL の保護（例: `/admin*` を特定 IP のみ許可） |
+| Rate Limiting | ログイン等へ 1 分あたりの上限 |
+| Bot Fight Mode | 明らかなボットをブロック |
+
+```text
+# Custom Rule 例（管理面を閉じる）
+URI PATH contains "/admin" and not IP.src in { 自宅のIP } -> Block
+```
+
+## よくある失敗
+
+| 症状 | 原因 | 対処 |
+|---|---|---|
+| プロキシ ON なのに IP が見える | 灰色雲のまま | オレンジ雲へ切替 |
+| 社内だけ繋がらない | DNS 解決の膿 | @1.1.1.1 で切り分け（[29](30-dns-debugging.qmd)） |
+| 自分が WAF にブロック | IP 許可の見直し不足 | 特定 IP 許可を Custom Rule に |
+| OAuth のコールバックが塞がる | WAF・レート制限と衝突 | 必要なパスはルールの Allow で明示 |
+
+## 確認
+
+- [ ] 公開サービスがオレンジ雲（プロキシ）経由
+- [ ] WAF Managed Rules が有効
+- [ ] 管理 URL が特定 IP のみ許可されている
+
+## 次に読む
+
+- TLS / 証明書 → [14-certificates-and-tls](14-certificates-and-tls.qmd)
+- 公開方法 → [42-tunnel-and-access](42-tunnel-and-access.qmd)
+- DNS 切り分け → [30-dns-debugging](30-dns-debugging.qmd)

@@ -30,7 +30,7 @@ Cloudflare OS を一通り動かすための入門チュートリアルを同居
 - **config.ts 特集**: `cloudflare.config.ts` の基本形、バインディング、モード分離、移行、レシピ
 - **Cloudflare 図鑑**: 全体像、リクエスト、Cloudflare OS、cf CLI、ライフサイクル、データを図で眺める
 - **実践例**: Cloudflare に実際に置いて動かした小さなプロダクト（Carousel Navi）
-- **Gadget 58 本**: セットアップ、運用、障害対応、Cloudflare プラットフォーム、cf CLI 1.0、裏技
+- **Gadget 59 本**: セットアップ、運用、障害対応、Cloudflare プラットフォーム、cf CLI 1.0、裏技
 - **experiments/**: cf CLI 1.0 の最小 Worker と、公開中の Workers アプリ
 - **scripts/**: リンク・frontmatter・画像 alt などのコンテンツ検査
 
@@ -110,24 +110,24 @@ cf-seedling/
 ├── index.qmd                    # LP（ヒーロー＋全 Gadget 一覧）
 ├── tutorials/                   # Cloudflare OS 入門（4 本）
 │   ├── index.qmd
-│   ├── 01-macos.qmd
-│   ├── 02-qnap.qmd
-│   ├── 03-gatekeeper.qmd
-│   └── 04-troubleshoot.qmd
+│   ├── 02-macos.qmd
+│   ├── 03-qnap.qmd
+│   ├── 04-gatekeeper.qmd
+│   └── 05-troubleshoot.qmd
 ├── cli/                         # CLI 入門（cf CLI 1.0、5 本）
 │   ├── index.qmd
-│   ├── 01-install.qmd
-│   ├── 02-explore.qmd
-│   ├── 03-first-worker.qmd
-│   ├── 04-deploy.qmd
-│   └── 05-ci-agents.qmd
+│   ├── 02-install.qmd
+│   ├── 03-explore.qmd
+│   ├── 04-first-worker.qmd
+│   ├── 05-deploy.qmd
+│   └── 06-ci-agents.qmd
 ├── config/                      # config.ts 特集（cloudflare.config.ts、5 本）
 │   ├── index.qmd
-│   ├── 01-anatomy.qmd
-│   ├── 02-bindings.qmd
-│   ├── 03-modes.qmd
-│   ├── 04-migration.qmd
-│   └── 05-recipes.qmd
+│   ├── 02-anatomy.qmd
+│   ├── 03-bindings.qmd
+│   ├── 04-modes.qmd
+│   ├── 05-migration.qmd
+│   └── 06-recipes.qmd
 ├── zukan/                       # Cloudflare 図鑑（6 枚）
 │   ├── index.qmd
 │   ├── 01-platform.qmd
@@ -141,7 +141,7 @@ cf-seedling/
 ├── works/                       # 実践例（実際に Cloudflare へデプロイ）
 │   ├── index.qmd
 │   └── carousel-navi.qmd
-├── guides/                      # Gadget 本体（58 本、00〜59）
+├── guides/                      # Gadget 本体（58 本、01〜60）
 ├── experiments/                 # 実験・公開プロジェクト
 │   ├── hello-worker/            # cf CLI 1.0 の最小 Worker
 │   └── carousel-navi/           # cf 1.0 + Vite の公開アプリ
@@ -164,10 +164,10 @@ cf-seedling/
 まずは次の順で読むと、全体像をつかみやすいです。
 
 1. [Cloudflare OS 入門](tutorials/index.qmd) — Cloudflare OS とは何か
-2. [入門 1：macOS で動かす](tutorials/01-macos.qmd) — ローカル実行の最短手順
-3. [入門 2：QNAP NAS で運用](tutorials/02-qnap.qmd) — 常時稼働の現実的な構成
-4. [入門 3：Gatekeeper 連携](tutorials/03-gatekeeper.qmd) — 外部サービス接続
-5. [入門 4：トラブルシューティング](tutorials/04-troubleshoot.qmd) — つまずき対処
+2. [入門 1：macOS で動かす](tutorials/02-macos.qmd) — ローカル実行の最短手順
+3. [入門 2：QNAP NAS で運用](tutorials/03-qnap.qmd) — 常時稼働の現実的な構成
+4. [入門 3：Gatekeeper 連携](tutorials/04-gatekeeper.qmd) — 外部サービス接続
+5. [入門 4：トラブルシューティング](tutorials/05-troubleshoot.qmd) — つまずき対処
 
 cf CLI 1.0 を触る場合は、別系統の [CLI 入門](cli/index.qmd) から始めます。
 インストール、コマンド探索、最初の Worker、デプロイ、CI・エージェント連携の 5 本です。
@@ -184,15 +184,15 @@ cf CLI 1.0 を触る場合は、別系統の [CLI 入門](cli/index.qmd) から�
 
 目的別の入口:
 
-- 今日中に起動する → [Gadget 00：クイックスタート](guides/00-quickstart.qmd)
-- 壊しても戻せるようにする → [Gadget 07：バックアップと復元](guides/07-backup-restore.qmd)
-- Cloudflare 全体を知る → [Gadget 34：Cloudflare 概観](guides/34-cloudflare-overview.qmd)
+- 今日中に起動する → [Gadget 01：クイックスタート](guides/01-quickstart.qmd)
+- 壊しても戻せるようにする → [Gadget 08：バックアップと復元](guides/08-backup-restore.qmd)
+- Cloudflare 全体を知る → [Gadget 35：Cloudflare 概観](guides/35-cloudflare-overview.qmd)
 - 全体像を図で眺める → [Cloudflare 図鑑](zukan/index.qmd)
 - 実際に動くものを見る → [実践例：Carousel Navi](works/carousel-navi.qmd)
 - cf CLI 1.0 を一通り試す → [CLI 入門](cli/index.qmd)
 - `cloudflare.config.ts` を深く知る → [config.ts 特集](config/index.qmd)
-- cf CLI 1.0 を使う → [Gadget 55：cf CLI 1.0 概要](guides/55-cf-cli-1.0.qmd)
-- もっと使い倒す → [Gadget 44：裏技カタログ](guides/44-pro-tips-catalog.qmd)
+- cf CLI 1.0 を使う → [Gadget 56：cf CLI 1.0 概要](guides/56-cf-cli-1.0.qmd)
+- もっと使い倒す → [Gadget 45：裏技カタログ](guides/45-pro-tips-catalog.qmd)
 
 ## 実験環境
 
@@ -226,7 +226,7 @@ pnpm deploy               # cf deploy（要 cf auth login）
 
 **Cloudflare OS 本体には `cf migrate` を適用しません。** Cloudflare OS は
 Wrangler + `pnpm run-local` のまま運用し、cf 1.0 は自前の Worker 実験でのみ使います。
-理由と判断基準は [Gadget 55](guides/55-cf-cli-1.0.qmd) にまとめています。
+理由と判断基準は [Gadget 56](guides/56-cf-cli-1.0.qmd) にまとめています。
 
 ## 開発メモ
 

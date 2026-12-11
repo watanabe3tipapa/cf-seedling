@@ -3,6 +3,9 @@
 cf CLI 1.0 で動かす最小の Worker です。サイト本体（Quarto）とは独立した実験用プロジェクトで、
 `cloudflare.config.ts` と Vite プラグインの基本形を確認するために置いています。
 
+- 公開 URL: <https://cf-seedling-hello-worker.watanabe3ti.workers.dev/>
+- 解説ページ: [`works/hello-worker.qmd`](../../works/hello-worker.qmd)
+
 ## 前提条件
 
 - Node.js: cf が対応する LTS / active release
@@ -75,6 +78,7 @@ pnpm check
 
 ## 参考
 
-- [Gadget 55：cf CLI 1.0 概要](../../guides/55-cf-cli-1.0.qmd)
-- [Gadget 56：cloudflare.config.ts](../../guides/56-cloudflare-config-ts.qmd)
+- [実践例：最小の cf Worker（hello-worker）](../../works/hello-worker.qmd)
+- [Gadget 56：cf CLI 1.0 概要](../../guides/56-cf-cli-1.0.qmd)
+- [Gadget 57：cloudflare.config.ts](../../guides/57-cloudflare-config-ts.qmd)
 - [cf: Deploy your first Worker](https://developers.cloudflare.com/cf/get-started/first-worker/)

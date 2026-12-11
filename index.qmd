@@ -28,7 +28,7 @@ Cloudflare OS と Cloudflare プラットフォームを、自分のデバイス
 - 全体像だけ先に眺めたい → [Cloudflare 図鑑](zukan/index.qmd)。
 
 Cloudflare OS 側に `cf migrate` を適用しないでください。詳細は
-[Gadget 55](guides/55-cf-cli-1.0.qmd) で整理しています。
+[Gadget 56](guides/56-cf-cli-1.0.qmd) で整理しています。
 :::
 
 ## このサイトの使い方
@@ -36,15 +36,15 @@ Cloudflare OS 側に `cf migrate` を適用しないでください。詳細は
 | 目的 | 読むページ |
 |---|---|
 | まず Cloudflare OS を起動する | [Cloudflare OS 入門](tutorials/index.qmd) |
-| 今日中に動かす最短手順 | [Gadget 00：クイックスタート](guides/00-quickstart.qmd) |
-| 何かハマったら | [Gadget 04：トラブルシューティング](guides/04-troubleshoot-guide.qmd) |
+| 今日中に動かす最短手順 | [Gadget 01：クイックスタート](guides/01-quickstart.qmd) |
+| 何かハマったら | [Gadget 05：トラブルシューティング](guides/05-troubleshoot-guide.qmd) |
 | 全体像を図で眺める | [Cloudflare 図鑑](zukan/index.qmd) |
 | 実際に動くものを見る | [実践例](works/index.qmd) |
 | cf CLI 1.0 を一通り試す | [CLI 入門](cli/index.qmd) |
 | 設定ファイルを深く知る | [config.ts 特集](config/index.qmd) |
-| cf CLI 1.0 の全体像を知る | [Gadget 55：cf CLI 1.0 概要](guides/55-cf-cli-1.0.qmd) |
-| 壊しても戻せるようにする | [Gadget 07：バックアップと復元](guides/07-backup-restore.qmd) |
-| よくある質問を引く | [Gadget 10：FAQ](guides/10-faq.qmd) |
+| cf CLI 1.0 の全体像を知る | [Gadget 56：cf CLI 1.0 概要](guides/56-cf-cli-1.0.qmd) |
+| 壊しても戻せるようにする | [Gadget 08：バックアップと復元](guides/08-backup-restore.qmd) |
+| よくある質問を引く | [Gadget 11：FAQ](guides/11-faq.qmd) |
 
 ## Cloudflare OS 入門（4 本）
 
@@ -53,11 +53,11 @@ Cloudflare OS を初めて触る方向けの、通しで読めるチュートリ
 
 | # | チュートリアル | 内容 |
 |---|---|---|
-| 0 | [はじめに](tutorials/index.qmd) | Cloudflare OS とは何か、この入門の読み方 |
-| 1 | [macOS で動かす](tutorials/01-macos.qmd) | ローカル実行の最短手順と `pnpm run-local` の内部 |
-| 2 | [QNAP NAS で運用](tutorials/02-qnap.qmd) | 常時稼働させるための現実的な構成と制約（QNAP NAS を持っている人だけ先に進む。持っていない場合は飛ばして 3 へ） |
-| 3 | [Gatekeeper 連携](tutorials/03-gatekeeper.qmd) | 外部サービス接続と承認・監査の考え方 |
-| 4 | [トラブルシューティング](tutorials/04-troubleshoot.qmd) | 起動・ポート・永続化のつまずき対処 |
+| 1 | [はじめに](tutorials/index.qmd) | Cloudflare OS とは何か、この入門の読み方 |
+| 2 | [macOS で動かす](tutorials/02-macos.qmd) | ローカル実行の最短手順と `pnpm run-local` の内部 |
+| 3 | [QNAP NAS で運用](tutorials/03-qnap.qmd) | 常時稼働させるための現実的な構成と制約（QNAP NAS を持っている人だけ先に進む。持っていない場合は飛ばして 4 へ） |
+| 4 | [Gatekeeper 連携](tutorials/04-gatekeeper.qmd) | 外部サービス接続と承認・監査の考え方 |
+| 5 | [トラブルシューティング](tutorials/05-troubleshoot.qmd) | 起動・ポート・永続化のつまずき対処 |
 
 ## CLI 入門（5 本）
 
@@ -67,12 +67,12 @@ Cloudflare OS とは別系統のため、混同しないよう注意してくだ
 
 | # | チュートリアル | 内容 |
 |---|---|---|
-| 0 | [はじめに](cli/index.qmd) | cf CLI 1.0 とは何か、Cloudflare OS との違い |
-| 1 | [インストールとサインイン](cli/01-install.qmd) | `cf` の導入、認証、最初のコマンド |
-| 2 | [コマンドを探す・リソースを操作する](cli/02-explore.qmd) | 検索、スキーマ、DNS 操作、dry-run |
-| 3 | [最初の Worker を作る](cli/03-first-worker.qmd) | `cf init`、`cloudflare.config.ts`、`cf dev` |
-| 4 | [デプロイと運用](cli/04-deploy.qmd) | `cf deploy`、ログ、シークレット、バージョン |
-| 5 | [CI とエージェント](cli/05-ci-agents.qmd) | API トークン、GitHub Actions、安全ルール |
+| 1 | [はじめに](cli/index.qmd) | cf CLI 1.0 とは何か、Cloudflare OS との違い |
+| 2 | [インストールとサインイン](cli/02-install.qmd) | `cf` の導入、認証、最初のコマンド |
+| 3 | [コマンドを探す・リソースを操作する](cli/03-explore.qmd) | 検索、スキーマ、DNS 操作、dry-run |
+| 4 | [最初の Worker を作る](cli/04-first-worker.qmd) | `cf init`、`cloudflare.config.ts`、`cf dev` |
+| 5 | [デプロイと運用](cli/05-deploy.qmd) | `cf deploy`、ログ、シークレット、バージョン |
+| 6 | [CI とエージェント](cli/06-ci-agents.qmd) | API トークン、GitHub Actions、安全ルール |
 
 ## config.ts 特集（6 本）
 
@@ -82,12 +82,12 @@ Wrangler からの移行までを、専用コーナーで掘り下げます。
 
 | # | ページ | 内容 |
 |---|---|---|
-| 0 | [はじめに](config/index.qmd) | 特集の全体像と 3 つのルール |
-| 1 | [基本形を読む](config/01-anatomy.qmd) | 最小構成を 1 行ずつ解剖する |
-| 2 | [バインディング](config/02-bindings.qmd) | `env` に何をどう宣言するか |
-| 3 | [mode と isPreview](config/03-modes.qmd) | 環境分離の考え方と落とし穴 |
-| 4 | [Wrangler から移行する](config/04-migration.qmd) | `cf migrate` と手動対応 |
-| 5 | [レシピとつまずき](config/05-recipes.qmd) | よく使う形と失敗の直し方 |
+| 1 | [はじめに](config/index.qmd) | 特集の全体像と 3 つのルール |
+| 2 | [基本形を読む](config/02-anatomy.qmd) | 最小構成を 1 行ずつ解剖する |
+| 3 | [バインディング](config/03-bindings.qmd) | `env` に何をどう宣言するか |
+| 4 | [mode と isPreview](config/04-modes.qmd) | 環境分離の考え方と落とし穴 |
+| 5 | [Wrangler から移行する](config/05-migration.qmd) | `cf migrate` と手動対応 |
+| 6 | [レシピとつまずき](config/06-recipes.qmd) | よく使う形と失敗の直し方 |
 
 ## Cloudflare 図鑑（6 枚）
 
@@ -122,109 +122,109 @@ Cloudflare に実際に置いて動かした小さなプロダクトです。
 
 | # | Gadget | 内容 |
 |---|---|---|
-| 00 | [00-quickstart](guides/00-quickstart.qmd) | 起動まで最短（macOS / QNAP の分岐） |
-| 01 | [01-macos-setup](guides/01-macos-setup.qmd) | macOS 前提・権限・セットアップの罠 |
-| 02 | [02-qnap-basics](guides/02-qnap-basics.qmd) | QNAP 前提・永続化・常駐の考え方 |
+| 01 | [01-quickstart](guides/01-quickstart.qmd) | 起動まで最短（macOS / QNAP の分岐） |
+| 02 | [02-macos-setup](guides/02-macos-setup.qmd) | macOS 前提・権限・セットアップの罠 |
+| 03 | [03-qnap-basics](guides/03-qnap-basics.qmd) | QNAP 前提・永続化・常駐の考え方 |
 
 ### 連携・アクセス制御
 
 | # | Gadget | 内容 |
 |---|---|---|
-| 03 | [03-gatekeeper-integration](guides/03-gatekeeper-integration.qmd) | Gatekeeper 連携と「やってはいけない設定」 |
-| 08 | [08-access-control-recipes](guides/08-access-control-recipes.qmd) | 目的別アクセス制御レシピ |
-| 09 | [09-common-misconfigurations](guides/09-common-misconfigurations.qmd) | 典型設定ミス一覧（再発防止） |
-| 11 | [11-security-hardening](guides/11-security-hardening.qmd) | 最小権限・FW・不要機能の切り方 |
+| 04 | [04-gatekeeper-integration](guides/04-gatekeeper-integration.qmd) | Gatekeeper 連携と「やってはいけない設定」 |
+| 09 | [09-access-control-recipes](guides/09-access-control-recipes.qmd) | 目的別アクセス制御レシピ |
+| 10 | [10-common-misconfigurations](guides/10-common-misconfigurations.qmd) | 典型設定ミス一覧（再発防止） |
+| 12 | [12-security-hardening](guides/12-security-hardening.qmd) | 最小権限・FW・不要機能の切り方 |
 
 ### ネットワーク・TLS
 
 | # | Gadget | 内容 |
 |---|---|---|
-| 12 | [12-networking-basics](guides/12-networking-basics.qmd) | DNS・ポート・プロキシ・NAT/ブリッジ |
-| 13 | [13-certificates-and-tls](guides/13-certificates-and-tls.qmd) | 証明書・TLS・期限切れ対策 |
-| 28 | [28-edge-cases](guides/28-edge-cases.qmd) | 特殊ケース（企業 LAN・VPN・プロキシ） |
-| 29 | [29-dns-debugging](guides/29-dns-debugging.qmd) | 名前解決が壊れたときの切り分け |
+| 13 | [13-networking-basics](guides/13-networking-basics.qmd) | DNS・ポート・プロキシ・NAT/ブリッジ |
+| 14 | [14-certificates-and-tls](guides/14-certificates-and-tls.qmd) | 証明書・TLS・期限切れ対策 |
+| 29 | [29-edge-cases](guides/29-edge-cases.qmd) | 特殊ケース（企業 LAN・VPN・プロキシ） |
+| 30 | [30-dns-debugging](guides/30-dns-debugging.qmd) | 名前解決が壊れたときの切り分け |
 
 ### トラブル・ログ
 
 | # | Gadget | 内容 |
 |---|---|---|
-| 04 | [04-troubleshoot-guide](guides/04-troubleshoot-guide.qmd) | エラー症状 → 原因 → 対処 |
-| 05 | [05-logs-cheatsheet](guides/05-logs-cheatsheet.qmd) | ログの場所・読み方・よくある誤読 |
+| 05 | [05-troubleshoot-guide](guides/05-troubleshoot-guide.qmd) | エラー症状 → 原因 → 対処 |
+| 06 | [06-logs-cheatsheet](guides/06-logs-cheatsheet.qmd) | ログの場所・読み方・よくある誤読 |
 
 ### 運用・保守
 
 | # | Gadget | 内容 |
 |---|---|---|
-| 06 | [06-updates-strategy](guides/06-updates-strategy.qmd) | 更新タイミング・復旧・戻し方 |
-| 07 | [07-backup-restore](guides/07-backup-restore.qmd) | バックアップ対象 / 復元手順 / 検証 |
-| 14 | [14-performance-tuning](guides/14-performance-tuning.qmd) | 遅い/遅延：原因候補と優先度 |
-| 15 | [15-resource-sizing](guides/15-resource-sizing.qmd) | メモリ/ストレージの見積り |
-| 16 | [16-storage-persistence](guides/16-storage-persistence.qmd) | 永続化：どこに何を置くべきか |
-| 24 | [24-config-management](guides/24-config-management.qmd) | 設定を壊さない運用（差分・管理・レビュー） |
-| 25 | [25-quotas-and-spend-control](guides/25-quotas-and-spend-control.qmd) | 費用・上限を意識した運用チェック |
-| 26 | [26-automation-scripts](guides/26-automation-scripts.qmd) | 日次・週次の運用タスク自動化 |
-| 27 | [27-maintenance-schedule](guides/27-maintenance-schedule.qmd) | 保守カレンダー例 |
+| 07 | [07-updates-strategy](guides/07-updates-strategy.qmd) | 更新タイミング・復旧・戻し方 |
+| 08 | [08-backup-restore](guides/08-backup-restore.qmd) | バックアップ対象 / 復元手順 / 検証 |
+| 15 | [15-performance-tuning](guides/15-performance-tuning.qmd) | 遅い/遅延：原因候補と優先度 |
+| 16 | [16-resource-sizing](guides/16-resource-sizing.qmd) | メモリ/ストレージの見積り |
+| 17 | [17-storage-persistence](guides/17-storage-persistence.qmd) | 永続化：どこに何を置くべきか |
+| 25 | [25-config-management](guides/25-config-management.qmd) | 設定を壊さない運用（差分・管理・レビュー） |
+| 26 | [26-quotas-and-spend-control](guides/26-quotas-and-spend-control.qmd) | 費用・上限を意識した運用チェック |
+| 27 | [27-automation-scripts](guides/27-automation-scripts.qmd) | 日次・週次の運用タスク自動化 |
+| 28 | [28-maintenance-schedule](guides/28-maintenance-schedule.qmd) | 保守カレンダー例 |
 
 ### 障害対応
 
 | # | Gadget | 内容 |
 |---|---|---|
-| 19 | [19-incident-playbook](guides/19-incident-playbook.qmd) | 障害対応手順書 |
-| 20 | [20-rollback-procedure](guides/20-rollback-procedure.qmd) | 更新失敗時の復帰フロー |
+| 20 | [20-incident-playbook](guides/20-incident-playbook.qmd) | 障害対応手順書 |
+| 21 | [21-rollback-procedure](guides/21-rollback-procedure.qmd) | 更新失敗時の復帰フロー |
 
 ### リファレンス
 
 | # | Gadget | 内容 |
 |---|---|---|
-| 21 | [21-environment-variables](guides/21-environment-variables.qmd) | 環境変数一覧・意味・落とし穴 |
-| 22 | [22-sample-configs](guides/22-sample-configs.qmd) | コピペ設定例（注意書きつき） |
-| 23 | [23-checklists-before-change](guides/23-checklists-before-change.qmd) | 変更前チェックリスト |
-| 30 | [30-compatibility-matrix](guides/30-compatibility-matrix.qmd) | macOS / QNAP / バージョン差の互換性 |
-| 31 | [31-checklists-after-change](guides/31-checklists-after-change.qmd) | 変更後チェックリスト |
-| 32 | [32-template-bug-report](guides/32-template-bug-report.qmd) | バグ報告テンプレート |
-| 33 | [33-upgrade-notes-styleguide](guides/33-upgrade-notes-styleguide.qmd) | 更新ログの書き方ガイド |
-| 10 | [10-faq](guides/10-faq.qmd) | 頻出 Q&A |
+| 22 | [22-environment-variables](guides/22-environment-variables.qmd) | 環境変数一覧・意味・落とし穴 |
+| 23 | [23-sample-configs](guides/23-sample-configs.qmd) | コピペ設定例（注意書きつき） |
+| 24 | [24-checklists-before-change](guides/24-checklists-before-change.qmd) | 変更前チェックリスト |
+| 31 | [31-compatibility-matrix](guides/31-compatibility-matrix.qmd) | macOS / QNAP / バージョン差の互換性 |
+| 32 | [32-checklists-after-change](guides/32-checklists-after-change.qmd) | 変更後チェックリスト |
+| 33 | [33-template-bug-report](guides/33-template-bug-report.qmd) | バグ報告テンプレート |
+| 34 | [34-upgrade-notes-styleguide](guides/34-upgrade-notes-styleguide.qmd) | 更新ログの書き方ガイド |
+| 11 | [11-faq](guides/11-faq.qmd) | 頻出 Q&A |
 
 ### Cloudflare プラットフォーム
 
 | # | Gadget | 内容 |
 |---|---|---|
-| 34 | [34-cloudflare-overview](guides/34-cloudflare-overview.qmd) | Cloudflare 全体像・製品マップ |
-| 35 | [35-workers-basics](guides/35-workers-basics.qmd) | Workers ランタイム・バインディングの基本 |
-| 36 | [36-durable-objects](guides/36-durable-objects.qmd) | 強整合の状態を持つ Durable Objects |
-| 37 | [37-workers-ai](guides/37-workers-ai.qmd) | Workers AI の活用法（推論・Embedding） |
-| 38 | [38-d1-database](guides/38-d1-database.qmd) | サーバーレス SQLite（D1） |
-| 39 | [39-r2-storage](guides/39-r2-storage.qmd) | S3 互換の R2 オブジェクトストレージ |
-| 40 | [40-kv-and-cache](guides/40-kv-and-cache.qmd) | KV と CDN キャッシュの使い分け |
-| 41 | [41-tunnel-and-access](guides/41-tunnel-and-access.qmd) | Tunnel＋Access で安全に公開 |
-| 42 | [42-dns-and-security](guides/42-dns-and-security.qmd) | DNS のフル活用と WAF |
-| 43 | [43-vectorize-and-ai](guides/43-vectorize-and-ai.qmd) | Vectorize で RAG を構成 |
+| 35 | [35-cloudflare-overview](guides/35-cloudflare-overview.qmd) | Cloudflare 全体像・製品マップ |
+| 36 | [36-workers-basics](guides/36-workers-basics.qmd) | Workers ランタイム・バインディングの基本 |
+| 37 | [37-durable-objects](guides/37-durable-objects.qmd) | 強整合の状態を持つ Durable Objects |
+| 38 | [38-workers-ai](guides/38-workers-ai.qmd) | Workers AI の活用法（推論・Embedding） |
+| 39 | [39-d1-database](guides/39-d1-database.qmd) | サーバーレス SQLite（D1） |
+| 40 | [40-r2-storage](guides/40-r2-storage.qmd) | S3 互換の R2 オブジェクトストレージ |
+| 41 | [41-kv-and-cache](guides/41-kv-and-cache.qmd) | KV と CDN キャッシュの使い分け |
+| 42 | [42-tunnel-and-access](guides/42-tunnel-and-access.qmd) | Tunnel＋Access で安全に公開 |
+| 43 | [43-dns-and-security](guides/43-dns-and-security.qmd) | DNS のフル活用と WAF |
+| 44 | [44-vectorize-and-ai](guides/44-vectorize-and-ai.qmd) | Vectorize で RAG を構成 |
 
 ### cf CLI 1.0
 
 | # | Gadget | 内容 |
 |---|---|---|
-| 55 | [55-cf-cli-1.0](guides/55-cf-cli-1.0.qmd) | cf CLI 1.0 の全体像と Wrangler との関係 |
-| 56 | [56-cloudflare-config-ts](guides/56-cloudflare-config-ts.qmd) | `cloudflare.config.ts` の書き方 |
-| 57 | [57-cf-migrate-wrangler](guides/57-cf-migrate-wrangler.qmd) | 既存 Wrangler プロジェクトの移行 |
-| 58 | [58-cf-build-deploy-ci](guides/58-cf-build-deploy-ci.qmd) | ビルド・デプロイと CI |
-| 59 | [59-cf-for-agents](guides/59-cf-for-agents.qmd) | コーディングエージェントと cf |
+| 56 | [56-cf-cli-1.0](guides/56-cf-cli-1.0.qmd) | cf CLI 1.0 の全体像と Wrangler との関係 |
+| 57 | [57-cloudflare-config-ts](guides/57-cloudflare-config-ts.qmd) | `cloudflare.config.ts` の書き方 |
+| 58 | [58-cf-migrate-wrangler](guides/58-cf-migrate-wrangler.qmd) | 既存 Wrangler プロジェクトの移行 |
+| 59 | [59-cf-build-deploy-ci](guides/59-cf-build-deploy-ci.qmd) | ビルド・デプロイと CI |
+| 60 | [60-cf-for-agents](guides/60-cf-for-agents.qmd) | コーディングエージェントと cf |
 
 ### 裏技シリーズ（ギーク向け）
 
 | # | Gadget | 内容 |
 |---|---|---|
-| 44 | [44-pro-tips-catalog](guides/44-pro-tips-catalog.qmd) | 裏技カタログ（入口） |
-| 45 | [45-internals-run-local](guides/45-internals-run-local.qmd) | `run-local` を解剖して挙動を操る |
-| 46 | [46-custom-gatekeeper](guides/46-custom-gatekeeper.qmd) | 自作 Gatekeeper で外部サービスを拡張 |
-| 47 | [47-blueprint-crafting](guides/47-blueprint-crafting.qmd) | Gadget を Blueprint 化・配布 |
-| 48 | [48-data-mining-wrangler](guides/48-data-mining-wrangler.qmd) | `.wrangler` を直接読んで調査 |
-| 49 | [49-multi-instance](guides/49-multi-instance.qmd) | 本番/検証を分離して同時運用 |
-| 50 | [50-dev-vars-mastery](guides/50-dev-vars-mastery.qmd) | `.dev.vars` を極める |
-| 51 | [51-headless-automation](guides/51-headless-automation.qmd) | CLI / cron でヘッドレス運用 |
-| 52 | [52-debugging-hacks](guides/52-debugging-hacks.qmd) | DevTools / tail でデバッグ上級 |
-| 53 | [53-workerd-runtime](guides/53-workerd-runtime.qmd) | workerd ランタイムを素振り |
-| 54 | [54-chrome-v8](guides/54-chrome-v8.qmd) | What is Chrome V8?（エンジン深掘り） |
+| 45 | [45-pro-tips-catalog](guides/45-pro-tips-catalog.qmd) | 裏技カタログ（入口） |
+| 46 | [46-internals-run-local](guides/46-internals-run-local.qmd) | `run-local` を解剖して挙動を操る |
+| 47 | [47-custom-gatekeeper](guides/47-custom-gatekeeper.qmd) | 自作 Gatekeeper で外部サービスを拡張 |
+| 48 | [48-blueprint-crafting](guides/48-blueprint-crafting.qmd) | Gadget を Blueprint 化・配布 |
+| 49 | [49-data-mining-wrangler](guides/49-data-mining-wrangler.qmd) | `.wrangler` を直接読んで調査 |
+| 50 | [50-multi-instance](guides/50-multi-instance.qmd) | 本番/検証を分離して同時運用 |
+| 51 | [51-dev-vars-mastery](guides/51-dev-vars-mastery.qmd) | `.dev.vars` を極める |
+| 52 | [52-headless-automation](guides/52-headless-automation.qmd) | CLI / cron でヘッドレス運用 |
+| 53 | [53-debugging-hacks](guides/53-debugging-hacks.qmd) | DevTools / tail でデバッグ上級 |
+| 54 | [54-workerd-runtime](guides/54-workerd-runtime.qmd) | workerd ランタイムを素振り |
+| 55 | [55-chrome-v8](guides/55-chrome-v8.qmd) | What is Chrome V8?（エンジン深掘り） |
 
 ---
 
@@ -241,7 +241,7 @@ Cloudflare OS は、Cloudflare Workers 上に構築された「AI 生産性環�
 Cloudflare OS 本体は Wrangler と Vite で動く別系統のプロジェクトです。
 一方、cf CLI 1.0 は Cloudflare 全体を扱う新しい CLI で、`cloudflare.config.ts` と Vite を前提にします。
 **両者は別物**として扱い、Cloudflare OS 側に `cf migrate` を適用しないでください。
-詳細は [Gadget 55](guides/55-cf-cli-1.0.qmd) で整理しています。
+詳細は [Gadget 56](guides/56-cf-cli-1.0.qmd) で整理しています。
 
 ## 実験環境
 

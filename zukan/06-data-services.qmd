@@ -29,8 +29,8 @@ Cloudflare のデータサービスを、**入力 → 処理 → 保存 → 検�
 
 ## 次に読む
 
-- D1 → [Gadget 38：D1 データベース](../guides/38-d1-database.qmd)
-- R2 → [Gadget 39：R2 ストレージ](../guides/39-r2-storage.qmd)
-- KV とキャッシュ → [Gadget 40：KV とキャッシュ](../guides/40-kv-and-cache.qmd)
-- Vectorize と AI → [Gadget 43：Vectorize と AI](../guides/43-vectorize-and-ai.qmd)
-- Workers AI → [Gadget 37：Workers AI](../guides/37-workers-ai.qmd)
+- D1 → [Gadget 39：D1 データベース](../guides/39-d1-database.qmd)
+- R2 → [Gadget 40：R2 ストレージ](../guides/40-r2-storage.qmd)
+- KV とキャッシュ → [Gadget 41：KV とキャッシュ](../guides/41-kv-and-cache.qmd)
+- Vectorize と AI → [Gadget 44：Vectorize と AI](../guides/44-vectorize-and-ai.qmd)
+- Workers AI → [Gadget 38：Workers AI](../guides/38-workers-ai.qmd)

@@ -1,0 +1,87 @@
+---
+title: "Gadget 32：変更後チェックリスト"
+description: "変更・更新を適用した後、必ず通す確認リスト"
+---
+
+::: {.callout-note title="検証状態"}
+最終確認日: 2026-12-10 / 対象: Cloudflare OS main（2026-12）、`cf` 1.0 系（該当ページ）。
+公式ドキュメントや上流 README を基準に整理しています。すべての手順を実機で再検証したものではないため、
+実行前に手元のバージョンで確認してください。
+:::
+
+変更を適用した後に「大丈夫か」を漏れなく確認します。
+
+## 目的
+
+- 適用後に発生しうる不整合を早期に発見する
+- 「動いた後」の記録を残し、変更前に戻れる状態を維持する
+
+## 前提条件
+
+- 変更前チェックリスト（[24-checklists-before-change](24-checklists-before-change.qmd)）
+- ログの見方（[06-logs-cheatsheet](06-logs-cheatsheet.qmd)）
+
+## チェックリスト
+
+### A. 起動と疎通
+
+- [ ] `pnpm run-local`（または再起動）がエラーなく立ち上がる
+- [ ] UI（http://localhost:8787）が開く
+- [ ] `curl -sf http://localhost:8787` が 200
+
+### B. 主要機能
+
+- [ ] ログインできる（[01](01-quickstart.qmd)）
+- [ ] 既存ワークスペース / Gadget が表示される
+- [ ] Gatekeeper 連携が `connected`（[03](04-gatekeeper-integration.qmd)）
+- [ ] ヘルスチェックが通る
+
+### C. ログ・リソース
+
+```bash
+tail -n 100 <cfos.log>          # 新規エラーがないか
+free -h / df -h                 # リソース・容量
+```
+
+- [ ] 新規エラーがログにない
+- [ ] リソース・容量が閾値内
+
+### D. 記録
+
+- [ ] 何を・いつ・誰が変更したかを記録（[33](34-upgrade-notes-styleguide.qmd)）
+- [ ] 戻り先（タグ / バックアップ）が存在する
+
+## 使い方
+
+```text
+# 例
+[✓] UI 表示 OK
+[✓] gatekeeper connected
+[✓] ログ新規エラーなし（00:05 以降）
+[✓] 変更記録: 監視閾値 80→85（2026-08-10 watanabe）
+```
+
+::: {.callout-warning title="NG が出たら"}
+すぐ修正 or 戻す（[20](21-rollback-procedure.qmd)）。「次回直す」はトラブルを
+放置したまま長くなるので避けます。
+:::
+
+## よくある失敗
+
+| 症状 | 原因 | 対処 |
+|---|---|---|
+| 変更後の NG に気づかず運用 | 確認を省略 | このリストを強制適用 |
+| 記録を残さない | 慣習がない | D の記録を習慣化 |
+| 直前バックアップを消した | 容量節約 | 保持ポリシー（短期は残す） |
+
+## 確認
+
+- [ ] 変更のたびにこのリストを通している
+- [ ] 直近変更の記録が残っている
+- [ ] NG 時の戻す手順を再確認した
+
+## 次に読む
+
+- 変更前チェック → [24-checklists-before-change](24-checklists-before-change.qmd)
+- ロールバック → [21-rollback-procedure](21-rollback-procedure.qmd)
+- 更新ログの書き方 → [34-upgrade-notes-styleguide](34-upgrade-notes-styleguide.qmd)

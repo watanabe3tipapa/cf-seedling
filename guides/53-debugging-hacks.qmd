@@ -1,0 +1,82 @@
+---
+title: "Gadget 53：デバッグ上級"
+description: "wrangler tail・DevTools・ログ分析で Cloudflare OS の不具合を深堀りする"
+---
+
+::: {.callout-note title="検証状態"}
+最終確認日: 2026-12-10 / 対象: Cloudflare OS main（2026-12）、`cf` 1.0 系（該当ページ）。
+公式ドキュメントや上流 README を基準に整理しています。すべての手順を実機で再検証したものではないため、
+実行前に手元のバージョンで確認してください。
+:::
+
+「標準のログ」では足りないときに使う、開発者向けの深掘りデバッグです。
+
+## 目的
+
+- ブラウザDevTools・wrangler tail・生成configを駆使して原因を突き止める
+- 再現・調査の手順を自分の武器にする
+
+## 前提条件
+
+- ログ早見表（[06-logs-cheatsheet](06-logs-cheatsheet.qmd)）
+- 解剖知識（[45](46-internals-run-local.qmd)）を合わせると効果的
+
+## 手順
+
+### 1. フロント側：DevTools で見る
+
+- Network タブ: 実際の API リクエストとエラーコード
+- Console: フロントの例外・警告
+- Application タブ: ローカルストレージ・キャッシュ
+
+```text
+# 観察のポイント
+- どの API が失敗しているか（URL・メソッド・ステータス）
+- リクエスト payload が想定通りか
+- コンソールのエラーに原因ヒントがあるか
+```
+
+### 2. バックエンド側：wrangler tail とログ
+
+ローカル `run-local` ではターミナル出力が全てです。必要あれば追加で詳細ログを:
+
+```bash
+# 起動を verbose 気味に、ログをファイルへ
+pnpm run-local > /tmp/cfos-debug.log 2>&1 &
+tail -f /tmp/cfos-debug.log
+```
+
+本番（デプロイ済み Worker）なら:
+
+```bash
+npx wrangler tail
+```
+
+### 3. 生成 config を見る
+
+```bash
+cat packages/workshop-backend/wrangler.dev.jsonc   # バインディング確認
+```
+
+「どの Gatekeeper が bind されているか」が原因の手がかりになることが多いです。
+
+## よくある失敗
+
+| 症状 | 原因 | 対処 |
+|---|---|---|
+| ログだけで原因不明 | フロント/バックの両面を見ていない | DevTools とログを同時に |
+| 再現しない | 状態（`.wrangler`）が進んでいる | コピー環境で再現（[49](50-multi-instance.qmd)） |
+| 本番で原因が見えない | tail していない | `wrangler tail` で監視 |
+| 変更が原因か不明 | 直前変更を記録していない | [31](32-checklists-after-change.qmd) を確認 |
+
+## 確認
+
+- [ ] DevTools の Network で失敗 API を特定できる
+- [ ] `wrangler.dev.jsonc` で bind 状況を確認できる
+- [ ] 見つけた原因をレポート（[32](33-template-bug-report.qmd)）に残せる
+
+## 次に読む
+
+- バグ報告 → [33-template-bug-report](33-template-bug-report.qmd)
+- run-local 解剖 → [46-internals-run-local](46-internals-run-local.qmd)
+- ランタイム素振り → [54-workerd-runtime](54-workerd-runtime.qmd)

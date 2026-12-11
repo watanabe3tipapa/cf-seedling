@@ -29,7 +29,7 @@ Worker → オリジン** の順で追った図です。どこで遅くなった
 
 ## 次に読む
 
-- DNS とネットワーク → [Gadget 12：ネットワークの基本](../guides/12-networking-basics.qmd)
-- DNS の切り分け → [Gadget 29：DNS デバッグ](../guides/29-dns-debugging.qmd)
-- キャッシュ → [Gadget 40：KV とキャッシュ](../guides/40-kv-and-cache.qmd)
+- DNS とネットワーク → [Gadget 13：ネットワークの基本](../guides/13-networking-basics.qmd)
+- DNS の切り分け → [Gadget 30：DNS デバッグ](../guides/30-dns-debugging.qmd)
+- キャッシュ → [Gadget 41：KV とキャッシュ](../guides/41-kv-and-cache.qmd)
 - 全体像 → [プラットフォームの全体像](01-platform.qmd)

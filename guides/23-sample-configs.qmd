@@ -1,0 +1,97 @@
+---
+title: "Gadget 23：コピペ設定例集"
+description: "そのまま使える設定例。必ず注意書きを読んでから使う"
+---
+
+::: {.callout-note title="検証状態"}
+最終確認日: 2026-12-10 / 対象: Cloudflare OS main（2026-12）、`cf` 1.0 系（該当ページ）。
+公式ドキュメントや上流 README を基準に整理しています。すべての手順を実機で再検証したものではないため、
+実行前に手元のバージョンで確認してください。
+:::
+
+すぐ使える設定例です。**注意書きを必ず読んでから**コピーしてください。
+
+## 目的
+
+- 頻出設定をコピペで・ただし「なぜそうするか」を添えて使う
+- 危険な設定（外部公開・admin 関係）を間違えて適用しない
+
+## 設定例
+
+### 例 A：ローカル検証用 `.dev.vars`（非公開の前提）
+
+```dotenv
+# 開発専用。このファイルは .gitignore に必ず入れる
+GITHUB_CLIENT_ID=your_client_id
+GITHUB_CLIENT_SECRET=your_client_secret
+ADMINS=["your_email_or_id"]
+```
+
+::: {.callout-warning title="使う前に必ず"}
+`ADMINS` を `admin` のまま本番に持ち込まない。サインアップも既定で有効なので、
+管理画面で無効化する（[12-security-hardening](12-security-hardening.qmd)）。
+Secret は実値をコミットしない。
+:::
+
+### 例 B：外部公開用ヘルスチェック + 再起動（cron）
+
+```bash
+#!/bin/bash
+# /usr/local/bin/cfos-monitor.sh
+URL=http://localhost:8787
+if ! curl -sf --max-time 10 "$URL" >/dev/null; then
+  logger -t cfos "NG: cannot reach $URL"
+  pkill -f "pnpm run-local" || true
+  cd /srv/cloudflare-os && nohup pnpm run-local >> /var/log/cfos.log 2>&1 &
+fi
+```
+
+```cron
+*/2 * * * * /usr/local/bin/cfos-monitor.sh
+```
+
+注意: 自動再起動ループに注意。ログを見て頻発を検知する。
+
+### 例 C：バックアップの自動化（tarball）
+
+```bash
+#!/bin/bash
+# /usr/local/bin/cfos-backup.sh
+DEST=/share/Container/cfos-backup
+F=$(date +%F)
+tar czf "$DEST/cfos-$F.tgz" /srv/cloudflare-os/.wrangler /srv/cloudflare-os/.dev.vars
+find "$DEST" -name 'cfos-*.tgz' -mtime +30 -delete   # 30 日分保持
+```
+
+注意: `.dev.vars` は機密。暗号化されたバックアップ先を推奨。
+
+### 例 D：Caddy で TLS リバースプロキシ
+
+```
+cf.example.com {
+    reverse_proxy 127.0.0.1:8787
+}
+```
+
+注意: ドメイン・証明書の更新確認（[13](14-certificates-and-tls.qmd)）。
+
+## よくある失敗
+
+| 症状 | 原因 | 対処 |
+|---|---|---|
+| コピペしたら公開が危険な状態に | 注意書きを飛ばして適用 | 公開用は常にレシピ（[08](09-access-control-recipes.qmd)）経由 |
+| 再起動ループ | 監視スクリプトが急速再起動 | 検知後に一定時間待つ・ログ確認 |
+| バックアップに入ってない | 対象を忘れた | 例 C の対象行を必ず確認 |
+| 証明書が効かない | 例 D 適用だが DNS 未変更 | 検証コマンドで確認 |
+
+## 確認
+
+- [ ] 使う例の注意書きを確認した
+- [ ] 適用後のヘルステストを実施した
+- [ ] 機密情報が git 管理外
+
+## 次に読む
+
+- 環境変数 → [22-environment-variables](22-environment-variables.qmd)
+- 設定ミス → [10-common-misconfigurations](10-common-misconfigurations.qmd)
+- セキュリティ → [12-security-hardening](12-security-hardening.qmd)

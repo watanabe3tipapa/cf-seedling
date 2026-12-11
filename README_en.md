@@ -111,24 +111,24 @@ cf-seedling/
 ├── index.qmd                    # LP (hero + full Gadget index)
 ├── tutorials/                   # Cloudflare OS tutorials (4 + index)
 │   ├── index.qmd
-│   ├── 01-macos.qmd
-│   ├── 02-qnap.qmd
-│   ├── 03-gatekeeper.qmd
-│   └── 04-troubleshoot.qmd
+│   ├── 02-macos.qmd
+│   ├── 03-qnap.qmd
+│   ├── 04-gatekeeper.qmd
+│   └── 05-troubleshoot.qmd
 ├── cli/                         # CLI tutorial for cf CLI 1.0 (5 + index)
 │   ├── index.qmd
-│   ├── 01-install.qmd
-│   ├── 02-explore.qmd
-│   ├── 03-first-worker.qmd
-│   ├── 04-deploy.qmd
-│   └── 05-ci-agents.qmd
+│   ├── 02-install.qmd
+│   ├── 03-explore.qmd
+│   ├── 04-first-worker.qmd
+│   ├── 05-deploy.qmd
+│   └── 06-ci-agents.qmd
 ├── config/                      # cloudflare.config.ts corner (5 + index)
 │   ├── index.qmd
-│   ├── 01-anatomy.qmd
-│   ├── 02-bindings.qmd
-│   ├── 03-modes.qmd
-│   ├── 04-migration.qmd
-│   └── 05-recipes.qmd
+│   ├── 02-anatomy.qmd
+│   ├── 03-bindings.qmd
+│   ├── 04-modes.qmd
+│   ├── 05-migration.qmd
+│   └── 06-recipes.qmd
 ├── zukan/                       # Cloudflare illustrated guide (6 diagrams)
 │   ├── index.qmd
 │   ├── 01-platform.qmd
@@ -165,10 +165,10 @@ during the consolidation and are not reused.
 Reading in this order gives the best overview:
 
 1. [Cloudflare OS tutorial](tutorials/index.qmd) — what Cloudflare OS is
-2. [Tutorial 1: Run on macOS](tutorials/01-macos.qmd) — the shortest local path
-3. [Tutorial 2: Run on QNAP NAS](tutorials/02-qnap.qmd) — a realistic always-on setup
-4. [Tutorial 3: Gatekeeper integration](tutorials/03-gatekeeper.qmd) — connecting external services
-5. [Tutorial 4: Troubleshooting](tutorials/04-troubleshoot.qmd) — fixing common blockers
+2. [Tutorial 1: Run on macOS](tutorials/02-macos.qmd) — the shortest local path
+3. [Tutorial 2: Run on QNAP NAS](tutorials/03-qnap.qmd) — a realistic always-on setup
+4. [Tutorial 3: Gatekeeper integration](tutorials/04-gatekeeper.qmd) — connecting external services
+5. [Tutorial 4: Troubleshooting](tutorials/05-troubleshoot.qmd) — fixing common blockers
 
 For cf CLI 1.0, start from the separate [CLI tutorial](cli/index.qmd). Its five pages cover
 installation, command discovery, a first Worker, deployment, and CI/agent integration.
@@ -185,15 +185,15 @@ Workers, and the Cache API. The page also documents its migration from Wrangler.
 
 Entry points by goal:
 
-- Get it running today → [Gadget 00: Quickstart](guides/00-quickstart.qmd)
-- Make it recoverable → [Gadget 07: Backup and restore](guides/07-backup-restore.qmd)
-- Understand Cloudflare as a whole → [Gadget 34: Cloudflare overview](guides/34-cloudflare-overview.qmd)
+- Get it running today → [Gadget 01: Quickstart](guides/01-quickstart.qmd)
+- Make it recoverable → [Gadget 08: Backup and restore](guides/08-backup-restore.qmd)
+- Understand Cloudflare as a whole → [Gadget 35: Cloudflare overview](guides/35-cloudflare-overview.qmd)
 - See the big picture as diagrams → [Cloudflare illustrated guide](zukan/index.qmd)
 - See something actually deployed → [Works: Carousel Navi](works/carousel-navi.qmd)
 - Try cf CLI 1.0 end to end → [CLI tutorial](cli/index.qmd)
 - Understand `cloudflare.config.ts` → [config.ts corner](config/index.qmd)
-- Use cf CLI 1.0 → [Gadget 55: cf CLI 1.0 overview](guides/55-cf-cli-1.0.qmd)
-- Go deeper → [Gadget 44: Pro tips catalog](guides/44-pro-tips-catalog.qmd)
+- Use cf CLI 1.0 → [Gadget 56: cf CLI 1.0 overview](guides/56-cf-cli-1.0.qmd)
+- Go deeper → [Gadget 45: Pro tips catalog](guides/45-pro-tips-catalog.qmd)
 
 ## Experiments
 
@@ -227,7 +227,7 @@ pnpm deploy               # cf deploy (requires cf auth login)
 
 **Do not apply `cf migrate` to Cloudflare OS itself.** Cloudflare OS stays on Wrangler and
 `pnpm run-local`; cf 1.0 is used only for self-authored Worker experiments.
-The reasoning and decision criteria are summarized in [Gadget 55](guides/55-cf-cli-1.0.qmd).
+The reasoning and decision criteria are summarized in [Gadget 56](guides/56-cf-cli-1.0.qmd).
 
 ## Development Notes
 

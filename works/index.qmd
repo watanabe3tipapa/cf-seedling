@@ -27,6 +27,6 @@ description: "Cloudflare に実際に置いて動かした小さなプロダク�
 
 ## 次に読む
 
-- Worker の基本 → [Gadget 35：Workers の基本](../guides/35-workers-basics.qmd)
-- キャッシュの考え方 → [Gadget 40：KV とキャッシュ](../guides/40-kv-and-cache.qmd)
-- デプロイと CI → [CLI 入門 4：デプロイと運用](../cli/04-deploy.qmd)
+- Worker の基本 → [Gadget 36：Workers の基本](../guides/36-workers-basics.qmd)
+- キャッシュの考え方 → [Gadget 41：KV とキャッシュ](../guides/41-kv-and-cache.qmd)
+- デプロイと CI → [CLI 入門 5：デプロイと運用](../cli/05-deploy.qmd)

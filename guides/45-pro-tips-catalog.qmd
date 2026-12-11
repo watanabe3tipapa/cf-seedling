@@ -1,0 +1,69 @@
+---
+title: "Gadget 45：裏技カタログ"
+description: "ギーク向け。Cloudflare OS をもっと使い倒す裏技を一覧で紹介"
+---
+
+::: {.callout-note title="検証状態"}
+最終確認日: 2026-12-10 / 対象: Cloudflare OS main（2026-12）、`cf` 1.0 系（該当ページ）。
+公式ドキュメントや上流 README を基準に整理しています。すべての手順を実機で再検証したものではないため、
+実行前に手元のバージョンで確認してください。
+:::
+
+「知ってると得」する Cloudflare OS の裏技をまとめた入口ページです。
+各項目のリンク先で深掘りできます。
+
+## 目的
+
+- 標準の手順では触れない高度な活用法の「全体像」を掴む
+- 次なる応用（自動化・改造・調査）への足がかりにする
+
+## 前提条件
+
+- 標準セットアップが終わっている（[01](01-quickstart.qmd)）
+- 読み手: ギーク・上級者向け
+
+## 裏技一覧
+
+| # | 裏技 | 概要 | 詳しく |
+|---|---|---|---|
+| 1 | `run-local` を解剖する | 内部で何が起きるか把握して、挙動を操る | [45](46-internals-run-local.qmd) |
+| 2 | 自作 Gatekeeper を生やす | 外部サービスを自分でドライバ化 | [46](47-custom-gatekeeper.qmd) |
+| 3 | Blueprint を自作・配布 | 自分の Gadget を再利用テンプレ化 | [47](48-blueprint-crafting.qmd) |
+| 4 | `.wrangler` を直接読む | DO の状態をファイルレベルで調査 | [48](49-data-mining-wrangler.qmd) |
+| 5 | マルチインスタンス運用 | 本番/検証をポート・環境で分離 | [49](50-multi-instance.qmd) |
+| 6 | `.dev.vars` を極める | 環境切替・注入の裏側 | [50](51-dev-vars-mastery.qmd) |
+| 7 | ヘッドレス運用 | CLI / cron から OS を操作 | [51](52-headless-automation.qmd) |
+| 8 | デバッグ上級 | wrangler tail / workerd の眺め方 | [52](53-debugging-hacks.qmd) |
+| 9 | workerd / ランタイム素振り | 単体ランタイムの扱い | [53](54-workerd-runtime.qmd) |
+
+## 使い方
+
+1. 自分の目的に合う裏技を 1 つ選ぶ
+2. 前提条件を確認してから実践（安全に：`.wrangler` はバックアップ必須）
+3. 結果を [32](33-template-bug-report.qmd) 形式で記録・共有
+
+::: {.callout-warning title="裏技は自己責任で"}
+内部データの直接操作や設定の手動変更は、公式の前提を外れます。
+必ずバックアップ（[07](08-backup-restore.qmd)）を取り、
+壊れても [20](21-rollback-procedure.qmd) で戻せる状態で試してください。
+:::
+
+## よくある失敗
+
+| 症状 | 原因 | 対処 |
+|---|---|---|
+| 裏技でデータを壊す | バックアップなし | 必ず事前に退避 |
+| 公式にない挙動でハマる | バージョン差 | バージョン記録＋[30](31-compatibility-matrix.qmd) 参照 |
+| 再現しない | 環境差異 | ログ・状態を全部記録 |
+
+## 確認
+
+- [ ] 選んだ裏技の「前提条件」を満たしている
+- [ ] 事前バックアップがある
+- [ ] 元に戻す手順を把握している
+
+## 次に読む
+
+- まず解剖 → [46-internals-run-local](46-internals-run-local.qmd)
+- データを見る → [49-data-mining-wrangler](49-data-mining-wrangler.qmd)
+- 標準の運用に戻る → [01-quickstart](01-quickstart.qmd)

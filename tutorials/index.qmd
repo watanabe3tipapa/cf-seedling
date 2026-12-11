@@ -29,20 +29,19 @@ AI があなた専用の小さなアプリ（Gadget）を作り、サンドボ�
 
 | # | ページ | こんなときに |
 |---|---|---|
-| 1 | [macOS で動かす](01-macos.qmd) | まず手元で試したい |
-| 2 | [QNAP NAS で運用](02-qnap.qmd) | 常時稼働させたい（QNAP NAS を持っている人向け。持っていない場合は飛ばして 3 へ） |
-| 3 | [Gatekeeper 連携](03-gatekeeper.qmd) | 外部サービスと繋ぎたい |
-| 4 | [トラブルシューティング](04-troubleshoot.qmd) | 起動や接続でつまずいた |
-
+| 2 | [macOS で動かす](02-macos.qmd) | まず手元で試したい |
+| 3 | [QNAP NAS で運用](03-qnap.qmd) | 常時稼働させたい（QNAP NAS を持っている人向け。持っていない場合は飛ばして 4 へ） |
+| 4 | [Gatekeeper 連携](04-gatekeeper.qmd) | 外部サービスと繋ぎたい |
+| 5 | [トラブルシューティング](05-troubleshoot.qmd) | 起動や接続でつまずいた |
 ::: {.callout-note title="QNAP NAS は任意のステップです"}
-2 の QNAP NAS で運用は、常時稼働させたい人向けの任意ステップです。
-QNAP NAS を持っていない場合は飛ばして、3 の Gatekeeper 連携へ進んでください。
+3 の QNAP NAS で運用は、常時稼働させたい人向けの任意ステップです。
+QNAP NAS を持っていない場合は飛ばして、4 の Gatekeeper 連携へ進んでください。
 順番は「手元で試す →（任意）常時稼働 → 外部連携 → トラブル対処」と読んでください。
 :::
 
 ## 最初の一歩
 
-macOS で試す場合の最短ルートです。詳細は [macOS で動かす](01-macos.qmd) を参照してください。
+macOS で試す場合の最短ルートです。詳細は [macOS で動かす](02-macos.qmd) を参照してください。
 
 ```bash
 # 前提ツールの確認
@@ -66,7 +65,7 @@ pnpm run-local
 
 入門を読み終えたら、目的別の Gadget に進みます。
 
-- 起動・前提条件の詳細 → [Gadget 00：クイックスタート](../guides/00-quickstart.qmd)
-- macOS の権限・罠 → [Gadget 01：macOS セットアップ](../guides/01-macos-setup.qmd)
-- QNAP の永続化・常駐 → [Gadget 02：QNAP の基本](../guides/02-qnap-basics.qmd)
-- セキュリティと公開設定 → [Gadget 11：セキュリティ強化](../guides/11-security-hardening.qmd)
+- 起動・前提条件の詳細 → [Gadget 01：クイックスタート](../guides/01-quickstart.qmd)
+- macOS の権限・罠 → [Gadget 02：macOS セットアップ](../guides/02-macos-setup.qmd)
+- QNAP の永続化・常駐 → [Gadget 03：QNAP の基本](../guides/03-qnap-basics.qmd)
+- セキュリティと公開設定 → [Gadget 12：セキュリティ強化](../guides/12-security-hardening.qmd)

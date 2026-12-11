@@ -29,7 +29,7 @@ Cloudflare の主要なサービスを、**エッジ → Compute → データ /
 
 ## 次に読む
 
-- 用語とサービス一覧 → [Gadget 34：Cloudflare 概観](../guides/34-cloudflare-overview.qmd)
-- Workers の基本 → [Gadget 35：Workers の基本](../guides/35-workers-basics.qmd)
+- 用語とサービス一覧 → [Gadget 35：Cloudflare 概観](../guides/35-cloudflare-overview.qmd)
+- Workers の基本 → [Gadget 36：Workers の基本](../guides/36-workers-basics.qmd)
 - データサービスの選び方 → [データサービスの使い分け](06-data-services.qmd)
 - リクエストの順番 → [リクエストが届くまで](02-request-sequence.qmd)
