@@ -18,6 +18,19 @@ Cloudflare OS と Cloudflare プラットフォームを、自分のデバイス
 仕様は変化が速いため、実行前に必ず公式ドキュメントと上流リポジトリを確認してください。
 :::
 
+::: {.callout-tip title="Cloudflare OS と cf CLI 1.0 は別物です — どっちから始める？"}
+このサイトには、名前が似たものが 2 つ並んでいます。**両方やる必要はありません。**
+
+- **Cloudflare OS** を自分のデバイスで動かしたい → [Cloudflare OS 入門](tutorials/index.qmd) から。
+  対象は Cloudflare OS 本体で、cf CLI は使いません（Wrangler + `pnpm run-local` の別系統です）。
+- **Cloudflare プラットフォーム全体の CLI（cf 1.0）** を試したい → [CLI 入門](cli/index.qmd) から。
+  `cloudflare.config.ts` で Worker を作ってデプロイする入口です。
+- 全体像だけ先に眺めたい → [Cloudflare 図鑑](zukan/index.qmd)。
+
+Cloudflare OS 側に `cf migrate` を適用しないでください。詳細は
+[Gadget 55](guides/55-cf-cli-1.0.qmd) で整理しています。
+:::
+
 ## このサイトの使い方
 
 | 目的 | 読むページ |
@@ -42,7 +55,7 @@ Cloudflare OS を初めて触る方向けの、通しで読めるチュートリ
 |---|---|---|
 | 0 | [はじめに](tutorials/index.qmd) | Cloudflare OS とは何か、この入門の読み方 |
 | 1 | [macOS で動かす](tutorials/01-macos.qmd) | ローカル実行の最短手順と `pnpm run-local` の内部 |
-| 2 | [QNAP NAS で運用](tutorials/02-qnap.qmd) | 常時稼働させるための現実的な構成と制約 |
+| 2 | [QNAP NAS で運用](tutorials/02-qnap.qmd) | 常時稼働させるための現実的な構成と制約（QNAP NAS を持っている人だけ先に進む。持っていない場合は飛ばして 3 へ） |
 | 3 | [Gatekeeper 連携](tutorials/03-gatekeeper.qmd) | 外部サービス接続と承認・監査の考え方 |
 | 4 | [トラブルシューティング](tutorials/04-troubleshoot.qmd) | 起動・ポート・永続化のつまずき対処 |
 
@@ -259,6 +272,9 @@ Quarto（ウェブサイト型）で作られた静的サイトです。設計�
 - **Cloudflare OS 本体**: <https://github.com/cloudflare/cloudflare-os>
 - **cf CLI 1.0**: <https://developers.cloudflare.com/cf/>
 - **このリポジトリ**: <https://github.com/watanabe3tipapa/cf-seedling>
+- **okf-seedling とは別物です**: 名前の似た [okf-seedling](https://github.com/watanabe3tipapa/okf-seedling)
+  は OKF 準拠の知識バンドルを Quarto で作るテンプレートで、このサイトとは別のプロジェクトです。
+  どちらも Cloudflare, Inc. の公式プロジェクトではありません。
 
 ---
 

@@ -7,6 +7,11 @@ Cloudflare の主要なサービスを、**エッジ → Compute → データ /
 1 枚にまとめた図です。細かい製品名に入る前に、どこで何が起きるのかを
 把握するために使います。
 
+::: {.callout-tip title="この図はインタラクティブです"}
+下の図は静止画ではありません。ズーム、検索、テーマ切替、関係のトレースができます。
+操作しにくい場合は「別タブで大きく開く」から開いてください。
+:::
+
 ```{=html}
 <iframe src="diagrams/01-platform.html" title="Cloudflare プラットフォームの全体像" style="width:100%;height:820px;border:0;border-radius:12px;background:#0b1220;" loading="lazy"></iframe>
 ```

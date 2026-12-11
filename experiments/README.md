@@ -8,6 +8,22 @@ Quarto のレンダリング対象には含めていません。
 | `hello-worker/` | `cloudflare.config.ts` と Vite プラグインの最小構成 |
 | `carousel-navi/` | cf 1.0 + Vite で公開中の実践例。Wrangler からの移行記録も兼ねる |
 
+## 動作確認済み環境と CI
+
+2026-12-12 時点の確認環境です（個別の詳細は各プロジェクトの README を参照）。
+
+| 項目 | バージョン |
+|---|---|
+| OS | macOS（Apple silicon） |
+| Node.js | v26.13.1 |
+| pnpm | 10.33.2 |
+| cf | 1.0.0 |
+| Vite | 8.4.2 |
+
+GitHub Actions（`.github/workflows/experiments.yml`）で、`hello-worker` と `carousel-navi` の
+`pnpm install --frozen-lockfile` / `pnpm run check` / `pnpm run build` / `cf deploy --dry-run`
+を自動確認しています。`cf deploy` 本体は認証が必要なため CI では dry-run までを確認します。
+
 ## 方針
 
 - 実験は小さく始め、`cf deploy --dry-run` までで確認してからデプロイする

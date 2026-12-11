@@ -6,6 +6,11 @@ description: "cf init からローカル実行、ビルド、dry-run、公開、
 Worker を「作る → 試す → 検証する → 公開する → 戻す」という状態の移り変わりで
 整理した図です。正常系だけでなく、検証失敗と公開後の異常を同じ画面で確認できます。
 
+::: {.callout-tip title="この図はインタラクティブです"}
+下の図は静止画ではありません。ズーム、検索、テーマ切替、関係のトレースができます。
+操作しにくい場合は「別タブで大きく開く」から開いてください。
+:::
+
 ```{=html}
 <iframe src="diagrams/05-worker-lifecycle.html" title="Worker のデプロイと復帰" style="width:100%;height:760px;border:0;border-radius:12px;background:#0b1220;" loading="lazy"></iframe>
 ```

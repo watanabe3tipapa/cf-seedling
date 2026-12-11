@@ -7,6 +7,11 @@ Cloudflare OS を構成する部品と、外部サービスとの接続を 1 枚
 「Gadget はどこで動くのか」「Gatekeeper は何を中継するのか」を、文章に入る前に
 確認するために使います。
 
+::: {.callout-tip title="この図はインタラクティブです"}
+下の図は静止画ではありません。ズーム、検索、テーマ切替、関係のトレースができます。
+操作しにくい場合は「別タブで大きく開く」から開いてください。
+:::
+
 ```{=html}
 <iframe src="diagrams/03-cloudflare-os.html" title="Cloudflare OS の構成" style="width:100%;height:780px;border:0;border-radius:12px;background:#0b1220;" loading="lazy"></iframe>
 ```

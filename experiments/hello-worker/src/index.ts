@@ -1,7 +1,9 @@
-import { env } from "cloudflare:workers";
+interface Env {
+  WORLD: string;
+}
 
 export default {
-  fetch() {
+  fetch(_request: Request, env: Env): Response {
     return new Response(`Hello ${env.WORLD}!`);
   },
-} satisfies ExportedHandler;
+} satisfies ExportedHandler<Env>;

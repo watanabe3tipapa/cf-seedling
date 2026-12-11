@@ -6,6 +6,13 @@ description: "最小権限・ファイアウォール・不要機能の切り方
 「外部に晒しても大丈夫な状態」にするための最小権限・ファイアウォール・
 不要機能の切り方をまとめます。
 
+::: {.callout-warning title="リスク警告：外部公開の前に"}
+既定設定のままで Cloudflare OS を外部公開しないでください。
+管理者・サインアップ・認証方式は別々に確認し（下の「1. 管理者・サインアップ・認証方式を絞る」）、
+公開する場合は Access / VPN などの認証を挟む構成にしてください。
+設定の正しさは上流 `docs/public-server.md` と公式ドキュメントで再確認してください。
+:::
+
 ::: {.callout-note title="検証状態"}
 2026-12-10 時点の上流 `docs/public-server.md` / `docs/oauth-signin.md` と
 `packages/workshop-backend/src/auth/config.ts` を確認して更新しています。

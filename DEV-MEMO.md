@@ -624,6 +624,34 @@ Carousel Navi では、`assets.directory` を捨てて Vite の `public/` を使
 - 既存の workers.dev URL を維持するため、Worker 名は変えない
 - Cloudflare OS 本体は Wrangler + `pnpm run-local` のまま。`cf migrate` は適用しない
 
+## 外部査読への対応（2026-12-12）
+
+2026-12-10 付の査読レポート（`cf-seedling-review.md`、外部査読）への対応。
+すべてをそのまま実施するのではなく、項目ごとに判断した。
+
+| # | 指摘 | 判断と対応 |
+|---|---|---|
+| 1 | 対象バージョン・最終検証日の明示 | 対応済み（v0.2.0 で Gadget 58 本すべてに「検証状態」callout を付与）。今回は追加対応なし |
+| 2 | 読者対象と学習順序の分岐 | 対応。LP に「Cloudflare OS と cf CLI 1.0 は別物です」callout を追加し、両方やる必要がないことと、どちらから入るかを明記 |
+| 3 | Gadget 番号体系の不規則性 | 振り直さない。番号変更は全リンク・ファイル名の破壊を伴い、欠番（17/18 は意図的に除外）も含めて履歴の一部として扱う。学習順序はカテゴリと入口テーブルで示す |
+| 4 | 実践例の不足 | 今後の課題。今回は土台として `experiments/` の CI 検証を追加した。実践例の量産は別作業 |
+| 5 | QNAP NAS の配置 | 対応（順序は変えず）。LP と Cloudflare OS 入門に「QNAP NAS を持っている人向け。持っていない場合は飛ばして 3 へ」と明記 |
+| 6 | 「裏技シリーズ」のスコープ | 移動しない。個人の知識ベースとして基盤技術も含める方針を維持し、検証状態の明記で切り分ける |
+| 7 | `okf-seedling` とのブランド混同 | 対応。LP の「このサイトの裏側」に、okf-seedling は別プロジェクトであることと、どちらも公式ではないことを明記 |
+| 8 | セキュリティ関連 Gadget の責任範囲 | 対応。Gadget 03 / 11 / 41 にリスク警告 callout を追加（秘密情報、外部公開、Tunnel の公開範囲） |
+| 9 | 図鑑のインタラクティブ性の伝わりにくさ | 対応。図鑑の各図ページ（6 本）の iframe の前に「この図はインタラクティブです」注記を追加 |
+| 10 | 実験環境の検証可能性 | 対応。`.github/workflows/experiments.yml` を追加し、`hello-worker` / `carousel-navi` の `pnpm install --frozen-lockfile` / `check` / `build` / `cf deploy --dry-run` を自動確認。検証環境（OS / Node / pnpm / cf バージョン）を `experiments/README.md` と各 README に明記 |
+
+対応中に見つけた不具合（#10 関連）:
+
+- `experiments/hello-worker` の `pnpm run check`（`cf workers types` + `tsc --noEmit`）が失敗していた。
+  原因は `cloudflare:workers` の `env` を直接参照する `src/index.ts` の書き方が、生成型との循環参照を起こしていたこと
+  （cf 1.0.0 / TypeScript 7.0.2 と 5.9.3 の両方で再現を確認）。
+  handler の `env` 引数と明示的な `Env` 型に書き換えて修正し、`pnpm-workspace.yaml`（allowBuilds）と
+  `pnpm-lock.yaml` を追加して CI で凍結インストールできるようにした。
+
+査読レポート自体は修正作業の完了後に削除する（作業用ファイルであり、サイトの成果物ではない）。
+
 ## 公開前に直すこと（v0.2.0 以降）
 
 v0.1.0 は公開プレビューとして公開済み。以下は v0.2.0 以降で対応する。
@@ -693,3 +721,9 @@ v0.1.0 は公開プレビューとして公開済み。以下は v0.2.0 以降�
   - `cf build` / `cf deploy --dry-run` / `cf dev` / `cf deploy` を実行
   - 公開 URL は移行前と同じ: <https://cf-seedling-carousel-navi.watanabe3ti.workers.dev/>
   - `wrangler.jsonc` を削除し、`works/carousel-navi.qmd` を移行教材として更新
+- 2026-12-12: 外部査読レポートへの対応。
+  - LP に「Cloudflare OS と cf CLI 1.0 は別物です」の分岐注記と、okf-seedling との関係の明記を追加
+  - QNAP NAS は任意ステップであることを LP と Cloudflare OS 入門に明記
+  - Gadget 03 / 11 / 41 にリスク警告を追加。図鑑 6 本にインタラクティブ注記を追加
+  - `experiments/` 用 GitHub Actions（`experiments.yml`）を追加し、検証環境を README に明記
+  - `hello-worker` の `pnpm run check` 失敗（生成型との循環参照）を修正。番号の振り直しと裏技シリーズの移動はしない判断を記録
