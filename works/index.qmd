@@ -21,6 +21,9 @@ description: "Cloudflare に実際に置いて動かした小さなプロダク�
 | [D1 Memo](d1-memo.qmd) | D1 にメモを保存する CRUD アプリ。`bindings.d1()` の自動プロビジョンと KV との対比を確認 | cf 1.0 / Workers / D1 |
 | [プレビューと事前ビルド](previews.qmd) | `cf previews deploy` と `cf deploy --prebuilt` の実験記録。本番を置き換えない確認方法 | cf 1.0 / previews / prebuilt |
 | [応答時間ベンチマーク](benchmark.qmd) | 公開中4 Worker の応答時間を実測。往復・KV/D1・上流APIとキャッシュを分けて確認 | cf 1.0 / 計測スクリプト |
+| [DO Counter](do-counter.qmd) | Durable Objects の厳密カウンタ。KV Counter との対比で整合性を学ぶ | cf 1.1 / Durable Objects（sqlite） |
+| [R2 Files](r2-files.qmd) | R2 へのファイル保存。ローカル検証済み（本番はアカウントで R2 有効化が必要） | cf 1.1 / R2 |
+| [Queue Jobs](queue-jobs.qmd) | Queues の producer/consumer。結果を KV に書く非同期の型 | cf 1.1 / Queues / KV |
 | [Carousel Navi](carousel-navi.qmd) | 国立国会図書館「リサーチ・ナビ」を carousel でめぐるビューア。Wrangler から cf 1.0 への移行記録も兼ねる | cf 1.0 / Workers / Vite / Cache API / レファ協 API 2.0 |
 
 ## 実践例を読むときの約束

@@ -113,5 +113,6 @@ R2 へ上げる前に、キーの規則（日付パス）と保持期間を決�
 ## 次に読む
 
 - バックアップ運用 → [08-backup-restore](08-backup-restore.qmd)
+- 実践例 → [R2 Files](../works/r2-files.qmd)（ローカル検証済み）
 - S3 的な保存の代替 → [39-d1-database](39-d1-database.qmd)
 - キャッシュ的高速な保存 → [41-kv-and-cache](41-kv-and-cache.qmd)

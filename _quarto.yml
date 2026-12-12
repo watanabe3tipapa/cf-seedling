@@ -66,6 +66,7 @@ website:
           - cli/04-first-worker.qmd
           - cli/05-deploy.qmd
           - cli/06-ci-agents.qmd
+          - cli/07-previews-and-versions.qmd
       - section: "config.ts 特集"
         contents:
           - config/index.qmd
@@ -91,6 +92,9 @@ website:
           - works/d1-memo.qmd
           - works/previews.qmd
           - works/benchmark.qmd
+          - works/do-counter.qmd
+          - works/r2-files.qmd
+          - works/queue-jobs.qmd
           - works/carousel-navi.qmd
       - section: "基本セットアップ"
         contents:
@@ -150,6 +154,7 @@ website:
           - guides/42-tunnel-and-access.qmd
           - guides/43-dns-and-security.qmd
           - guides/44-vectorize-and-ai.qmd
+          - guides/61-queues.qmd
       - section: "cf CLI 1.0 リファレンス"
         contents:
           - guides/56-cf-cli-1.0.qmd

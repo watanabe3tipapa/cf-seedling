@@ -1,0 +1,130 @@
+---
+title: "Gadget 61：Queues で非同期に処理する"
+description: "Cloudflare Queues の producer/consumer、バッチとack、結果の置き場所までを実践例ベースで整理する"
+---
+
+::: {.callout-note title="検証状態"}
+最終確認日: 2026-12-12 / 対象: `cf` 1.1.0、Cloudflare Queues。
+[実践例：Queue Jobs](../works/queue-jobs.qmd) で producer/consumer・KV書き込み・ポーリング確認まで実機で検証しています。
+料金や上限の数値は変わりやすいため、実行前に公式ドキュメントとダッシュボードで確認してください。
+:::
+
+リクエストの応答を待たずに、処理を後ろへ回す仕組みが Queues です。
+このページでは、投入（producer）から処理（consumer）、結果の確認までを通します。
+
+## 目的
+
+- Queues の役割（何を・いつ処理させるか）を説明できる
+- producer と consumer を1つの Worker で書ける
+- 完了確認の置き場所（KVなど）と非同期の注意点を把握する
+
+## 前提条件
+
+- Workers の基礎（[36](36-workers-basics.qmd)）
+- KV の基礎（[41](41-kv-and-cache.qmd)）— 結果の置き場所に使う
+- 実働コード: [実践例：Queue Jobs](../works/queue-jobs.qmd)
+
+## 手順
+
+### 1. 設定に producer と consumer を宣言する
+
+```ts
+import { bindings, defineConfig, triggers } from "cf/config";
+import * as entrypoint from "./src/index.ts" with { type: "cf-worker" };
+
+export default defineConfig({
+  worker: {
+    name: "cf-seedling-queue-jobs",
+    compatibilityDate: "2026-12-09",
+    entrypoint,
+    triggers: [
+      triggers.queue({
+        name: "cf-seedling-queue-jobs",
+        maxBatchSize: 5,
+        maxBatchTimeout: 5,
+      }),
+    ],
+    env: {
+      JOBS: bindings.queue({ name: "cf-seedling-queue-jobs" }),
+      RESULTS: bindings.kv(),
+    },
+  },
+});
+```
+
+- `bindings.queue()` が producer（`env.JOBS.send()`）
+- `triggers.queue()` が consumer（同じ Worker の `queue` ハンドラ）
+- 初回デプロイ時に Queue と KV namespace は自動プロビジョンされます
+
+### 2. 投入する（fetch ハンドラ）
+
+```ts
+const id = crypto.randomUUID();
+await env.JOBS.send({ id, label });
+return jsonResponse({ id, status: "queued" }, 201);
+```
+
+応答は「受け付けた」だけを返し、処理完了は結果の置き場所で確認する形にします。
+
+### 3. 処理して結果を書く（queue ハンドラ）
+
+```ts
+async queue(batch: MessageBatch<JobMessage>, env: Env): Promise<void> {
+  for (const message of batch.messages) {
+    const { id, label } = message.body;
+    await env.RESULTS.put(`job:${id}`, JSON.stringify({
+      id, label, status: "done", processedAt: new Date().toISOString(),
+    }));
+    message.ack();
+  }
+}
+```
+
+型の注意点として、`satisfies ExportedHandler<Env, JobMessage>` のように
+キュー本体の型を指定しないと型チェックで失敗します（実践例で確認済み）。
+
+### 4. 結果を確認する
+
+`GET /api/jobs/<id>` は、処理前なら `pending`、完了後は KV の結果を返します。
+画面ではポーリングして `done` になるまで表示を更新します。
+
+## バッチと ack の考え方
+
+| 用語 | 意味 | 実務での扱い |
+|---|---|---|
+| バッチ | 複数メッセージをまとめて届ける | `maxBatchSize` / `maxBatchTimeout` で調整 |
+| ack | 「処理できた」の合図 | 処理後に必ず呼ぶ。呼ばないと再配信の対象になる |
+| リトライ | 失敗時の再-delivery | 例外を投げると再試行される（回数・間隔は設定次第） |
+| デッドレター | 何度も失敗した先 | 設定しておくと、失敗メッセージを後で調べられる |
+
+「バッチが埋まるまで待つ」分、完了確認は即時には見えません。
+画面で待つ場合は、pending の間も状態を表示する作りにします。
+
+## よくある失敗
+
+| 症状 | 原因 | 対処 |
+|---|---|---|
+| いつまでも pending | バッチ待機が長い / consumer 未設定 | `maxBatchTimeout` と trigger の有無を確認 |
+| 同じメッセージが二度来る | ack 忘れ・処理失敗 | 処理後に `ack()`、冪等な書き込みにする |
+| 型チェックでキュー本体が合わない | `ExportedHandler` の型引数不足 | `ExportedHandler<Env, JobMessage>` と指定する |
+| 完了したのに結果が古い | KV の結果整合（伝播待ち） | 数十秒の余裕を持ってポーリングする |
+| 投入先が見つからない | Queue 名の不一致 | producer と trigger の `name` を揃える |
+
+## 確認
+
+- [ ] 投入直後は `queued`、完了後は `done` の結果が返る
+- [ ] Consumer が KV に結果（id・label・processedAt）を書いている
+- [ ] バッチ待機と KV 伝播により、完了確認に時間がかかることを画面で表現している
+- [ ] ローカル（`cf dev`）でも pending → done の流れを確認した
+
+## 出典
+
+- Cloudflare Queues 公式ドキュメント: https://developers.cloudflare.com/queues/
+- 実践例: https://cf-seedling-queue-jobs.watanabe3ti.workers.dev/
+
+## 次に読む
+
+- 実践例の詳細 → [Queue Jobs](../works/queue-jobs.qmd)
+- 結果の置き場所 → [Gadget 41：KV とキャッシュ](41-kv-and-cache.qmd)
+- 保存先の使い分け → [Gadget 39：D1 データベース](39-d1-database.qmd)
+- デプロイの仕組み → [CLI 入門 7：プレビューとバージョン](../cli/07-previews-and-versions.qmd)
