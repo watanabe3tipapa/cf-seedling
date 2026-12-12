@@ -66,6 +66,26 @@ cd cloudflare-os && pnpm install --frozen-lockfile && pnpm run-local &
 - [ ] 復元後にワークスペース／Gadget が表示される
 - [ ] `.dev.vars` の連携が再び有効
 
+
+## 復元テストの記録
+
+バックアップは「取ったこと」より「戻せたこと」が価値です。
+復元テストをしたら、次の 3 点をメモに残します。
+
+| 記録項目 | 例 |
+|---|---|
+| 実施日と方法 | 2026-12-12、別フォルダに展開して起動確認 |
+| 中身の確認 | `tar tzf cfos-backup-2026-12-12.tgz` で `.wrangler` / `.dev.vars` を確認 |
+| 復元後に見たもの | ワークスペース表示 / Gadget 一覧 / ログイン可否 |
+
+展開テストは本番を壊さずにできます。
+
+```bash
+mkdir -p /tmp/cfos-restore-test
+tar xzf cfos-backup-2026-12-12.tgz -C /tmp/cfos-restore-test
+ls /tmp/cfos-restore-test/cloudflare-os/.wrangler
+```
+
 ## よくある失敗
 
 | 症状 | 原因 | 対処 |
@@ -80,6 +100,7 @@ cd cloudflare-os && pnpm install --frozen-lockfile && pnpm run-local &
 - [ ] 毎週/毎日、自動でバックアップが走っている
 - [ ] 検証（復元テスト）を四半期に1回以上実施している
 - [ ] 復元手順が YAML/スクリプト化されている
+- [ ] 復元テストの記録（実施日・中身確認・復元後に見たもの）が残っている
 
 ## 出典
 

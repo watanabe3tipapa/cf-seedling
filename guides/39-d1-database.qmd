@@ -34,7 +34,7 @@ Cloudflare のサーバーレス SQLite「D1」を、正しく使い分けるた
 | **D1** | リレーショナル・集計・トランザクションが必要なデータ |
 | **KV** | キャッシュ的な高速読み書き（最終的に整合） |
 | **R2** | 大きなバイナリ・画像などのオブジェクト |
-| **DO Storage** | オブジェクト単位の強整合状態（[36](37-durable-objects.qmd)） |
+| **DO Storage** | オブジェクト単位の強整合状態（[37](37-durable-objects.qmd)） |
 
 ## 手順
 
@@ -83,6 +83,16 @@ async fetch(request, env) {
 }
 ```
 
+
+## cf 1.0 での自動プロビジョン（実践例）
+
+`bindings.d1({ name: "cf-seedling-d1-memo" })` のように名前だけ指定すると、
+`cf deploy` 時にデータベースが自動作成されます（[実践例：D1 Memo](../works/d1-memo.qmd)）。
+ID を事前に作って貼る手順は不要です。
+
+小さい実験では、スキーマを初回リクエスト時の `CREATE TABLE IF NOT EXISTS` で用意し、
+本格運用で migration に寄せる、という段階的な進め方が現実的です。
+
 ## よくある失敗
 
 | 症状 | 原因 | 対処 |
@@ -97,6 +107,11 @@ async fetch(request, env) {
 - [ ] `create tasks-db` からローカル・本番で表が作れる
 - [ ] INSERT → SELECT が一貫して動く
 - [ ] マイグレーションをやり直しても冪等である
+- [ ] cf 1.0 では名前指定で自動プロビジョンできることを知っている
+
+D1 の強みは SQL で一覧・集計できることです。小さく始めて migration へ育てる過程でも、スキーマの変更履歴を残すことが本格運用への橋渡しになります。
+
+D1 を触るなら、まず CREATE TABLE から INSERT → SELECT までを通します。cf 1.0 の自動プロビジョン（[実践例：D1 Memo](../works/d1-memo.qmd)）で、手元でも同じ流れを確認できます。
 
 ## 出典
 

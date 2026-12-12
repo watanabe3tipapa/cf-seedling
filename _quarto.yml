@@ -90,6 +90,7 @@ website:
           - works/kv-counter.qmd
           - works/d1-memo.qmd
           - works/previews.qmd
+          - works/benchmark.qmd
           - works/carousel-navi.qmd
       - section: "基本セットアップ"
         contents:

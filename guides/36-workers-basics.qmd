@@ -53,12 +53,12 @@ export default {
 
 | バインディング | 用途 | 主要 Doc |
 |---|---|---|
-| `env.KV_NAMESPACE` | 高速読み書きキャッシュ | [40](41-kv-and-cache.qmd) |
-| `env.DB` | SQLite データベース | [38](39-d1-database.qmd) |
-| `env.R2` | オブジェクトストレージ | [39](40-r2-storage.qmd) |
-| `env.AI` | AI 推論（Workers AI） | [37](38-workers-ai.qmd) |
-| `env.VECTORIZE` | ベクトル検索 | [43](44-vectorize-and-ai.qmd) |
-| `env.CF_OBJECT` | 永続状態（DO） | [36](37-durable-objects.qmd) |
+| `env.KV_NAMESPACE` | 高速読み書きキャッシュ | [41](41-kv-and-cache.qmd) |
+| `env.DB` | SQLite データベース | [39](39-d1-database.qmd) |
+| `env.R2` | オブジェクトストレージ | [40](40-r2-storage.qmd) |
+| `env.AI` | AI 推論（Workers AI） | [38](38-workers-ai.qmd) |
+| `env.VECTORIZE` | ベクトル検索 | [44](44-vectorize-and-ai.qmd) |
+| `env.CF_OBJECT` | 永続状態（DO） | [37](37-durable-objects.qmd) |
 
 `wrangler.toml` で宣言:
 
@@ -80,6 +80,26 @@ npx wrangler deploy   # 本番公開
 npx wrangler tail     # 本番ログを見る
 ```
 
+
+## cf 1.0 での最小確認（このサイトの実践例）
+
+手順 1 の `wrangler` での流れと並行して、cf 1.0 では
+`cloudflare.config.ts` と Vite プラグインで同じことが確認できます。
+最小の実物は [実践例：最小の cf Worker](../works/hello-worker.qmd) にあります。
+
+```bash
+cd experiments/hello-worker
+pnpm install
+pnpm run check      # 型チェック（生成型の確認を含む）
+pnpm run build      # cf build
+pnpm exec cf deploy --dry-run
+pnpm run deploy     # cf deploy
+```
+
+概念（Isolate・バインディング・イベント駆動）はどの CLI でも同じです。
+CLI が `wrangler` から `cf` に変わるときは、まずこの最小構成で
+「ビルド → dry-run → デプロイ」が通るかを確認するのが安全です。
+
 ## よくある失敗
 
 | 症状 | 原因 | 対処 |
@@ -94,6 +114,7 @@ npx wrangler tail     # 本番ログを見る
 - [ ] `hello-world` がデプロイされて URL にアクセスできる
 - [ ] 1 つのバインディングを `wrangler dev` で使える
 - [ ] `wrangler tail` で本番ログが見える
+- [ ] cf 1.0 の最小構成（hello-worker）でも check/build/dry-run が通る
 
 ## 出典
 

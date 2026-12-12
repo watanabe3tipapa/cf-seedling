@@ -18,7 +18,7 @@ description: "Durable Objects のローカル状態をファイルレベルで�
 
 ## 前提条件
 
-- バックアップ（[07](08-backup-restore.qmd)）の実施を忘れない
+- バックアップ（[08](08-backup-restore.qmd)）の実施を忘れない
 - ファイル操作に慣れていること
 
 ## `.wrangler` の構造
@@ -61,6 +61,22 @@ sqlite3 .wrangler/state/v3/<do-id>/sqlite.db "SELECT * FROM <table> LIMIT 20;"
 tar czf wrangler-state.tgz .wrangler/state
 ```
 
+
+## 調査結果の残し方
+
+直接読んで分かったことは、メモに残します。
+
+```text
+調査メモ（例）
+- 対象: .wrangler/state/v3/<do-id>/sqlite.db
+- 方法: run-local 停止後、sqlite3 で .tables / SELECT LIMIT 20
+- 結果: テーブルは存在。行数は想定通り。ロックは停止後に解消
+- 次回: バックアップを取ってから復元テスト（[08](08-backup-restore.qmd)）
+```
+
+「何を・どう見て・何が分かったか」が残ると、次に同じ調査をするときに
+最初から探索し直さずに済みます。書き込みは行わず、編集は最後の手段に留めます。
+
 ## よくある失敗
 
 | 症状 | 原因 | 対処 |
@@ -79,7 +95,14 @@ tar czf wrangler-state.tgz .wrangler/state
 
 - [ ] `sqlite3` で中身を読める（読み取り専用）
 - [ ] バックアップ tarball を取れる
-- [ ] 復元手順（[20](21-rollback-procedure.qmd)）とつながっている
+- [ ] 復元手順（[21](21-rollback-procedure.qmd)）とつながっている
+- [ ] 調査結果（対象・方法・結果）をメモに残した
+
+`.wrangler` を直接読む調査は強力ですが、書き込みは最後の手段です。読み取り専用で覗き、結果をメモに残すことで、調査が復旧の近道になります。
+
+`.wrangler` を覗くときは、まず止めてから読み取り専用で開きます。調査のメモを残しておくことで、次に同じ症状が出たときの近道になります。
+
+SQLite を開くときは `-readonly` オプションを付けます。調査で状態を書き換えてしまう事故を、コマンドの段階で防ぎます。
 
 ## 出典
 

@@ -67,6 +67,24 @@ ps aux | grep -E "wrangler|workerd" | grep -v grep
 | 生成 config を確認 | 起動後に `wrangler.dev.jsonc` を `cat` |
 | AI を使う | `--use-workers-ai-binding`（→ 要 `wrangler login`） |
 
+
+## 起動まわりの観察メモ
+
+うまく動かないときは、生成物から順に確認します。
+
+```bash
+# 1) 生成 config が在るか / 中身は何か
+cat packages/workshop-backend/wrangler.dev.jsonc
+# 2) プロセスが起きているか
+ps aux | grep -E "wrangler|workerd" | grep -v grep
+# 3) ポートが開いているか
+lsof -i :8787
+```
+
+「設定ファイルを手で直しても効かない」場合は、
+起動のたびに再生成される `wrangler.dev.jsonc` を編集していることが多いです。
+直す場所は生成物ではなく、その元になるスクリプトや環境変数です。
+
 ## よくある失敗
 
 | 症状 | 原因 | 対処 |
@@ -80,6 +98,7 @@ ps aux | grep -E "wrangler|workerd" | grep -v grep
 - [ ] `wrangler.dev.jsonc` の生成を確認できる
 - [ ] どの Worker がどのポートで動いているか把握できる
 - [ ] 1 つの応用（ポート変更など）を実際に実行できる
+- [ ] 生成 config を直すのではなく元（環境変数・スクリプト）を直す場所が分かる
 
 ## 出典
 

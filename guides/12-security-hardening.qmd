@@ -99,7 +99,7 @@ HTTPS は通信を暗号化するだけで、誰がアクセスできるかは�
 ### 4. 監査ログと通知
 
 - アクセスログを保存（[06-logs-cheatsheet](06-logs-cheatsheet.qmd)）
-- 異常検知をログに残す（[05](06-logs-cheatsheet.qmd)）
+- 異常検知をログに残す（[06](06-logs-cheatsheet.qmd)）
 
 ::: {.callout-warning title="外部公開の最低条件"}
 OAuth を外部公開するなら **HTTPS 必須**です。

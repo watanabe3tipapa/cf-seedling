@@ -26,34 +26,46 @@ description: "ギーク向け。Cloudflare OS をもっと使い倒す裏技を�
 
 | # | 裏技 | 概要 | 詳しく |
 |---|---|---|---|
-| 1 | `run-local` を解剖する | 内部で何が起きるか把握して、挙動を操る | [45](46-internals-run-local.qmd) |
-| 2 | 自作 Gatekeeper を生やす | 外部サービスを自分でドライバ化 | [46](47-custom-gatekeeper.qmd) |
-| 3 | Blueprint を自作・配布 | 自分の Gadget を再利用テンプレ化 | [47](48-blueprint-crafting.qmd) |
-| 4 | `.wrangler` を直接読む | DO の状態をファイルレベルで調査 | [48](49-data-mining-wrangler.qmd) |
-| 5 | マルチインスタンス運用 | 本番/検証をポート・環境で分離 | [49](50-multi-instance.qmd) |
-| 6 | `.dev.vars` を極める | 環境切替・注入の裏側 | [50](51-dev-vars-mastery.qmd) |
-| 7 | ヘッドレス運用 | CLI / cron から OS を操作 | [51](52-headless-automation.qmd) |
-| 8 | デバッグ上級 | wrangler tail / workerd の眺め方 | [52](53-debugging-hacks.qmd) |
-| 9 | workerd / ランタイム素振り | 単体ランタイムの扱い | [53](54-workerd-runtime.qmd) |
+| 1 | `run-local` を解剖する | 内部で何が起きるか把握して、挙動を操る | [46](46-internals-run-local.qmd) |
+| 2 | 自作 Gatekeeper を生やす | 外部サービスを自分でドライバ化 | [47](47-custom-gatekeeper.qmd) |
+| 3 | Blueprint を自作・配布 | 自分の Gadget を再利用テンプレ化 | [48](48-blueprint-crafting.qmd) |
+| 4 | `.wrangler` を直接読む | DO の状態をファイルレベルで調査 | [49](49-data-mining-wrangler.qmd) |
+| 5 | マルチインスタンス運用 | 本番/検証をポート・環境で分離 | [50](50-multi-instance.qmd) |
+| 6 | `.dev.vars` を極める | 環境切替・注入の裏側 | [51](51-dev-vars-mastery.qmd) |
+| 7 | ヘッドレス運用 | CLI / cron から OS を操作 | [52](52-headless-automation.qmd) |
+| 8 | デバッグ上級 | wrangler tail / workerd の眺め方 | [53](53-debugging-hacks.qmd) |
+| 9 | workerd / ランタイム素振り | 単体ランタイムの扱い | [54](54-workerd-runtime.qmd) |
 
 ## 使い方
 
 1. 自分の目的に合う裏技を 1 つ選ぶ
 2. 前提条件を確認してから実践（安全に：`.wrangler` はバックアップ必須）
-3. 結果を [32](33-template-bug-report.qmd) 形式で記録・共有
+3. 結果を [33](33-template-bug-report.qmd) 形式で記録・共有
 
 ::: {.callout-warning title="裏技は自己責任で"}
 内部データの直接操作や設定の手動変更は、公式の前提を外れます。
-必ずバックアップ（[07](08-backup-restore.qmd)）を取り、
-壊れても [20](21-rollback-procedure.qmd) で戻せる状態で試してください。
+必ずバックアップ（[08](08-backup-restore.qmd)）を取り、
+壊れても [21](21-rollback-procedure.qmd) で戻せる状態で試してください。
 :::
+
+
+## 裏技の試し方（安全な段取り）
+
+裏技は「壊しても戻せる」状態で試すのが前提です。
+
+1. 対象の Gadget を選び、前提条件（バージョン・バックアップ）を確認する
+1. `.wrangler` のバックアップを取り、戻し手順（[21](21-rollback-procedure.qmd)）を手元に置く
+1. 試した結果（うまくいった／壊れた）を [33](33-template-bug-report.qmd) の型で記録する
+
+「公式の前提を外れる操作」は、成功しても再現性が保証されません。
+記録が無い裏技は、次に同じことを試す人の参考にならないため、結果の記録までを一手順に含めます。
 
 ## よくある失敗
 
 | 症状 | 原因 | 対処 |
 |---|---|---|
 | 裏技でデータを壊す | バックアップなし | 必ず事前に退避 |
-| 公式にない挙動でハマる | バージョン差 | バージョン記録＋[30](31-compatibility-matrix.qmd) 参照 |
+| 公式にない挙動でハマる | バージョン差 | バージョン記録＋[31](31-compatibility-matrix.qmd) 参照 |
 | 再現しない | 環境差異 | ログ・状態を全部記録 |
 
 ## 確認
@@ -61,6 +73,13 @@ description: "ギーク向け。Cloudflare OS をもっと使い倒す裏技を�
 - [ ] 選んだ裏技の「前提条件」を満たしている
 - [ ] 事前バックアップがある
 - [ ] 元に戻す手順を把握している
+- [ ] 結果を記録し、次に試す人が再現できる状態にした
+
+裏技は「壊しても戻せる」状態で試し、結果を記録して初めて価値になります。バックアップと戻し手順を前提に、再現できる形で残すことがこのカタログの使い方です。
+
+裏技を試す前に、バックアップと戻し手順を用意します。この前提が揃えば、実験は安全に楽しめ、結果も記録として残せます。
+
+裏技を試したら、成功・失敗にかかわらず結果を記録します。失敗の記録こそ、次に同じ裏技を試す人の近道になります。
 
 ## 出典
 

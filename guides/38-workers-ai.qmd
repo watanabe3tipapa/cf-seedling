@@ -58,7 +58,7 @@ async fetch(request, env) {
 ### 3. Embedding → Vectorize で検索（RAG の骨格）
 
 1. ドキュメントを Embedding モデルでベクトル化
-2. Vectorize に保存（[43](44-vectorize-and-ai.qmd)）
+2. Vectorize に保存（[44](44-vectorize-and-ai.qmd)）
 3. 質問もベクトル化し類似検索 → 結果をプロンプトに埋め込む
 
 ```js
@@ -68,12 +68,22 @@ const embeddings = await env.AI.run("@cf/baai/bge-large-en-v1.5", {
 const matches = await env.VECTORIZE.query(embeddings.data[0], { topK: 5 });
 ```
 
+
+## cf 1.0 での最小確認（実践例）
+
+`cloudflare.config.ts` では `bindings.ai()` で同じ AI バインディングを用意できます。
+Carousel Navi の要約機能では、[実践例：Carousel Navi](../works/carousel-navi.qmd) で
+Workers AI を実際に組み込み、モデルが使えない場合は要約なしで返すフォールバックも確認しています。
+
+モデル名は時期で変わるため、使う前に公式のモデル一覧で現行名を確認します。
+「動かない」時は、バインディングの有無より先にモデル名の有効性から疑うのが近道です。
+
 ## よくある失敗
 
 | 症状 | 原因 | 対処 |
 |---|---|---|
 | 画像/テキストモデルが不明 | モデル名の把握漏れ | ダッシュボードのモデル一覧を確認 |
-| 無料分を超えて課金 | 使用量確認不足 | [25](26-quotas-and-spend-control.qmd) の月次チェックへ |
+| 無料分を超えて課金 | 使用量確認不足 | [26](26-quotas-and-spend-control.qmd) の月次チェックへ |
 | embedding 形状が合わない | モデルと vector 次元の不一致 | Vectorize 宣言の次元をモデルに合わせる |
 | run-local で AI が動かない | binding 未指定 | `--use-workers-ai-binding` と login を確認 |
 
@@ -82,6 +92,7 @@ const matches = await env.VECTORIZE.query(embeddings.data[0], { topK: 5 });
 - [ ] テキスト生成 1 回・画像生成 1 回が動く
 - [ ] Embedding の出力を Vectorize へ保存できる
 - [ ] 料金ダッシュボードの確認場所を知っている
+- [ ] モデル名を公式一覧で最新確認してから使っている
 
 ## 出典
 
