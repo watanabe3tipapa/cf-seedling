@@ -15,6 +15,8 @@ export default defineConfig({
     },
     env: {
       ASSETS: bindings.assets(),
+      FAVORITES: bindings.kv(),
+      AI: bindings.ai(),
       CRD_API_ORIGIN: bindings.text("https://crd.ndl.go.jp"),
       NDL_LIB_ID: bindings.text("1110001"),
     },

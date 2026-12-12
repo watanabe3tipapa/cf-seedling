@@ -4,7 +4,7 @@ description: "Cloudflare に実際に置いて動かした小さなプロダク�
 ---
 
 ::: {.callout-note title="検証状態"}
-最終確認日: 2026-12-12 / 対象: `cf` 1.0.0、Cloudflare Vite plugin 2.0、Vite 8.4.2。
+最終確認日: 2026-12-12 / 対象: `cf` 1.1.0、Cloudflare Vite plugin 2.0、Vite 8.4.2。
 このセクションのツールは実際に Cloudflare へデプロイし、公開 URL で動作確認しています。
 :::
 

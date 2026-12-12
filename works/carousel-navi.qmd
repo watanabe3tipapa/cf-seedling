@@ -4,9 +4,10 @@ description: "Wrangler で公開していた Workers アプリを、cf 1.0 の c
 ---
 
 ::: {.callout-note title="検証状態"}
-最終確認日: 2026-12-10 / 対象: `cf` 1.0.0、`@cloudflare/vite-plugin` 2.0.1、Vite 8.4.2、
+最終確認日: 2026-12-12 / 対象: `cf` 1.1.0（移行当初は 1.0.0）、`@cloudflare/vite-plugin` 2.0 系、Vite 8.4.2、
 レファレンス協同データベース API 2.0。`cf dev` / `cf build` / `cf deploy --dry-run` /
 `cf deploy` を実機で実行し、公開 URL と API の応答を確認済みです。
+2026-12-12 に KV お気に入り同期・検索履歴チップ・Workers AI 要約を追加しました（下記）。
 UI のすべての操作を網羅テストしたものではありません。
 :::
 
@@ -94,6 +95,8 @@ export default defineConfig({
     },
     env: {
       ASSETS: bindings.assets(),
+      FAVORITES: bindings.kv(),
+      AI: bindings.ai(),
       CRD_API_ORIGIN: bindings.text("https://crd.ndl.go.jp"),
       NDL_LIB_ID: bindings.text("1110001"),
     },
@@ -281,7 +284,10 @@ pnpm run deploy         # cf deploy
 | `/api/search?q=地図&type=manual` | 411 件中 2 件を取得 |
 | `/api/search?q=文庫&type=collection` | 127 件中 2 件を取得 |
 | 同じ検索の 2 回目 | `cached: true` |
-| デプロイ | 成功（Version ID `f3c05d55-b7ba-468e-927b-23cc8a2f58a9`） |
+| デプロイ | 成功（最新 Version ID `7d5ad0e4-aeb7-448d-8a34-107ce29c0248`、cf 1.1.0） |
+| お気に入り KV 同期 `PUT/GET/DELETE /api/favorites` | 本番で往復を確認（namespace は自動プロビジョン） |
+| Workers AI 要約 `POST /api/summarize` | 本番で要約を取得（`@cf/meta/llama-3.2-3b-instruct`）。モデルが使えない場合は要約なしで返すフォールバック |
+| 検索履歴チップ | 画面で「最近:」チップの表示を確認 |
 
 ## wrangler.jsonc を削除した理由
 
@@ -292,11 +298,23 @@ pnpm run deploy         # cf deploy
 - Cloudflare OS 側は Wrangler のままなので、混同しない
 - このアプリでは cf 1.0 を唯一の設定とする
 
+## 機能追加（2026-12-12）
+
+- **お気に入り KV 同期**: クライアントごとに生成した ID をキーに、KV へ同期します（端末をまたいで使えます。アカウントは作りません）。`PUT/GET/DELETE /api/favorites?client=...`
+- **検索履歴チップ**: 最近の検索（最大12件を端末に保存）をチップで表示し、クリックで再検索できます
+- **Workers AI 要約**: カードの「やさしく要約」で概要を言い換えます。`POST /api/summarize`（モデルは無料枠で使える `@cf/meta/llama-3.2-3b-instruct`。8B モデルはこのアカウントでは使えなかったため 3B を採用し、使えない場合は要約なしで返します）
+
+::: {.callout-note title="ローカル開発での注意"}
+AI バインディングはローカルではリモート実行が必要で、トークンなしの非対話環境では
+「Binding AI needs to be run remotely」となり、要約はフォールバックになります。
+KV のシミュレーションはローカルでそのまま動きます。
+:::
+
 ## これから
 
-- KV / D1 にお気に入りを保存する（端末をまたぐ）
-- 検索履歴から「関連する起点」を提案する
-- Workers AI で概要をやさしく言い換える
+- お気に入りの認証付きアカウント同期（現状はクライアント ID 単位）
+- 要約結果のキャッシュ（KV / Cache API）
+- 履歴以外からの「関連する起点」の提案
 - プレビューと事前ビルドは [実践例：プレビューと事前ビルド](previews.qmd) で実験済み
 
 ## 次に読む

@@ -1,6 +1,9 @@
 const API = "/api/search";
 const FAV_KEY = "carousel-navi:favorites:v1";
 const HISTORY_KEY = "carousel-navi:history:v1";
+const CLIENT_KEY = "carousel-navi:client:v1";
+const FAVORITES_API = "/api/favorites";
+const SUMMARIZE_API = "/api/summarize";
 const DEFAULT_QUERY = "地図";
 const DEFAULT_TYPE = "manual";
 
@@ -16,6 +19,7 @@ const favoritesEmpty = document.getElementById("favorites-empty");
 const clearFavoritesBtn = document.getElementById("clear-favorites");
 const cardTemplate = document.getElementById("card-template");
 const typeRadios = [...document.querySelectorAll('input[name="type"]')];
+const historyChipsEl = document.getElementById("history-chips");
 
 let currentResults = [];
 const favorites = loadFavorites();
@@ -25,6 +29,8 @@ init();
 function init() {
   bindEvents();
   renderFavorites();
+  renderHistory();
+  pullFavorites();
   const params = new URLSearchParams(location.search);
   const query = (params.get("q") || DEFAULT_QUERY).trim();
   const type = params.get("type") === "collection" ? "collection" : DEFAULT_TYPE;
@@ -159,6 +165,14 @@ function renderCard(item) {
   setFavState(favBtn, isFav);
   favBtn.addEventListener("click", () => toggleFavorite(item, favBtn));
 
+  const aiBtn = node.querySelector(".ai-btn");
+  const aiEl = node.querySelector(".card-ai");
+  if (aiBtn && aiEl && item.summary) {
+    aiBtn.addEventListener("click", () => summarize(item, aiBtn, aiEl));
+  } else if (aiBtn) {
+    aiBtn.disabled = true;
+  }
+
   return node;
 }
 
@@ -249,6 +263,127 @@ function saveFavorites() {
   } catch {
     // Storage may be unavailable (private mode); favourites then stay in memory.
   }
+  scheduleSync();
+}
+
+function clientId() {
+  try {
+    let id = localStorage.getItem(CLIENT_KEY);
+    if (!id) {
+      id = typeof crypto !== "undefined" && crypto.randomUUID
+        ? crypto.randomUUID()
+        : `c-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 12)}`;
+      localStorage.setItem(CLIENT_KEY, id);
+    }
+    return id;
+  } catch {
+    return "c-anonymous-0000";
+  }
+}
+
+let syncTimer = null;
+function scheduleSync() {
+  clearTimeout(syncTimer);
+  syncTimer = setTimeout(syncFavoritesNow, 600);
+}
+
+async function syncFavoritesNow() {
+  try {
+    await fetch(`${FAVORITES_API}?client=${encodeURIComponent(clientId())}`, {
+      method: "PUT",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ favorites }),
+    });
+  } catch {
+    // Offline or server error: local copy remains the source of truth on this device.
+  }
+}
+
+async function pullFavorites() {
+  try {
+    const response = await fetch(`${FAVORITES_API}?client=${encodeURIComponent(clientId())}`);
+    if (!response.ok) return;
+    const payload = await response.json();
+    const remote = Array.isArray(payload.favorites) ? payload.favorites : [];
+    let changed = false;
+    for (const fav of remote) {
+      if (fav && fav.id && !favorites.some((item) => item.id === fav.id)) {
+        favorites.push(fav);
+        changed = true;
+      }
+    }
+    if (changed) {
+      try {
+        localStorage.setItem(FAV_KEY, JSON.stringify(favorites.slice(0, 100)));
+      } catch { /* ignore */ }
+      renderFavorites();
+      refreshCardFavStates();
+    }
+  } catch {
+    // Local favourites remain available offline.
+  }
+}
+
+function loadHistory() {
+  try {
+    const raw = localStorage.getItem(HISTORY_KEY);
+    const parsed = raw ? JSON.parse(raw) : [];
+    return Array.isArray(parsed) ? parsed : [];
+  } catch {
+    return [];
+  }
+}
+
+function renderHistory() {
+  if (!historyChipsEl) return;
+  const history = loadHistory();
+  historyChipsEl.replaceChildren();
+  historyChipsEl.hidden = history.length === 0;
+  if (history.length === 0) return;
+  const label = document.createElement("span");
+  label.className = "chips-label";
+  label.textContent = "最近:";
+  historyChipsEl.appendChild(label);
+  for (const entry of history.slice(0, 6)) {
+    const chip = document.createElement("button");
+    chip.type = "button";
+    chip.className = "chip";
+    chip.textContent = entry.query;
+    chip.addEventListener("click", () => {
+      input.value = entry.query;
+      setType(entry.type === "collection" ? "collection" : "manual");
+      search(entry.query, entry.type === "collection" ? "collection" : "manual");
+    });
+    historyChipsEl.appendChild(chip);
+  }
+}
+
+async function summarize(item, button, aiEl) {
+  button.disabled = true;
+  button.textContent = "要約中…";
+  try {
+    const response = await fetch(SUMMARIZE_API, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ text: item.summary }),
+    });
+    const payload = await response.json();
+    if (payload.summary) {
+      aiEl.textContent = `要約: ${payload.summary}`;
+      aiEl.hidden = false;
+      button.textContent = "要約済み";
+    } else {
+      aiEl.textContent = payload.note || "AI要約は使えませんでした。";
+      aiEl.hidden = false;
+      button.textContent = "やさしく要約";
+      button.disabled = false;
+    }
+  } catch {
+    aiEl.textContent = "要約の取得に失敗しました。";
+    aiEl.hidden = false;
+    button.textContent = "やさしく要約";
+    button.disabled = false;
+  }
 }
 
 function remember(query, type) {
@@ -262,6 +397,7 @@ function remember(query, type) {
   } catch {
     // Ignore storage errors.
   }
+  renderHistory();
 }
 
 function updateUrl(query, type) {

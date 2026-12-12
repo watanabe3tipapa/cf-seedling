@@ -62,7 +62,7 @@ pnpm check
 | OS | macOS（Apple silicon） |
 | Node.js | v26.13.1 |
 | pnpm | 10.33.2 |
-| cf | 1.0.0（`package.json` の `^1.0.0`、lockfile で固定） |
+| cf | 1.1.0（`package.json` の `^1.1.0`、lockfile で固定） |
 | Vite | 8.4.2 |
 | `@cloudflare/vite-plugin` | 2.0.1 系 |
 | TypeScript | 7.0.2 |

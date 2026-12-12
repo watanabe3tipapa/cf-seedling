@@ -2,6 +2,8 @@ import { XMLParser } from "fast-xml-parser";
 
 interface Env {
   ASSETS: Fetcher;
+  FAVORITES: KVNamespace;
+  AI: Ai;
   CRD_API_ORIGIN: string;
   NDL_LIB_ID: string;
 }
@@ -10,6 +12,10 @@ const CACHE_TTL_SECONDS = 60 * 60;
 const DEFAULT_LIMIT = 20;
 const MAX_LIMIT = 50;
 const SUMMARY_LIMIT = 360;
+const MAX_FAVORITES = 100;
+const SUMMARY_INPUT_LIMIT = 2000;
+const AI_MODEL = "@cf/meta/llama-3.2-3b-instruct";
+const CLIENT_ID_PATTERN = /^[A-Za-z0-9_-]{8,64}$/;
 
 type ResultType = "manual" | "collection";
 
@@ -48,6 +54,14 @@ export default {
 
     if (url.pathname === "/api/search") {
       return handleSearch(request, env, ctx);
+    }
+
+    if (url.pathname === "/api/favorites") {
+      return handleFavorites(request, env);
+    }
+
+    if (url.pathname === "/api/summarize") {
+      return handleSummarize(request, env);
     }
 
     if (url.pathname === "/api/health") {
@@ -129,6 +143,124 @@ async function handleSearch(request: Request, env: Env, ctx: ExecutionContext): 
     ctx.waitUntil(cache.put(cacheKey, body.clone()));
   }
   return body;
+}
+
+interface StoredFavorite {
+  id: string;
+  title: string;
+  url: string;
+  type: ResultType;
+}
+
+function favoritesKey(clientId: string): string {
+  return `fav:${clientId}`;
+}
+
+function parseClientId(request: Request): string | null {
+  const clientId = new URL(request.url).searchParams.get("client") ?? "";
+  return CLIENT_ID_PATTERN.test(clientId) ? clientId : null;
+}
+
+function sanitizeFavorites(value: unknown): StoredFavorite[] | null {
+  if (!Array.isArray(value)) return null;
+  const out: StoredFavorite[] = [];
+  for (const item of value.slice(0, MAX_FAVORITES)) {
+    if (!item || typeof item !== "object") return null;
+    const rec = item as Record<string, unknown>;
+    const id = typeof rec.id === "string" ? rec.id.trim().slice(0, 128) : "";
+    const title = typeof rec.title === "string" ? rec.title.trim().slice(0, 300) : "";
+    const url = typeof rec.url === "string" ? rec.url.trim().slice(0, 1000) : "";
+    const type: ResultType = rec.type === "collection" ? "collection" : "manual";
+    if (!id) return null;
+    out.push({ id, title, url, type });
+  }
+  return out;
+}
+
+async function handleFavorites(request: Request, env: Env): Promise<Response> {
+  if (request.method === "OPTIONS") {
+    return new Response(null, { status: 204, headers: corsHeaders() });
+  }
+
+  const clientId = parseClientId(request);
+  if (!clientId) {
+    return json({ ok: false, error: "client が不正です。" }, 400);
+  }
+  const key = favoritesKey(clientId);
+
+  if (request.method === "GET") {
+    const raw = await env.FAVORITES.get(key);
+    let favorites: StoredFavorite[] = [];
+    if (raw) {
+      try {
+        const parsed: unknown = JSON.parse(raw);
+        favorites = sanitizeFavorites(parsed) ?? [];
+      } catch {
+        favorites = [];
+      }
+    }
+    return json({ ok: true, favorites });
+  }
+
+  if (request.method === "PUT") {
+    let body: unknown;
+    try {
+      body = await request.json();
+    } catch {
+      return json({ ok: false, error: "JSON を送ってください。" }, 400);
+    }
+    const favorites = sanitizeFavorites((body as { favorites?: unknown })?.favorites);
+    if (!favorites) {
+      return json({ ok: false, error: "favorites の形式が不正です。" }, 400);
+    }
+    await env.FAVORITES.put(key, JSON.stringify(favorites));
+    return json({ ok: true, count: favorites.length });
+  }
+
+  if (request.method === "DELETE") {
+    await env.FAVORITES.delete(key);
+    return json({ ok: true });
+  }
+
+  return json({ ok: false, error: "未対応のメソッドです。" }, 405);
+}
+
+async function handleSummarize(request: Request, env: Env): Promise<Response> {
+  if (request.method === "OPTIONS") {
+    return new Response(null, { status: 204, headers: corsHeaders() });
+  }
+  if (request.method !== "POST") {
+    return json({ ok: false, error: "POST のみ対応しています。" }, 405);
+  }
+
+  let text = "";
+  try {
+    const body = (await request.json()) as { text?: unknown };
+    text = typeof body.text === "string" ? body.text.trim().slice(0, SUMMARY_INPUT_LIMIT) : "";
+  } catch {
+    return json({ ok: false, error: "JSON を送ってください。" }, 400);
+  }
+  if (!text) {
+    return json({ ok: false, error: "要約するテキストを送ってください。" }, 400);
+  }
+
+  try {
+    const result = (await env.AI.run(AI_MODEL, {
+      messages: [
+        {
+          role: "system",
+          content: "あなたは日本語の要約者です。渡された文章を、専門用語を避けて2文以内でやさしく言い換えてください。要約だけを返してください。",
+        },
+        { role: "user", content: text },
+      ],
+    })) as { response?: unknown };
+    const summary = typeof result.response === "string" ? result.response.trim() : "";
+    if (!summary) throw new Error("empty ai response");
+    return json({ ok: true, summary, model: AI_MODEL });
+  } catch (error) {
+    console.error("ai summarize failed", error);
+    return json({ ok: true, summary: null, note: "AI要約は現在利用できません。" });
+  }
 }
 
 function parseType(value: string | null): ResultType {
@@ -245,7 +377,7 @@ function getCache(): Cache | null {
 function corsHeaders(): HeadersInit {
   return {
     "Access-Control-Allow-Origin": "*",
-    "Access-Control-Allow-Methods": "GET, OPTIONS",
+    "Access-Control-Allow-Methods": "GET, POST, PUT, DELETE, OPTIONS",
     "Access-Control-Allow-Headers": "Content-Type",
   };
 }

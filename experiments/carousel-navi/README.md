@@ -28,14 +28,16 @@ carousel-navi/
   - NDL API の XML を JSON に正規化
   - Cache API で 1 時間キャッシュ
 - `/api/health` で稼働確認
+- `/api/favorites`（GET/PUT/DELETE）でお気に入りを KV へ同期（クライアント ID 単位）
+- `/api/summarize`（POST）で Workers AI による要約（使えない場合は要約なしで返す）
 - `/api/*` だけ Worker を先に通し、画面は Vite の静的アセットを優先
-- お気に入りはブラウザの `localStorage` のみ（サーバー保存なし）
+- お気に入りは `localStorage` に保存し、クライアント ID 単位で KV へ同期する（アカウントなし）
 
 ## 前提条件
 
 - Node.js: cf が対応する LTS / active release
 - pnpm: 10.x 以上
-- `cf`: `package.json` で固定（1.0.0 系）
+- `cf`: `package.json` で固定（^1.1.0、lockfile で 1.1.0）
 
 ```bash
 node --version
