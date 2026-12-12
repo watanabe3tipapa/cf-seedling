@@ -30,8 +30,8 @@ Current structure:
 - **CLI tutorial**: installing cf CLI 1.0, finding commands, building a first Worker, deploying, and wiring up CI and agents
 - **config.ts corner**: `cloudflare.config.ts` from the basic shape through bindings, modes, migration, and recipes
 - **Cloudflare illustrated guide**: six interactive diagrams covering the platform, request path, Cloudflare OS, cf CLI, lifecycle, and data services
-- **Works**: small products actually deployed to Cloudflare (minimal cf Worker, KV Counter, D1 Memo, preview experiment, benchmark, Carousel Navi)
-- **58 Gadgets**: setup, operations, incident response, the Cloudflare platform, cf CLI 1.0, and advanced tricks
+- **Works**: small products actually deployed to Cloudflare (minimal cf Worker, KV Counter, D1 Memo, preview experiment, benchmark, DO Counter, R2 Files, Queue Jobs, Carousel Navi)
+- **59 Gadgets**: setup, operations, incident response, the Cloudflare platform, cf CLI 1.0, and advanced tricks
 - **experiments/**: a minimal cf CLI 1.0 Worker plus a live Workers app
 - **scripts/**: content checks for links, frontmatter, image alt text, and more
 
@@ -146,7 +146,7 @@ cf-seedling/
 │   ├── d1-memo.qmd
 │   ├── previews.qmd
 │   └── carousel-navi.qmd
-├── guides/                      # Gadgets (58 files, 01–60)
+├── guides/                      # Gadgets (59 files, 01–61, 2 gaps)
 ├── experiments/                 # Experiment and live projects
 │   ├── hello-worker/            # Minimal cf CLI 1.0 Worker
 │   ├── kv-counter/              # bindings.kv() counter

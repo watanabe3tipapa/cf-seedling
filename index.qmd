@@ -59,7 +59,7 @@ Cloudflare OS を初めて触る方向けの、通しで読めるチュートリ
 | 4 | [Gatekeeper 連携](tutorials/04-gatekeeper.qmd) | 外部サービス接続と承認・監査の考え方 |
 | 5 | [トラブルシューティング](tutorials/05-troubleshoot.qmd) | 起動・ポート・永続化のつまずき対処 |
 
-## CLI 入門（5 本）
+## CLI 入門（6 本）
 
 cf CLI 1.0 を初めて触る方向けの通しガイドです。インストールから最初の Worker、
 デプロイ、CI・エージェント連携までを順に体験します。
@@ -73,6 +73,7 @@ Cloudflare OS とは別系統のため、混同しないよう注意してくだ
 | 4 | [最初の Worker を作る](cli/04-first-worker.qmd) | `cf init`、`cloudflare.config.ts`、`cf dev` |
 | 5 | [デプロイと運用](cli/05-deploy.qmd) | `cf deploy`、ログ、シークレット、バージョン |
 | 6 | [CI とエージェント](cli/06-ci-agents.qmd) | API トークン、GitHub Actions、安全ルール |
+| 7 | [プレビューとバージョンで確かめる](cli/07-previews-and-versions.qmd) | previews deploy、versions、ロールバック |
 
 ## config.ts 特集（6 本）
 
@@ -103,7 +104,7 @@ Wrangler からの移行までを、専用コーナーで掘り下げます。
 | 5 | [Worker のデプロイと復帰](zukan/05-worker-lifecycle.qmd) | ライフサイクル |
 | 6 | [データサービスの使い分け](zukan/06-data-services.qmd) | データフロー |
 
-## 実践例（6 本）
+## 実践例（9 本）
 
 Cloudflare に実際に置いて動かした小さなプロダクトです。
 ガイドで扱った Workers、静的アセット、キャッシュ、外部 API 連携を、
@@ -116,9 +117,12 @@ Cloudflare に実際に置いて動かした小さなプロダクトです。
 | [D1 Memo](works/d1-memo.qmd) | D1 にメモを保存する CRUD アプリ | [Workers](https://cf-seedling-d1-memo.watanabe3ti.workers.dev/) |
 | [プレビューと事前ビルド](works/previews.qmd) | previews deploy と --prebuilt の実験記録 | [実験記録](works/previews.qmd) |
 | [応答時間ベンチマーク](works/benchmark.qmd) | 公開中 Worker の応答時間を実測した記録 | [計測記録](works/benchmark.qmd) |
+| [DO Counter](works/do-counter.qmd) | Durable Objects の厳密カウンタ（KVとの対比） | [Workers](https://cf-seedling-do-counter.watanabe3ti.workers.dev/) |
+| [R2 Files](works/r2-files.qmd) | R2 ファイル保存の実験（ローカル検証済み。本番は要有効化） | [実験記録](works/r2-files.qmd) |
+| [Queue Jobs](works/queue-jobs.qmd) | Queues の producer/consumer（非同期ジョブ） | [Workers](https://cf-seedling-queue-jobs.watanabe3ti.workers.dev/) |
 | [Carousel Navi](works/carousel-navi.qmd) | 国立国会図書館「リサーチ・ナビ」を carousel でめぐるビューア。Wrangler から cf 1.0 への移行記録も兼ねる | [Workers](https://cf-seedling-carousel-navi.watanabe3ti.workers.dev/) |
 
-## Gadget 一覧（58 本）
+## Gadget 一覧（59 本）
 
 「Gadget」は、ここでは 1 トピック 1 ページの実践ガイドを指します。
 すべてのページを同じテンプレート（目的 / 前提条件 / 手順 / よくある失敗 / 確認 / 次に読む）で揃えています。
@@ -204,6 +208,7 @@ Cloudflare に実際に置いて動かした小さなプロダクトです。
 | 42 | [42-tunnel-and-access](guides/42-tunnel-and-access.qmd) | Tunnel＋Access で安全に公開 |
 | 43 | [43-dns-and-security](guides/43-dns-and-security.qmd) | DNS のフル活用と WAF |
 | 44 | [44-vectorize-and-ai](guides/44-vectorize-and-ai.qmd) | Vectorize で RAG を構成 |
+| 61 | [61-queues](guides/61-queues.qmd) | Queues で非同期処理（producer/consumer） |
 
 ### cf CLI 1.0
 
@@ -255,6 +260,9 @@ Cloudflare OS 本体は Wrangler と Vite で動く別系統のプロジェク�
 - `experiments/hello-worker/` — cf CLI 1.0 で動かす最小の Worker
 - `experiments/kv-counter/` — `bindings.kv()` で KV を使うカウンタ
 - `experiments/d1-memo/` — `bindings.d1()` で D1 を使うメモ
+- `experiments/do-counter/` — Durable Objects の厳密カウンタ
+- `experiments/r2-files/` — R2 ファイル保存の実験（ローカル検証済み）
+- `experiments/queue-jobs/` — Queues の非同期ジョブ
 - `experiments/carousel-navi/` — cf 1.0 + Vite で公開中の Carousel Navi
 
 ```bash

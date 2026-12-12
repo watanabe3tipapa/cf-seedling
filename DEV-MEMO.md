@@ -104,10 +104,15 @@ cf-seedling/
 │   ├── 06-data-services.qmd
 │   ├── diagrams/                 # archify 生成のインタラクティブ HTML
 │   └── specs/                    # 図の仕様 JSON
-├── guides/                      # Gadget 本体（58 本、01〜60）
+├── guides/                      # Gadget 本体（59 本、01〜61・欠番2）
 ├── experiments/
 │   ├── README.md
 │   ├── hello-worker/            # cf 1.0 の最小 Worker
+│   ├── kv-counter/              # bindings.kv() のカウンタ
+│   ├── d1-memo/                 # bindings.d1() のメモ
+│   ├── do-counter/              # Durable Objects の厳密カウンタ
+│   ├── r2-files/                # R2 ファイル保存（ローカル検証済み）
+│   ├── queue-jobs/              # Queues の非同期ジョブ
 │   └── carousel-navi/           # cf 1.0 + Vite の公開アプリ
 ├── scripts/
 │   ├── README.md
@@ -122,7 +127,7 @@ cf-seedling/
 └── LICENSE                      # CC BY 4.0（本文）＋ Apache-2.0（コード）
 ```
 
-## Gadget 一覧（58 本）
+## Gadget 一覧（59 本）
 
 ### Cloudflare OS 入門（tutorials）
 
@@ -252,6 +257,7 @@ archify の Viewer UI は英語のため、図鑑の入口にその旨を明記�
 | 57 | `58-cf-migrate-wrangler.qmd` | Wrangler からの移行 |
 | 58 | `59-cf-build-deploy-ci.qmd` | ビルド・デプロイ・CI |
 | 59 | `60-cf-for-agents.qmd` | コーディングエージェントと cf |
+| 60 | `61-queues.qmd` | Queues（producer/consumer） |
 
 ### 裏技シリーズ
 
@@ -750,3 +756,7 @@ v0.1.0 は公開プレビューとして公開済み。以下は v0.2.0 以降�
   - ベンチマークを実測: 公開中4 Worker で中央値約120〜145ms、上流API込みの検索は約410〜450msでキャッシュにより約122〜127msへ（`works/benchmark.qmd`、計測時の403落とし穴も記録）
   - 上流追従: `CF_ACCESS_AUD` のカンマ区切り複数指定（上流 access.ts で確認）をガイド12/42へ反映。cf は全実験を1.1.0へ繰り上げ再検証・再デプロイ（KV/D1 の値は継承保持）
   - Carousel Navi 機能追加: お気に入りKV同期（`bindings.kv()` 自動プロビジョン、本番でPUT/GET/DELETE確認）、検索履歴チップ、Workers AI要約（無料枠で使える `@cf/meta/llama-3.2-3b-instruct` を採用。本番で要約取得を確認。ローカルではリモート実行が必要な点も記録）
+- 2026-12-13: コンテンツ追加プラン Phase 1を実施。
+  - 実践例を追加: DO Counter（`exports.durableObject` + `ctx.exports`、本番確認済み）、R2 Files（ローカル検証済み。本番はR2の有効化とバケット事前作成が必要で未デプロイ）、Queue Jobs（producer/consumer、本番でpending→done確認）
+  - Gadget 61「Queues」を新設（計59本）し、CLI入門7「プレビューとバージョンで確かめる」を追加（previews deploy / versions create / deployments create での公開とロールバックを実測）
+  - experiments のCIマトリクスに3プロジェクトを追加

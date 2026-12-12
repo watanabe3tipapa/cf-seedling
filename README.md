@@ -29,7 +29,7 @@ Cloudflare OS を一通り動かすための入門チュートリアルを同居
 - **CLI 入門**: cf CLI 1.0 の導入から最初の Worker、デプロイ、CI・エージェント連携まで
 - **config.ts 特集**: `cloudflare.config.ts` の基本形、バインディング、モード分離、移行、レシピ
 - **Cloudflare 図鑑**: 全体像、リクエスト、Cloudflare OS、cf CLI、ライフサイクル、データを図で眺める
-- **実践例**: Cloudflare に実際に置いて動かした小さなプロダクト（最小の cf Worker、KV Counter、D1 Memo、プレビュー実験、ベンチマーク、Carousel Navi）
+- **実践例**: Cloudflare に実際に置いて動かした小さなプロダクト（最小の cf Worker、KV Counter、D1 Memo、プレビュー実験、ベンチマーク、DO Counter、R2 Files、Queue Jobs、Carousel Navi）
 - **Gadget 59 本**: セットアップ、運用、障害対応、Cloudflare プラットフォーム、cf CLI 1.0、裏技
 - **experiments/**: cf CLI 1.0 の最小 Worker と、公開中の Workers アプリ
 - **scripts/**: リンク・frontmatter・画像 alt などのコンテンツ検査
@@ -144,12 +144,18 @@ cf-seedling/
 │   ├── kv-counter.qmd
 │   ├── d1-memo.qmd
 │   ├── previews.qmd
+│   ├── do-counter.qmd
+│   ├── r2-files.qmd
+│   ├── queue-jobs.qmd
 │   └── carousel-navi.qmd
-├── guides/                      # Gadget 本体（58 本、01〜60）
+├── guides/                      # Gadget 本体（59 本、01〜61・欠番2）
 ├── experiments/                 # 実験・公開プロジェクト
 │   ├── hello-worker/            # cf CLI 1.0 の最小 Worker
 │   ├── kv-counter/              # bindings.kv() のカウンタ
 │   ├── d1-memo/                 # bindings.d1() のメモ
+│   ├── do-counter/              # Durable Objects の厳密カウンタ
+│   ├── r2-files/                # R2 ファイル保存（ローカル検証済み）
+│   ├── queue-jobs/              # Queues の非同期ジョブ
 │   └── carousel-navi/           # cf 1.0 + Vite の公開アプリ
 ├── scripts/                     # コンテンツ検査
 │   └── check-content.py

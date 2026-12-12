@@ -1,0 +1,117 @@
+---
+title: "実践例：DO Counter（ctx.exports と厳密カウンタ）"
+description: "Durable Objects を exports.durableObject と ctx.exports で宣言し、取りこぼしの無いカウンタを公開した記録。KV Counterとの対比も含める"
+---
+
+::: {.callout-note title="検証状態"}
+最終確認日: 2026-12-12 / 対象: `cf` 1.1.0、`@cloudflare/vite-plugin` 2.0 系、Vite 8.4.2。
+`cf dev` / `cf build` / `cf deploy --dry-run` / `cf deploy` を実機で実行し、
+公開 URL で加算とリセットを確認済みです。
+:::
+
+::: {.callout-tip title="公開中"}
+- ツール: <https://cf-seedling-do-counter.watanabe3ti.workers.dev/>
+- コード: <https://github.com/watanabe3tipapa/cf-seedling/tree/main/experiments/do-counter>
+:::
+
+## これは何か
+
+DO Counter は、Durable Objects 内で厳密に数えるカウンタです。
+[KV Counter](kv-counter.qmd) と同じ「数える」アプリですが、保存先と性質が違います。
+
+- KV の場合: 読む → +1 → 書くの間に競合すると取りこぼしがあり得る（結果整合）
+- DO の場合: 1 オブジェクトへのアクセスは直列化されるため、同時書き込みでも壊れない
+
+「どちらに置くべきか」を実測で示すための対比実験です。
+
+## 実際の画面
+
+<iframe src="https://cf-seedling-do-counter.watanabe3ti.workers.dev/" title="DO Counter のライブデモ" style="width:100%;height:420px;border:1px solid #ddd;border-radius:12px;background:#fff;" loading="lazy"></iframe>
+
+↑ 埋め込みが表示されない場合は [公開 URL](https://cf-seedling-do-counter.watanabe3ti.workers.dev/) を直接開いてください。
+
+## 設定ファイル（DO の宣言）
+
+```ts
+import { defineConfig, exports } from "cf/config";
+import * as entrypoint from "./src/index.ts" with { type: "cf-worker" };
+
+export default defineConfig({
+  worker: {
+    name: "cf-seedling-do-counter",
+    compatibilityDate: "2026-12-09",
+    entrypoint,
+    exports: {
+      Counter: exports.durableObject({ storage: "sqlite" }),
+    },
+  },
+});
+```
+
+### 読むポイント
+
+- **DO は `exports` で宣言する**: `env` バインディングではなく、
+  Worker の export（クラス）として宣言し、ライフサイクルを管理します。
+- **`storage: "sqlite"`**: 新規クラスは SQLite バックエンドが推奨です（既存の KV 型は `legacy-kv`）。
+- **バインディングは不要**: 自分の Worker の export は `ctx.exports.Counter` から
+  そのまま名前空間として使えます（下記）。
+
+## Worker 側
+
+```ts
+import { DurableObject } from "cloudflare:workers";
+
+export class Counter extends DurableObject<Env> {
+  async fetch(request: Request): Promise<Response> {
+    // /increment なら +1 して保存、それ以外は現在値を返す
+    await this.ctx.storage.put("count", next);
+  }
+}
+
+export default {
+  async fetch(request: Request, env: Env, ctx: ExecutionContext): Promise<Response> {
+    const id = ctx.exports.Counter.idFromName("global-counter");
+    const stub = ctx.exports.Counter.get(id);
+    return stub.fetch("https://counter/increment", { method: "POST" });
+  },
+};
+```
+
+### つまずいたこと：基底クラス継承が要る
+
+当初は `implements DurableObject` で書いたため、型チェックが
+ブランド（`__DURABLE_OBJECT_BRAND`）不足で失敗しました。
+生成型の `ctx.exports.Counter` は `DurableObjectBranded` なクラスを前提にしています。
+`cloudflare:workers` の `DurableObject` 基底クラスを継承することで解決します。
+
+## KVとの対比（まとめ）
+
+| 観点 | KV Counter | DO Counter |
+|---|---|---|
+| 宣言 | `bindings.kv()`（`env` バインディング） | `exports.durableObject()` ＋ `ctx.exports` |
+| 同時書き込み | 読んでから書く間に競合し得る | DO 内で直列化され壊れない |
+| 整合性 | 結果整合 | 強整合（単一オブジェクト内） |
+| 向く用途 | 単純な状態・キャッシュ | 厳密なカウンタ、同一対象への同時更新 |
+
+## デプロイ時の注意
+
+デプロイ直後は伝播待ちで一時的にエラーコード 1042 が返ることがあります（2026-12-12 に観測）。
+数十秒待てば公開 URL が 200 で応答します。DO クラスは初回デプロイ時に作成されます
+（出力に `Durable Object exports reconciliation: Created: Counter` と表示）。
+
+## 検証結果
+
+| 項目 | 結果 |
+|---|---|
+| `pnpm run check` | 成功（`DurableObject` 継承への修正後） |
+| `cf build` / `cf deploy --dry-run` | 成功 |
+| `cf dev`（ローカル） | GET/POST/リセットを確認 |
+| `cf deploy` | 成功（Version ID `eb9dab7e-dc5a-4d5a-8d09-3a9673257fcb`） |
+| 公開 URL `POST /api/count` ×2 | 1 → 2 |
+| `POST /api/reset` | 0 に戻ることを確認 |
+
+## 次に読む
+
+- DO の基礎 → [Gadget 37：Durable Objects 深掘り](../guides/37-durable-objects.qmd)
+- 対比: KV 版 → [実践例：KV Counter](kv-counter.qmd)
+- 設定の読み方 → [config.ts 特集：基本形を読む](../config/02-anatomy.qmd)

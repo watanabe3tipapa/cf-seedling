@@ -110,5 +110,6 @@ KV を使う前に、書き込み直後の読み取りが古いまま返るこ�
 ## 次に読む
 
 - リレーショナル → [39-d1-database](39-d1-database.qmd)
+- 実践例 → [Queue Jobs](../works/queue-jobs.qmd)（結果の置き場所としてKV）
 - CDN 全般・DNS → [43-dns-and-security](43-dns-and-security.qmd)
 - 強整合の状態 → [37-durable-objects](37-durable-objects.qmd)

@@ -1,0 +1,107 @@
+---
+title: "実践例：R2 Files（バケットの事前作成が必要）"
+description: "bindings.r2() のファイル保存をローカルで検証した記録。本番デプロイにはバケット事前作成と R2 有効化が必要だった実例を残す"
+---
+
+::: {.callout-note title="検証状態"}
+最終確認日: 2026-12-12 / 対象: `cf` 1.1.0、Vite 8.4.2。
+**ローカル（`cf dev`）でのアップロード→一覧→ダウンロード→削除は確認済みです。
+本番デプロイは未実施です**（理由は下記。アカウントで R2 を有効化する必要があります）。
+:::
+
+## これは何か
+
+R2 Files は、Cloudflare R2 バケットへのファイル保存を試す実験です。
+
+- 画面からファイルをアップロードし、一覧・ダウンロード・削除ができる
+- 保存先は R2 バケット（`bindings.r2()`）
+
+KV / D1 の実践例と並ぶ「保存先の使い分け」シリーズの第3弾ですが、
+デプロイの条件が他と違うことが分かりました。その差分も含めて記録します。
+
+## 設定ファイル
+
+```ts
+import { bindings, defineConfig } from "cf/config";
+import * as entrypoint from "./src/index.ts" with { type: "cf-worker" };
+
+export default defineConfig({
+  worker: {
+    name: "cf-seedling-r2-files",
+    compatibilityDate: "2026-12-09",
+    entrypoint,
+    env: {
+      FILES: bindings.r2({ name: "cf-seedling-r2-files" }),
+    },
+  },
+});
+```
+
+## ローカルで確認したこと（`cf dev`）
+
+```text
+POST /api/files（multipart） → {"key":"up-test.txt","size":45}
+GET  /api/files              → 一覧に up-test.txt（45 bytes）
+GET  /api/files/up-test.txt  → アップロードした内容そのもの
+DELETE /api/files?key=...    → {"deleted":"up-test.txt"}
+```
+
+ローカルでは R2 もシミュレーションされ、一連の流れがそのまま動きます。
+
+## 本番デプロイで起きたこと
+
+1. `cf deploy --dry-run` は成功し、`env.FILES (cf-seedling-r2-files) R2 Bucket` と表示された
+1. しかし実際の `cf deploy` は失敗した:
+
+```text
+[10085] R2 bucket 'cf-seedling-r2-files' not found.
+```
+
+2. バケットを作成しようとしたところ、今度はアカウント側の有効化が必要だった:
+
+```text
+[10042] Please enable R2 through the Cloudflare Dashboard.
+```
+
+### KV / D1 との違い
+
+| バインディング | デプロイ時の自動プロビジョン |
+|---|---|
+| `bindings.kv()` | される（namespace を自動作成） |
+| `bindings.d1({name})` | される（データベースを自動作成） |
+| `bindings.r2({name})` | **されない**（バケットの事前作成が必要） |
+
+加えて R2 自体はアカウント単位の有効化（ダッシュボードでの同意等）が必要です。
+これは CLI からは代替できませんでした。
+
+## 有効化とデプロイの手順（アカウント所有者向け）
+
+1. Cloudflare ダッシュボードで R2 を有効化する
+1. バケットを作成する（位置引数ではなく `--name` を使う）:
+
+```bash
+pnpm exec cf r2 buckets create --name cf-seedling-r2-files
+```
+
+1. `pnpm run deploy` でデプロイする
+
+::: {.callout-warning title="認証なしの公開実験です"}
+この実験に認証はありません。デプロイする場合は、アップロード制限と認証を
+検討してください。特に公開バケットのまま uploads を受け付けないでください。
+:::
+
+## 検証結果
+
+| 項目 | 結果 |
+|---|---|
+| `pnpm run check` / `cf build` | 成功 |
+| `cf deploy --dry-run` | 成功（バケット名を表示） |
+| `cf dev`（ローカル） | アップロード→一覧→ダウンロード→削除を確認 |
+| `cf r2 buckets create` | `--name` 必須。ただし実行には R2 有効化が先行 |
+| `cf deploy` | **未実施**（10085 / 10042） |
+
+## 次に読む
+
+- R2 の基礎 → [Gadget 40：R2 オブジェクトストレージ](../guides/40-r2-storage.qmd)
+- 対比: KV 版 → [実践例：KV Counter](kv-counter.qmd) ／ D1 版 → [実践例：D1 Memo](d1-memo.qmd)
+- バインディング宣言 → [config.ts 特集：バインディング](../config/03-bindings.qmd)

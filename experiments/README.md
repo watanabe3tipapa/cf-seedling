@@ -8,6 +8,9 @@ Quarto のレンダリング対象には含めていません。
 | `hello-worker/` | `cloudflare.config.ts` と Vite プラグインの最小構成 |
 | `kv-counter/` | `bindings.kv()` で KV を使うカウンタ（自動プロビジョンの実例） |
 | `d1-memo/` | `bindings.d1()` で D1 を使うメモ（自動プロビジョンの実例） |
+| `do-counter/` | Durable Objects（`exports.durableObject` + `ctx.exports`）の厳密カウンタ |
+| `r2-files/` | R2 ファイル保存の実験（ローカル検証済み。本番は要有効化） |
+| `queue-jobs/` | Queues の producer/consumer（結果は KV） |
 | `carousel-navi/` | cf 1.0 + Vite で公開中の実践例。Wrangler からの移行記録も兼ねる |
 
 ## 動作確認済み環境と CI
@@ -22,8 +25,8 @@ Quarto のレンダリング対象には含めていません。
 | cf | 1.0.0 |
 | Vite | 8.4.2 |
 
-GitHub Actions（`.github/workflows/experiments.yml`）で、`hello-worker` / `kv-counter` / `d1-memo` /
-`carousel-navi` の
+GitHub Actions（`.github/workflows/experiments.yml`）で、`hello-worker` / `kv-counter` / `d1-memo` / `do-counter` /
+`r2-files` / `queue-jobs` / `carousel-navi` の
 `pnpm install --frozen-lockfile` / `pnpm run check` / `pnpm run build` / `cf deploy --dry-run`
 を自動確認しています。`cf deploy` 本体は認証が必要なため CI では dry-run までを確認します。
 

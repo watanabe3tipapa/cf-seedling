@@ -116,5 +116,6 @@ KV Counter（[実践例](../works/kv-counter.qmd)）は「同時書き込みで�
 ## 次に読む
 
 - 永続化設計 → [17-storage-persistence](17-storage-persistence.qmd)
+- 実践例 → [DO Counter](../works/do-counter.qmd)
 - SQLite 的な持続がしたい → [39-d1-database](39-d1-database.qmd)
 - Workers 基礎 → [36-workers-basics](36-workers-basics.qmd)
