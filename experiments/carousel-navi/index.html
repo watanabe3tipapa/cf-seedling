@@ -46,7 +46,7 @@
         </p>
         <p class="hero-note">
           データ: <a href="https://crd.ndl.go.jp/jp/help/general/help_07.html" rel="noopener">レファレンス協同データベース API 2.0</a>
-          （<code>lib-id=1110001</code>） / 構成: cf 1.0 + Vite / Cloudflare Workers
+          （<code>lib-id=1110001</code>） / 構成: cf 1.1 + Vite / Cloudflare Workers
         </p>
       </div>
     </section>
@@ -83,6 +83,10 @@
           <button type="button" class="chip" data-q="文庫" data-type="collection">文庫</button>
           <button type="button" class="chip" data-q="古典籍" data-type="collection">古典籍</button>
         </div>
+
+        <div id="history-chips" class="chips" aria-label="最近の検索" hidden>
+          <span class="chips-label">最近:</span>
+        </div>
       </div>
     </section>
 
@@ -116,7 +120,7 @@
           <h2 id="favorites-title" class="section-title"><span>03</span> お気に入り</h2>
           <button type="button" class="btn-ghost" id="clear-favorites">すべて消す</button>
         </div>
-        <p class="favorites-note">この端末の <code>localStorage</code> にだけ保存されます。サーバーには送りません。</p>
+        <p class="favorites-note">お気に入りは端末の <code>localStorage</code> に保存し、クライアントごとの ID で KV へ同期します（端末をまたいで使えます）。アカウントは作りません。</p>
         <ul id="favorites" class="favorites-list"></ul>
         <p id="favorites-empty" class="empty">まだお気に入りはありません。カードの ☆ を押すと、ここにたまります。</p>
       </div>
@@ -135,8 +139,8 @@
             <p>HTML / CSS / JS は Vite のビルド出力を Workers Static Assets として配信。Pages と Worker を分けず、小さく保っています。</p>
           </article>
           <article>
-            <h3>状態は端末の中だけ</h3>
-            <p>お気に入りは <code>localStorage</code>。アカウントも DB も持たないので、まずは安全に試せます。</p>
+            <h3>お気に入りは KV へ同期</h3>
+            <p>お気に入りは端末の <code>localStorage</code> と KV の両方に保存されます。要約は Workers AI を使い、使えないときはその旨を返します。</p>
           </article>
         </div>
       </div>
@@ -164,9 +168,11 @@
       </div>
       <h3 class="card-title"></h3>
       <p class="card-summary"></p>
+      <p class="card-ai" hidden></p>
       <div class="card-actions">
         <a class="card-link" target="_blank" rel="noopener">リサーチ・ナビで見る <span aria-hidden="true">↗</span></a>
         <button type="button" class="fav-btn" aria-pressed="false" aria-label="お気に入りに追加">☆</button>
+        <button type="button" class="ai-btn">やさしく要約</button>
       </div>
     </article>
   </template>

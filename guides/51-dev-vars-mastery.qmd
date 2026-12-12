@@ -18,8 +18,8 @@ description: "run-local への環境変数注入の裏側と、環境切り替�
 
 ## 前提条件
 
-- run-local の解剖（[45](46-internals-run-local.qmd)）
-- 環境変数一覧（[21](22-environment-variables.qmd)）
+- run-local の解剖（[46](46-internals-run-local.qmd)）
+- 環境変数一覧（[22](22-environment-variables.qmd)）
 
 ## 注入の仕組み
 
@@ -45,9 +45,26 @@ VITE_BACKEND_HOST=localhost:9200 pnpm run-local
 | 値の性質 | 置き場所 | 理由 |
 |---|---|---|
 | ローカルのみの開発用 | `.dev.vars` | 起動ごとに読み込まれる |
-| 実行時の切替 | シェル環境変数 | 一時的・インスタンス単位（[49](50-multi-instance.qmd)） |
+| 実行時の切替 | シェル環境変数 | 一時的・インスタンス単位（[50](50-multi-instance.qmd)） |
 | 本番用秘密 | `wrangler secret` | リポジトリに残さない |
 | 公開してよい雛形 | `.env.example` | 値を入れないテンプレ |
+
+
+## 混入チェック（コミット前のgrep）
+
+「本番の値をローカルファイルに書いてしまった」を早期に検出します。
+
+```bash
+# .dev.vars の中身を確認（値は画面に出さず、キー名だけ見る）
+cut -d= -f1 .dev.vars
+# git に混ざっていないか
+git status --short
+git log --all --oneline -- .dev.vars
+```
+
+キー名の一覧と `.env.example` の項目を突き合わせると、
+「書くべきキーに余分・不足が無いか」も同時に確認できます（[22](22-environment-variables.qmd)）。
+実値はレビューに出さず、キー名だけで共有するのが基本です。
 
 ## よくある失敗
 
@@ -62,7 +79,18 @@ VITE_BACKEND_HOST=localhost:9200 pnpm run-local
 
 - [ ] `.dev.vars` 編集→再起動で反映されることを確認
 - [ ] 本番秘密が `wrangler secret` 管理
-- [ ] 環境ごとの設定一覧（[21](22-environment-variables.qmd)）と突き合わせられる
+- [ ] 環境ごとの設定一覧（[22](22-environment-variables.qmd)）と突き合わせられる
+- [ ] コミット前にキー名一覧だけ見て、実値の混入が無いか確認している
+- [ ] 本番の値は secret 管理に寄せ、ローカルへ書いていない
+- [ ] キー名だけの共有で足りる形になっている
+
+`.dev.vars` の運用は「層」を意識することに尽きます。ローカルはファイル、本番は secret、雛形は example と分ければ、混入と漏洩の芽を減らせます。
+
+編集したら再起動、という当たり前の順序を守ることが反映の第一条件です。コミット前にキー名だけ確認する習慣が、混入事故を防ぎます。
+
+編集のたびに再起動するのを忘れると「反映されない」Nowに見えます。反映確認は、起動ログに意図したキーが読まれたかを見るのが確実です。
+
+最後に、本番用の値はローカルファイルへ書かず secret 管理に寄せます。層の使い分けが習慣になれば、漏洩の芽は自然に減ります。
 
 ## 出典
 

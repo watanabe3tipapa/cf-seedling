@@ -4,7 +4,7 @@ description: "cloudflare.config.ts の bindings.d1() で D1 を自動プロビ�
 ---
 
 ::: {.callout-note title="検証状態"}
-最終確認日: 2026-12-12 / 対象: `cf` 1.0.0、`@cloudflare/vite-plugin` 2.0 系、Vite 8.4.2。
+最終確認日: 2026-12-12 / 対象: `cf` 1.1.0、`@cloudflare/vite-plugin` 2.0 系、Vite 8.4.2。
 `cf build` / `cf deploy --dry-run` / `cf deploy` を実機で実行し、
 公開 URL でメモの追加・一覧・削除を確認済みです。
 :::
@@ -120,7 +120,7 @@ function ensureSchema(db: D1Database): Promise<void> {
 | `pnpm run check` | 成功 |
 | `cf build` | 成功 |
 | `cf deploy --dry-run` | 成功（`env.MEMOS` を表示） |
-| `cf deploy` | 成功（D1 を自動作成、Version ID `c042fe37-6398-4f09-8c43-a368a4dd4cda`） |
+| `cf deploy` | 成功（D1 を自動作成、Version ID `059fa76f-478a-4371-9116-14b96c08bf5b`（cf 1.1.0 への繰り上げ時に再デプロイ。DB は継承）） |
 | 公開 URL `/` | 200 / HTML |
 | `GET /api/memos`（空） | `{"memos":[]}` |
 | `POST /api/memos` | 201、保存した行を返す |

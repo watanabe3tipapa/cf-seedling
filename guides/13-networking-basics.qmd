@@ -62,15 +62,28 @@ nslookup <NAS-IP>
 ## 手順（外部公開の最短）
 
 1. ドメインを用意（例: `cf.<yourdomain>.com`）
-2. リバースプロキシで TLS 終端（[13](14-certificates-and-tls.qmd)）
+2. リバースプロキシで TLS 終端（[14](14-certificates-and-tls.qmd)）
    ```bash
    # Caddyfile 例
    cf.example.com {
      reverse_proxy 127.0.0.1:8787
    }
    ```
-3. ファイアウォール設定（[11](12-security-hardening.qmd)）
+3. ファイアウォール設定（[12](12-security-hardening.qmd)）
 4. アクセス確認（https で UI・連携が動く）
+
+
+## 公開前に見る 3 点（切り分けの序盤）
+
+「繋がらない」時は、長い手順の前にこの 3 点を順に確認します。
+
+1. 名前解決: `dig +short <ドメイン>` で期待した IP を指しているか
+1. 到達性: LAN 内から `<NAS-IP>:8787` で UI が開くか（届かないなら公開側の問題ではない）
+1. プロキシ: TLS 終端の直後で 8787 へ転送されているか、WebSocket が通る設定か
+
+この順で見ると、「DNS の問題か」「ポート・マッピングの問題か」「プロキシ側か」を
+早い段階で切り分けられます。OAuth が回らない場合は、公開方法より先に
+コールバック URL が https で完全一致しているかを確認してください（[04](04-gatekeeper-integration.qmd)）。
 
 ## よくある失敗
 
@@ -86,6 +99,7 @@ nslookup <NAS-IP>
 - [ ] LAN / 外部でも `https://<hostname>` で UI が開く
 - [ ] OAuth 連携が https で通る
 - [ ] 不要なポートが外部に開いていない
+- [ ] 「名前解決 → 到達性 → プロキシ」の順で切り分けられる状態になっている
 
 ## 出典
 

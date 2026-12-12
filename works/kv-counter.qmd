@@ -4,7 +4,7 @@ description: "cloudflare.config.ts の bindings.kv() だけで Workers KV を用
 ---
 
 ::: {.callout-note title="検証状態"}
-最終確認日: 2026-12-12 / 対象: `cf` 1.0.0、`@cloudflare/vite-plugin` 2.0 系、Vite 8.4.2。
+最終確認日: 2026-12-12 / 対象: `cf` 1.1.0、`@cloudflare/vite-plugin` 2.0 系、Vite 8.4.2。
 `cf dev` / `cf build` / `cf deploy --dry-run` / `cf deploy` を実機で実行し、
 公開 URL の画面と API の応答、値の永続化を確認済みです。
 :::
@@ -123,7 +123,7 @@ KV は結果整合（eventual consistency）です。ここでも次の点に注
 ## バージョンの固定について
 
 新規に `pnpm install` すると、範囲指定（`^1.0.0`）の影響で cf 1.1.0 に解決されました。
-このサイトの検証基準（cf 1.0.0）に合わせ、lockfile で 1.0.0 に固定しています。
+このサイトの検証基準に合わせ、lockfile で固定しています。当初は 1.0.0 に固定しましたが、その後全実験を 1.1.0 へ繰り上げて再検証・再デプロイ済みです（namespace は継承され、値は保持されました）。
 新しい実験でも、まず基準バージョンで動くことを確認してから上げるのが安全です。
 
 ## 検証結果
@@ -134,7 +134,7 @@ KV は結果整合（eventual consistency）です。ここでも次の点に注
 | `cf build` | 成功 |
 | `cf deploy --dry-run` | 成功（`env.COUNTER` が要プロビジョン表示） |
 | `cf dev` | ローカルで画面・API・増減を確認 |
-| `cf deploy` | 成功（KV namespace を自動作成、Version ID `270a61df-bb99-4e0b-8e10-fd7b98239724`） |
+| `cf deploy` | 成功（KV namespace を自動作成、Version ID `4b5eaba5-a8f3-45eb-9b63-794dd1c164d1`（cf 1.1.0 への繰り上げ時に再デプロイ。値は保持）） |
 | 公開 URL `/` | 200 / HTML、カウンタを表示 |
 | `GET /api/count` | `{"count":1}`（POST 後も永続化を確認） |
 | `POST /api/count` | 値を 1 増やして返す |

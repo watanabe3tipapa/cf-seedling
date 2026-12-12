@@ -90,6 +90,13 @@ HTTPS は通信を暗号化するだけで、誰がアクセスできるかは�
 （[42-tunnel-and-access](42-tunnel-and-access.qmd)）。
 :::
 
+::: {.callout-note title="上流追従メモ（2026-12-12 確認）"}
+`CF_ACCESS_AUD` はカンマ区切りで複数の Access 対象（audience）を指定できるようになりました
+（上流 `packages/workshop-backend/src/access.ts`、2026-12-11 の変更）。
+単一の指定も従来どおり動きます。Access アプリケーションを切り替えるときは、
+旧・新の両方を一時的に指定してから旧を外すと、切り替え中の 403 を避けられます。
+:::
+
 ### 3. 不要な機能・ポートを切る
 
 - 使わない Gatekeeper の binding は外す
@@ -99,7 +106,7 @@ HTTPS は通信を暗号化するだけで、誰がアクセスできるかは�
 ### 4. 監査ログと通知
 
 - アクセスログを保存（[06-logs-cheatsheet](06-logs-cheatsheet.qmd)）
-- 異常検知をログに残す（[05](06-logs-cheatsheet.qmd)）
+- 異常検知をログに残す（[06](06-logs-cheatsheet.qmd)）
 
 ::: {.callout-warning title="外部公開の最低条件"}
 OAuth を外部公開するなら **HTTPS 必須**です。

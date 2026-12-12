@@ -30,7 +30,7 @@ Current structure:
 - **CLI tutorial**: installing cf CLI 1.0, finding commands, building a first Worker, deploying, and wiring up CI and agents
 - **config.ts corner**: `cloudflare.config.ts` from the basic shape through bindings, modes, migration, and recipes
 - **Cloudflare illustrated guide**: six interactive diagrams covering the platform, request path, Cloudflare OS, cf CLI, lifecycle, and data services
-- **Works**: small products actually deployed to Cloudflare (minimal cf Worker, KV Counter, D1 Memo, preview experiment, Carousel Navi)
+- **Works**: small products actually deployed to Cloudflare (minimal cf Worker, KV Counter, D1 Memo, preview experiment, benchmark, Carousel Navi)
 - **58 Gadgets**: setup, operations, incident response, the Cloudflare platform, cf CLI 1.0, and advanced tricks
 - **experiments/**: a minimal cf CLI 1.0 Worker plus a live Workers app
 - **scripts/**: content checks for links, frontmatter, image alt text, and more
@@ -52,7 +52,7 @@ separate, it can help both my future self and anyone who gets stuck in the same 
 - A shared template (purpose / prerequisites / steps / common failures / verification / next reads) for consistency
 - A clear policy of treating **Cloudflare OS and cf CLI 1.0 as separate lineages** that should not be confused
 - Real projects under `experiments/` where guide knowledge can be tested
-- A practical example actually deployed to Cloudflare (minimal cf Worker, KV Counter, D1 Memo, preview experiment, Carousel Navi)
+- A practical example actually deployed to Cloudflare (minimal cf Worker, KV Counter, D1 Memo, preview experiment, benchmark, Carousel Navi)
 - A script that checks internal links, frontmatter, and image alt text
 
 ## Prerequisites

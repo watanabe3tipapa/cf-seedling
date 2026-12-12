@@ -19,7 +19,7 @@ description: "wrangler tail・DevTools・ログ分析で Cloudflare OS の不具
 ## 前提条件
 
 - ログ早見表（[06-logs-cheatsheet](06-logs-cheatsheet.qmd)）
-- 解剖知識（[45](46-internals-run-local.qmd)）を合わせると効果的
+- 解剖知識（[46](46-internals-run-local.qmd)）を合わせると効果的
 
 ## 手順
 
@@ -60,20 +60,46 @@ cat packages/workshop-backend/wrangler.dev.jsonc   # バインディング確認
 
 「どの Gatekeeper が bind されているか」が原因の手がかりになることが多いです。
 
+
+## 調査メモの型（深掘りの記録）
+
+深掘りの結果は、次に同じ症状が出たときの近道として残します。
+
+```text
+調査メモ（例）
+- 症状: ログイン後に真っ白
+- DevTools: /api/... が 500（Console に例外なし）
+- ログ: backend の該当行に bind エラー
+- 生成config: 対象 Gatekeeper が bind されていない → 起動前に配置を退避していたため
+- 結果: 配置を戻して再起動し、解消。再発防止として退避時はメモを残す
+```
+
+「見た場所（DevTools / ログ / 生成 config）」を明記すると、
+次回は見た順序から再現できます（報告の型は [33](33-template-bug-report.qmd)）。
+
 ## よくある失敗
 
 | 症状 | 原因 | 対処 |
 |---|---|---|
 | ログだけで原因不明 | フロント/バックの両面を見ていない | DevTools とログを同時に |
-| 再現しない | 状態（`.wrangler`）が進んでいる | コピー環境で再現（[49](50-multi-instance.qmd)） |
+| 再現しない | 状態（`.wrangler`）が進んでいる | コピー環境で再現（[50](50-multi-instance.qmd)） |
 | 本番で原因が見えない | tail していない | `wrangler tail` で監視 |
-| 変更が原因か不明 | 直前変更を記録していない | [31](32-checklists-after-change.qmd) を確認 |
+| 変更が原因か不明 | 直前変更を記録していない | [32](32-checklists-after-change.qmd) を確認 |
 
 ## 確認
 
 - [ ] DevTools の Network で失敗 API を特定できる
 - [ ] `wrangler.dev.jsonc` で bind 状況を確認できる
-- [ ] 見つけた原因をレポート（[32](33-template-bug-report.qmd)）に残せる
+- [ ] 見つけた原因をレポート（[33](33-template-bug-report.qmd)）に残せる
+- [ ] 調査メモに「見た場所と順序」を残している
+
+深掘りの鍵は「見た場所と順序」を残すことです。DevTools・ログ・生成 config の 3 点を同じ調査で行き来し、結果を報告の型で残すと次回が速くなります。
+
+深掘りした結果は「見た場所と順序」と一緒に残します。次回は同じ順序でなぞるだけで済むよう、調査メモを報告の型に寄せて書きます。
+
+再現しないときは、状態（`.wrangler`）をコピーした別環境を作って再現を試みます。本番を汚さずに同じ状態を作れるのが、マルチインスタンスの強みです。
+
+最後に、原因が特定できたら再発防止を 1 行で記録します。直して終わりにせず、次に同じ症状が出たときの近道を残します。
 
 ## 出典
 

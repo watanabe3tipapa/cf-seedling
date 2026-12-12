@@ -54,14 +54,26 @@ cloudflared tunnel run cfos --url http://localhost:8787
 
 ::: {.callout-tip title="ポート解放と比較して"}
 ルーターで 8787 を解放するより、外部ポートを一切開けずに済むため
-攻撃面が減ります。NAS のやり方と合わせて [02](03-qnap-basics.qmd) も参照。
+攻撃面が減ります。NAS のやり方と合わせて [03](03-qnap-basics.qmd) も参照。
 :::
 
 ### 3. Access で認証を挟む
 
 - Cloudflare Zero Trust ダッシュボードで `cf.example.com` にアクセスポリシーを追加
 - 例: 自分のメールアドレス（EメールワンタイムPIN）のみ許可
-- 既定 admin の除去は必須（[11](12-security-hardening.qmd)）
+- 既定 admin の除去は必須（[12](12-security-hardening.qmd)）
+
+
+## Access ポリシーの点検（切り替えたあと）
+
+Access アプリケーションの「対象（誰が・どの条件で）」は、切り替え時に壊れやすい箇所です。
+
+- 公開前に未認証で弾かれることを、別ブラウザ（シークレットウィンドウ）で確認する
+- 許可メールアドレスが現在のものか（古いアドレスが残っていないか）を確認する
+- ポリシーを変更したら、ログインし直して正しく入れるかまで確認する
+
+上流では `CF_ACCESS_AUD` にカンマ区切りで複数の対象を指定できるようになっています（2026-12-12 に上流 `access.ts` で確認。単一指定も従来どおり）。
+Access アプリを切り替える運用では、旧・新の両方を一時的に許可してから旧を外すのが安全です。
 
 ## よくある失敗
 
@@ -70,18 +82,18 @@ cloudflared tunnel run cfos --url http://localhost:8787
 | `trycloudflare.com` は動くのにナメドでだめ | DNS route 未作成 | `cloudflared tunnel route dns` を実行 |
 | アクセスに無限ループ | Access 設定のセッション問題 | ポリシー対象（ドメイン/パス）を精査 |
 | Tunnel が落ちる | 常駐化していない | 自動起動設定（launchd / Container Station など） |
-| OAuth が回らない | Tunnel の URL と OAuth URL が不一致 | 完全一致の URL を登録（[03](04-gatekeeper-integration.qmd)） |
+| OAuth が回らない | Tunnel の URL と OAuth URL が不一致 | 完全一致の URL を登録（[04](04-gatekeeper-integration.qmd)） |
 
 ## 確認
 
 - [ ] ルーターのポート解放なしで外部から `https://cf.example.com` が見える
 - [ ] Access のログインを突破できない（未認証は弾かれる）
 - [ ] 落ちたら自動復帰する（常駐・監視）
+- [ ] Access 切替時は旧・新の両方を一時許可し、確認後に旧を外す段取りがある
 
 ## 出典
 
 - https://developers.cloudflare.com/cloudflare-one/
-- https://cf.example.com`
 
 ## 次に読む
 

@@ -18,7 +18,7 @@ Cloudflare OS が対応していない外部サービスを、自分の Gatekeep
 
 ## 前提条件
 
-- run-local の仕組み（[45](46-internals-run-local.qmd)）
+- run-local の仕組み（[46](46-internals-run-local.qmd)）
 - Node.js / 認証フロー（OAuth / API token）の理解
 - 読むべき公式構造: `packages/gatekeeper-github` などがテンプレ代わり
 
@@ -34,7 +34,7 @@ cp -r packages/gatekeeper-slack packages/gatekeeper-<mysvc>
 
 ### 2. 実装のポイント
 
-- **認証**: OAuth なら「コールバック URL の完全一致」が肝（[03](04-gatekeeper-integration.qmd)）
+- **認証**: OAuth なら「コールバック URL の完全一致」が肝（[04](04-gatekeeper-integration.qmd)）
 - **API 呼び出し**: token の保存は Workers の secret / KV が基本
 - **サービスの宣言**: `wrangler.dev.jsonc` の自動生成に乗るため、`gatekeeper-*` の命名で配置
 
@@ -62,7 +62,19 @@ pnpm run-local        # 自動で service binding に含まれる
 ### 4. テストと配布
 
 - リポジトリ内で動くことを確認 → 独自リポジトリ化も可
-- README に「設定値・コールバック URL・スコープ」を書く（[33](34-upgrade-notes-styleguide.qmd)）
+- README に「設定値・コールバック URL・スコープ」を書く（[34](34-upgrade-notes-styleguide.qmd)）
+
+
+## 最小の動作確認（bind されたかを先に見る）
+
+実装に入る前に、「自作 Gatekeeper が起動一覧に入るか」だけを確認します。
+
+1. `packages/gatekeeper-<mysvc>` を置き、`pnpm run-local` で起動する
+1. backend 側で対応するサービスバインディング（例: `GATEKEEPER_MYSVC`）が見えるか確かめる
+1. UI から接続を試し、外部 API への中継が返るか確認する
+
+bind されない場合は、実装の中身より先に「名前と配置」（`gatekeeper-*`）を疑います。
+ここが合っていれば、`run-local` の自動探索で読み込まれます（[46](46-internals-run-local.qmd)）。
 
 ## よくある失敗
 
@@ -78,10 +90,11 @@ pnpm run-local        # 自動で service binding に含まれる
 - [ ] 自作 Gatekeeper が `pnpm run-local` で bind される
 - [ ] UI から接続 → 外部 API 呼び出しが成功する
 - [ ] README（設定値・スコープ・注意）がある
+- [ ] bind されるか最小確認（名前・配置）を実装より先に済ませた
 
 ## 出典
 
-- https://api.example.com${url.pathname}`
+- Cloudflare OS 公式リポジトリ: https://github.com/cloudflare/cloudflare-os
 
 ## 次に読む
 

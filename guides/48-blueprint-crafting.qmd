@@ -19,7 +19,7 @@ description: "自分の Gadget をコードごと再利用可能なテンプレ�
 ## 前提条件
 
 - Gadget を作れる（UI 上で 1 つ作ってみた）
-- GitHub 連携（[03](04-gatekeeper-integration.qmd)）があると配布が楽
+- GitHub 連携（[04](04-gatekeeper-integration.qmd)）があると配布が楽
 
 ## 手順
 
@@ -31,7 +31,7 @@ description: "自分の Gadget をコードごと再利用可能なテンプレ�
 ### 2. コード構成を整える
 
 - ハードコード（固有データ・API キー）を起こして…可変部に置き換える
-  - 環境変数 / プロンプト変数で注入できる形に（[50](51-dev-vars-mastery.qmd)）
+  - 環境変数 / プロンプト変数で注入できる形に（[51](51-dev-vars-mastery.qmd)）
 - 配布時に困る秘密情報を除外
 
 ### 3. リポジトリに置く
@@ -43,7 +43,7 @@ mkdir -p blueprints/minutes
 touch blueprints/minutes/README.md
 ```
 
-- README に「使い方・必要な Gatekeeper・前提」を書く（[33](34-upgrade-notes-styleguide.qmd)）
+- README に「使い方・必要な Gatekeeper・前提」を書く（[34](34-upgrade-notes-styleguide.qmd)）
 
 ### 4. 配布する
 
@@ -91,6 +91,8 @@ Blueprint の中身は「再現に必要なもの」と「秘密情報・個人�
 - [ ] 配布物に秘密情報・個人データが含まれていない（コミット前に差分確認済み）
 
 Blueprint 化の核心はコードの複写ではなく、「何を共通部として渡し、何を相手の環境で決めてもらうか」の切り分けです。秘密情報と可変部を外に出せた時点で、配布可能性は大きく上がります。
+
+Blueprint 化の核心は、秘密情報と可変部を外に出せるかにあります。別環境で README だけをなぞって再現できた時点で、配布物として完成です。
 
 ## 出典
 

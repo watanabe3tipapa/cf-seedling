@@ -4,7 +4,7 @@ description: "cf init の基本形を実際にデプロイして確認した記�
 ---
 
 ::: {.callout-note title="検証状態"}
-最終確認日: 2026-12-12 / 対象: `cf` 1.0.0、`@cloudflare/vite-plugin` 2.0 系、Vite 8.4.2、TypeScript 7.0.2。
+最終確認日: 2026-12-12 / 対象: `cf` 1.1.0、`@cloudflare/vite-plugin` 2.0 系、Vite 8.4.2、TypeScript 7.0.2。
 `cf dev` / `cf build` / `cf deploy --dry-run` / `cf deploy` を実機で実行し、公開 URL で応答を確認済みです。
 :::
 
@@ -133,7 +133,7 @@ cf 1.0.0 / 1.1.0、TypeScript 7.0.2 / 5.9.3 の組み合わせで再現を確認
 | `cf build` | 成功（SSR バンドルのみ、0.18 KiB） |
 | `cf deploy --dry-run` | 成功（`env.WORLD` を表示） |
 | `cf dev` | `Hello World!` を確認 |
-| `cf deploy` | 成功（Version ID `d32ff8f9-7642-4f34-a982-7e1984bd589f`） |
+| `cf deploy` | 成功（Version ID `59763a7c-d4ea-4474-9985-4a300de8b60b`（cf 1.1.0 への繰り上げ時に再デプロイ）） |
 | 公開 URL `/` | 200 / `Hello World!`（`text/plain`） |
 
 ## CI での自動確認

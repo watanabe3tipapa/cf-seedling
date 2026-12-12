@@ -103,7 +103,7 @@ Wrangler からの移行までを、専用コーナーで掘り下げます。
 | 5 | [Worker のデプロイと復帰](zukan/05-worker-lifecycle.qmd) | ライフサイクル |
 | 6 | [データサービスの使い分け](zukan/06-data-services.qmd) | データフロー |
 
-## 実践例（5 本）
+## 実践例（6 本）
 
 Cloudflare に実際に置いて動かした小さなプロダクトです。
 ガイドで扱った Workers、静的アセット、キャッシュ、外部 API 連携を、
@@ -115,6 +115,7 @@ Cloudflare に実際に置いて動かした小さなプロダクトです。
 | [KV Counter](works/kv-counter.qmd) | KV に数値を保存するカウンタ。`bindings.kv()` の自動プロビジョンを確認 | [Workers](https://cf-seedling-kv-counter.watanabe3ti.workers.dev/) |
 | [D1 Memo](works/d1-memo.qmd) | D1 にメモを保存する CRUD アプリ | [Workers](https://cf-seedling-d1-memo.watanabe3ti.workers.dev/) |
 | [プレビューと事前ビルド](works/previews.qmd) | previews deploy と --prebuilt の実験記録 | [実験記録](works/previews.qmd) |
+| [応答時間ベンチマーク](works/benchmark.qmd) | 公開中 Worker の応答時間を実測した記録 | [計測記録](works/benchmark.qmd) |
 | [Carousel Navi](works/carousel-navi.qmd) | 国立国会図書館「リサーチ・ナビ」を carousel でめぐるビューア。Wrangler から cf 1.0 への移行記録も兼ねる | [Workers](https://cf-seedling-carousel-navi.watanabe3ti.workers.dev/) |
 
 ## Gadget 一覧（58 本）
