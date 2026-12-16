@@ -4,10 +4,10 @@ description: "汎用 Linux と Docker コンテナで Cloudflare OS を動かす
 ---
 
 ::: {.callout-note title="検証状態"}
-最終確認日: 2026-12-16 / 対象: Docker コンテナ（`node:22-bookworm`、Apple silicon 上の Docker Desktop）。
+最終確認日: 2026-12-16 / 対象: Docker コンテナ（`node:22-bookworm`、Apple silicon 上の Docker Desktop / OrbStack）。
 `git clone` → `pnpm install --frozen-lockfile` → `pnpm run-local` をコンテナ内で実行し、
 コンテナ内の `curl http://127.0.0.1:8787` が 200 を返すことと、wrangler の `Ready on http://localhost:8787` ログを確認済みです。
-OrbStack でも同じ手順を試みましたが、コンテナを作成する前に中断されたため、OrbStack での動作は未確認です。
+OrbStack（Docker 互換コンテキスト）でも同じ手順を実行し、起動まで約100秒でコンテナ内の `curl` が 200 を返すことを確認済みです。OrbStack のポート公開でも、ホスト側からは接続がリセットされました（Docker Desktop と同じ結果です）。
 ベアメタルの Linux（x86_64）や QNAP 以外の NAS での検証は未実施です。
 :::
 
