@@ -65,7 +65,7 @@ DISABLE_PASSWORD_AUTH=true
 ```
 
 `AUTH_GATEKEEPERS` が空のとき、`DISABLE_PASSWORD_AUTH` はロックアウト防止のため
-無視されます（パスワード認証が残ります）。
+無視します（パスワード認証は残ります）。
 
 ::: {.callout-note title="ローカル開発コマンドでは書き方が違う"}
 `pnpm dev-server` を shell から直接叩く場合、`ADMINS` はカンマ区切りの
@@ -122,7 +122,7 @@ http のまま公開すると認証連携もまず動きません
 | 自分もログインできなくなった | `DISABLE_PASSWORD_AUTH` だけ設定（`AUTH_GATEKEEPERS` が空） | OAuth を allowlist に追加してから無効化 |
 | OAuth が回らない | http 公開 | HTTPS 化（TLS 終端 / Tunnel） |
 | Secret 露出 | `.dev.vars` をコミット | 履歴から削除しローテート |
-| 外部から管理 UI を触られる | 公開範囲が広すぎ | 管理 UI を VPN / Access 内に制限 |
+| 外部から管理 UI を触れられる | 公開範囲が広すぎ | 管理 UI を VPN / Access 内に制限 |
 | 監査が取れない | ログ未保存 | ログ保存運用を有効化 |
 
 ## 確認

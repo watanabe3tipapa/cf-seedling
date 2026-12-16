@@ -84,7 +84,7 @@ docker run -d --name cfos \
 | NAS 再起動後に消えている | コンテナ停止 / データがボリューム外 | 「再起動時に自動開始」ON ＋ `.wrangler` をボリュームへ |
 | ARM 機で `pnpm install` が失敗 | ネイティブバイナリ非サポート | x86_64 機へ変更、またはコンテナ上で先に検証 |
 | LAN 内の誰でもアカウントを作れる | サインアップが既定で有効 | 管理画面でサインアップを無効化（[Gadget 12](12-security-hardening.qmd)） |
-| 外部公開して誰でもログインされる | 既定 `ADMINS=["admin"]` 残存 | `ADMINS` を自分へ置換＋サインアップ無効化（[Gadget 12](12-security-hardening.qmd)） |
+| 外部公開して誰でもログインできてしまう | 既定 `ADMINS=["admin"]` 残存 | `ADMINS` を自分へ置換＋サインアップ無効化（[Gadget 12](12-security-hardening.qmd)） |
 | CPU 負荷が高い | 常駐ランタイムのリソース | [Gadget 16](16-resource-sizing.qmd) で見積り・制限 |
 
 ## 確認

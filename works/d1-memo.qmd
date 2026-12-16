@@ -31,7 +31,7 @@ KV Counter（[KV Counter](kv-counter.qmd)）と同じ形で、保存先だけが
 ↑ 埋め込みが表示されない場合は [公開 URL](https://cf-seedling-d1-memo.watanabe3ti.workers.dev/) を直接開いてください。
 
 ::: {.callout-warning title="認証なしの公開メモです"}
-このメモ帳には認証がありません。誰でも読み書き・削除できます。
+このメモ帳には認証がありません。誰でも読み書き・削除します。
 個人情報や秘密を書かないでください。本格運用では認証を付けてください。
 :::
 
@@ -59,12 +59,12 @@ export default defineConfig({
 ### 読むポイント
 
 - **`bindings.d1({ name: ... })`**: データベース名だけ指定し、ID は書きません。
-- **自動プロビジョン**: `cf deploy` 時に D1 データベースが作成されます（下記）。
+- **自動プロビジョン**: `cf deploy` 時に cf は D1 データベースを作成します（下記）。
 - **Worker 側の型は `D1Database`**: `prepare().bind().run()` / `all()` で SQL を実行します。
 
 ## 自動プロビジョンの実測
 
-`cf deploy --dry-run` では次のように表示されます。
+`cf deploy --dry-run` では次のように表示します。
 
 ```text
 env.MEMOS (cf-seedling-d1-memo)      D1 Database
@@ -80,7 +80,7 @@ MEMOS provisioned
 ```
 
 KV（`bindings.kv()`）とは違い、こちらは最初から名前を指定する形です。
-名前を付けると、プロビジョン時にもその名前で作られることが出力から確認できます。
+名前を付けると、プロビジョン時にもその名前で作ることを出力で確認します。
 
 ## スキーマは初回リクエストで用意する
 

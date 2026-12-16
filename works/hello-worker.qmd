@@ -18,7 +18,7 @@ description: "cf init の基本形を実際にデプロイして確認した記�
 `hello-worker` は、cf CLI 1.0 で Worker を作るときの最小構成です。
 画面も DB も持たず、`/` にアクセスすると `Hello World!` と返すだけです。
 
-小さすぎるくらいが丁度よく、次を確認できます。
+小さすぎるくらいが丁度よく、次を確認します。
 
 - `cloudflare.config.ts` の基本形
 - `bindings.text()` で環境変数を宣言する書き方
@@ -56,7 +56,7 @@ export default defineConfig({
 - **`env.WORLD` は `bindings.text()`**: 設定値そのものではなくビルダーを通して宣言します。
   Worker 側では `env.WORLD` として読めます。
 - **Vite プラグインがビルドを担う**: `vite.config.ts` に `cloudflare()` を入れるだけです。
-  静的アセットを持たない場合は SSR ビルドだけが生成されます。
+  静的アセットを持たない場合は SSR ビルドだけを生成します。
 
 ## Worker 側
 

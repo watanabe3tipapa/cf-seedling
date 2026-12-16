@@ -1,0 +1,76 @@
+---
+title: "実践例：Cron Ping（定期実行と結果の確認）"
+description: "triggers.scheduled の5分間隔実行を本番で確認し、実行レコードをKV経由で公開URLから読む実験の記録"
+---
+
+::: {.callout-note title="検証状態"}
+最終確認日: 2026-12-13 / 対象: `cf` 1.1.0、Cron Triggers（`*/5 * * * *`）。
+ローカルでの手動発火はこの環境では通らなかったため、本番デプロイ後に時刻境界を待って実行を確認しました。
+:::
+
+::: {.callout-tip title="公開中"}
+- ツール: <https://cf-seedling-cron-ping.watanabe3ti.workers.dev/>（最後の実行結果を表示）
+- コード: <https://github.com/watanabe3tipapa/cf-seedling/tree/main/experiments/cron-ping>
+- 解説ガイド: [Gadget 62：Cron で定期実行する](../guides/62-cron-scheduled.qmd)
+:::
+
+## これは何か
+
+Cron Ping は、5分ごとに定期実行され、実行のたびに結果を KV へ書く最小の定期処理です。
+画面で「最後にいつ実行されたか」が見えるため、定期実行が本当に動いているかを
+公開 URL から確認します。
+
+## 実際の画面
+
+<iframe src="https://cf-seedling-cron-ping.watanabe3ti.workers.dev/" title="Cron Ping のライブデモ" style="width:100%;height:360px;border:1px solid #ddd;border-radius:12px;background:#fff;" loading="lazy"></iframe>
+
+↑ 埋め込みが表示されない場合は [公開 URL](https://cf-seedling-cron-ping.watanabe3ti.workers.dev/) を直接開いてください。
+
+## 設定とコード
+
+```ts
+triggers: [
+  triggers.scheduled({ schedule: "*/5 * * * *" }),
+],
+env: {
+  RUNS: bindings.kv(),
+},
+```
+
+```ts
+async scheduled(controller: ScheduledController, env: Env, ctx: ExecutionContext): Promise<void> {
+  const record = {
+    cron: controller.cron,
+    scheduledTime: new Date(controller.scheduledTime).toISOString(),
+    executedAt: new Date().toISOString(),
+  };
+  ctx.waitUntil(env.RUNS.put("last", JSON.stringify(record)));
+}
+```
+
+- `controller.cron` は発火した cron 式、`scheduledTime` は予定時刻です
+- 書き込みは `ctx.waitUntil` で行います
+- 確認口は `GET /api/last`（未実行なら `not-run-yet`）
+
+## ローカル手動発火の注意（実測）
+
+`cf dev` の Local Explorer API には scheduled を手動で発火する口がありますが、
+この環境では本体なしでは型エラー、本体（`{"cron": "..."}`）を付けても
+「owner unavailable」で発火できませんでした。
+ローカルで詰まった場合は、本番で時刻境界を待つ方が確実です。
+
+## 検証結果
+
+| 項目 | 結果 |
+|---|---|
+| `pnpm run check` / `cf build` | 成功 |
+| `cf deploy` | 成功（Version ID `1088ad83-22e9-4481-91cb-247a42b11014`、KV 自動プロビジョン） |
+| デプロイ出力 | `schedule: */5 * * * *` を表示 |
+| 本番の実行確認 | 境界時刻を過ぎて `/api/last` が実行レコードを返すことを確認 |
+| ローカル手動発火 | Explorer API では発火できず（上記） |
+
+## 次に読む
+
+- 解説ガイド → [Gadget 62：Cron で定期実行する](../guides/62-cron-scheduled.qmd)
+- 結果の置き場所 → [実践例：KV Counter](kv-counter.qmd)
+- 非同期のもう一形態 → [実践例：Queue Jobs](queue-jobs.qmd)

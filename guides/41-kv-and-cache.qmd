@@ -60,7 +60,7 @@ if (cached !== null) return new Response(cached);
 
 ### 3. CDN キャッシュでフロントを高速化
 
-- Cloudflare 配下の静的配信（Images / サイト）は自動キャッシュされる
+- Cloudflare 配下の静的配信（Images / サイト）は自動でキャッシュします
 - キャッシュさせたくない動的レスポンスには `Cache-Control: no-store` を明示
 
 ```js
@@ -73,7 +73,7 @@ new Response(body, {
 ## cf 1.0 での自動プロビジョン（実践例）
 
 `bindings.kv()`（引数なし）で宣言すると、`cf deploy` 時に namespace が
-自動作成されます（[実践例：KV Counter](../works/kv-counter.qmd)）。
+自動作成します（[実践例：KV Counter](../works/kv-counter.qmd)）。
 Carousel Navi のお気に入り同期でも同じ形を使っています。
 
 書き込み直後の読み取りが古いまま返ることも実測しています。

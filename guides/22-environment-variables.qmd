@@ -26,7 +26,7 @@ description: "Cloudflare OS の運用手順で出る環境変数の意味・値�
 |---|---|---|---|
 | `ADMINS` | 管理者の一覧（ログイン許可リストではない） | `["you@example.com"]`（JSON 配列） | 素の文字列は JSON 解釈に失敗。既定 `["admin"]` は開発用 |
 | `AUTH_GATEKEEPERS` | サインインに使う Gatekeeper の allowlist | `cloudflare,google,github` | 空だと OAuth サインインは出ない |
-| `DISABLE_PASSWORD_AUTH` | パスワード認証を隠す | `true` | `AUTH_GATEKEEPERS` が空だと無視される（ロックアウト防止） |
+| `DISABLE_PASSWORD_AUTH` | パスワード認証を隠す | `true` | `AUTH_GATEKEEPERS` が空だと無視します（ロックアウト防止） |
 | `GITHUB_CLIENT_ID` / `_SECRET` | GitHub OAuth | （設定値を入れる） | Secret は git 管理外 |
 | `GOOGLE_CLIENT_ID` / `_SECRET` | Google OAuth | （設定値を入れる） | コールバック URL 完全一致 |
 | `VITE_BACKEND_HOST` | 開発時の backend ホスト | `localhost:9000` | ポート指定と整合させる |
@@ -73,7 +73,7 @@ env | grep -iE "github|google|admin"
 - [ ] `.dev.vars` が gitignored
 - [ ] `ADMINS` が JSON 配列になっている
 - [ ] サインアップと認証方式を意図通りに設定した
-- [ ] 再起動で注入されることを確認済み
+- [ ] 再起動で注入を確認済み
 
 ## 出典
 

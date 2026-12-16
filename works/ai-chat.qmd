@@ -1,0 +1,93 @@
+---
+title: "実践例：AI Chat（Workers AI と KV 履歴）"
+description: "Workers AI で小さなチャットを作り、会話履歴を KV に保存して文脈を持続させた記録。無料で使えるモデルの選定も含める"
+---
+
+::: {.callout-note title="検証状態"}
+最終確認日: 2026-12-13 / 対象: `cf` 1.1.0、Workers AI（`@cf/meta/llama-3.2-3b-instruct`）。
+`cf build` / `cf deploy` を実機で実行し、公開 URL で2ターンの会話と履歴取得を確認済みです。
+AI の応答品質や無料枠の消費はモデルと利用量で変わります。
+:::
+
+::: {.callout-tip title="公開中"}
+- ツール: <https://cf-seedling-ai-chat.watanabe3ti.workers.dev/>
+- コード: <https://github.com/watanabe3tipapa/cf-seedling/tree/main/experiments/ai-chat>
+:::
+
+## これは何か
+
+AI Chat は、Workers AI との小さなチャットです。
+
+- 質問を送ると AI が日本語で短く答える
+- 会話履歴を KV に保存し、次回も文脈を持続させる（有効期間24時間）
+- セッションはブラウザが生成する ID で分け、アカウントは不要
+
+## 実際の画面
+
+<iframe src="https://cf-seedling-ai-chat.watanabe3ti.workers.dev/" title="AI Chat のライブデモ" style="width:100%;height:480px;border:1px solid #ddd;border-radius:12px;background:#fff;" loading="lazy"></iframe>
+
+↑ 埋め込みが表示されない場合は [公開 URL](https://cf-seedling-ai-chat.watanabe3ti.workers.dev/) を直接開いてください。
+
+## 設定ファイル
+
+```ts
+env: {
+  AI: bindings.ai(),
+  HISTORY: bindings.kv(),
+},
+```
+
+cf は初回デプロイ時に KV を自動プロビジョンします。
+
+## 履歴の持ち方
+
+```ts
+const history = await loadHistory(env, session);   // KV から直近の会話を読む
+const messages = [
+  { role: "system", content: SYSTEM_PROMPT },
+  ...history,
+  { role: "user", content: message },
+];
+const result = await env.AI.run(AI_MODEL, { messages });
+// 往復を KV へ保存（直近10往復、TTL 24時間）
+await env.HISTORY.put(`session:${session}`, JSON.stringify(next), {
+  expirationTtl: HISTORY_TTL_SECONDS,
+});
+```
+
+- 履歴は直近10往復だけをプロンプトに入れます（長すぎる文脈を避ける）
+- 保存時は `expirationTtl` で24時間の有効期間を付けます
+
+## モデル選定の実測（無料枠で使えるもの）
+
+当初は Carousel Navi の要約と同じ `@cf/meta/llama-3.1-8b-instruct` を想定しましたが、
+このアカウントでは使えませんでした（`cf ai run <model> --help` で
+「not found, or this account can't access it」と表示）。
+
+アクセスできたモデルの例（2026-12-12 時点）:
+
+| モデル | 可否 |
+|---|---|
+| `@cf/meta/llama-3.1-8b-instruct` | 使えない（このアカウント） |
+| `@cf/meta/llama-3.2-3b-instruct` | 使える（採用） |
+| `@cf/meta/llama-3.2-1b-instruct` | 使える |
+| `@cf/mistral/mistral-7b-instruct-v0.1` | 使える |
+
+モデル名は時期で変わります。使う前に `cf ai models list` や
+`cf ai run <model> --help` でアクセス可否を確認するのが安全です。
+
+## 検証結果
+
+| 項目 | 結果 |
+|---|---|
+| `pnpm run check` / `cf build` | 成功 |
+| `cf deploy` | 成功（Version ID `6b53e471-0d3f-468b-ad6b-39ed48366f77`、KV 自動プロビジョン） |
+| 1往復目 | 「自己紹介を1文で」→ 回答を返す |
+| 2往復目 | 「今のは何についてでしたか？」→ 文脈を踏まえて回答 |
+| `GET /api/history` | 保存された4メッセージ（user/assistant ×2）を取得 |
+
+## 次に読む
+
+- Workers AI の基礎 → [Gadget 38：Workers AI 活用法](../guides/38-workers-ai.qmd)
+- 要約での利用例 → [実践例：Carousel Navi を cf 1.0 へ移行する](carousel-navi.qmd)
+- 履歴の置き場所（KV）の性質 → [実践例：KV Counter](kv-counter.qmd)

@@ -10,7 +10,7 @@ description: "cf を GitHub Actions とコーディングエージェントに�
 :::
 
 `cf` は、人間が対話的に使うだけでなく、CI とコーディングエージェントから
-使われることを前提に設計されています。API コマンドは JSON を stdout、
+エージェントに使わせる前提で設計しています。API コマンドは JSON を stdout、
 進捗を stderr に出すため、パイプラインやエージェントが結果を扱いやすいのが特徴です。
 
 ## 目的
@@ -46,7 +46,7 @@ cf deploy --dry-run
 ```
 
 `--dry-run` はビルドと検証を行い、アップロードも API リクエストも行いません。
-認証不要なので、fork からの PR でも実行できます。
+認証不要なので、fork からの PR でも実行します。
 
 ### 3. main ではビルドしてデプロイする
 
@@ -55,7 +55,7 @@ cf build --mode production
 cf deploy --prebuilt --mode production
 ```
 
-`--prebuilt` を使うと、ビルド済みの Build Output をそのままデプロイできます。
+`--prebuilt` を使うと、ビルド済みの Build Output をそのままデプロイします。
 build と deploy の `--mode` は一致させます。
 
 GitHub Actions の最小例は [Gadget 59](../guides/59-cf-build-deploy-ci.qmd) にあります。
@@ -94,7 +94,7 @@ Workers / Durable Objects などの上限やメールアラートを設定して
 |---|---|---|
 | PR の CI で認証エラー | fork の PR に Secrets がない | PR は `--dry-run` のみにする |
 | デプロイがモード不一致で止まる | build と deploy の `--mode` が違う | 同じモードを指定する |
-| 既存 Wrangler 設定が無視される | 移行前にプロジェクトコマンドを実行した | 変更を戻し、`cf migrate` を先に実行する |
+| 既存 Wrangler 設定を無視する | 移行前にプロジェクトコマンドを実行した | 変更を戻し、`cf migrate` を先に実行する |
 | エージェントが存在しないコマンドを実行する | コマンドを推測している | `cf cli search` → `cf schema` を必須にする |
 | 意図しないリソースが消える | `--force` の意味を誤解している | 削除前に `--help` を確認する |
 | 課金が想定より増える | 上限・アラート未設定 | アカウント単位の上限や通知を設定する |

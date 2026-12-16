@@ -1,0 +1,103 @@
+---
+title: "Gadget 63：Pages と Workers Assets の使い分け"
+description: "静的サイトの置き場所として Pages と Workers Static Assets（assets-only）を比べ、実践例ベースで選定基準を整理する"
+---
+
+::: {.callout-note title="検証状態"}
+最終確認日: 2026-12-13 / 対象: `cf` 1.1.0、Workers Static Assets。
+[実践例：Assets Only](../works/assets-only.qmd) と Carousel Navi（Worker＋静的アセット同居）を実機で確認しています。
+Pages 側の仕様は公式ドキュメントが変わりやすいため、選定前に最新情報を確認してください。
+:::
+
+静的サイトを公開する手段は主に2つあります。
+このページは、どちらを選ぶべきかを実践例で確かめた差分から整理します。
+
+## 目的
+
+- Pages と Workers Assets（assets-only）の違いを説明できる
+- 「API と同居させたい」場合にどちらへ寄せるか判断できる
+- assets-only Worker の最小構成（コードなし）を書ける
+
+## 前提条件
+
+- Workers の基礎（[36](36-workers-basics.qmd)）
+- 静的アセットの設定（[実践例：Carousel Navi](../works/carousel-navi.qmd) の移行記録）
+
+## 比較表
+
+| 観点 | Cloudflare Pages | Workers Assets（assets-only） |
+|---|---|---|
+| コード形態 | 静的サイト中心（Git連携の自動ビルド） | Worker と一緒に配る静的アセット |
+| 動的処理 | 別途（Functions等） | 同じ Worker の `/api/*` と同居できる |
+| ビルド | Pages 側の自動ビルド | Vite 等のビルド出力をそのまま使う |
+| 設定の置き場所 | デプロイ単位の設定 | `cloudflare.config.ts`（entrypoint なしも可） |
+| 向く用途 | ドキュメント等の静的サイト単体 | API と画面を1デプロイにまとめたい |
+
+## assets-only Worker の最小構成（実測）
+
+Worker コードを持たず、静的アセットだけを公開する形です。
+
+```ts
+import { defineConfig } from "cf/config";
+
+// entrypoint を持たない assets-only Worker。
+// 静的アセットの置き場所は Vite のビルド出力が決める。
+export default defineConfig({
+  worker: {
+    name: "cf-seedling-assets-only",
+    compatibilityDate: "2026-12-09",
+  },
+});
+```
+
+- `entrypoint` を省略します（静的アセットだけの Worker）
+- ビルドは client 側だけが走り、SSR バンドルは生成されません
+- `cf deploy` の出力は `Total Upload: 0.00 KiB`（Worker 本体なし）で、アセットだけが上がります
+
+## API と同居させる場合（Carousel Navi の形）
+
+Worker コードがある場合は、静的アセットと API を1つのデプロイにまとめられます。
+
+```ts
+assets: {
+  // API だけ Worker を先に通し、画面は静的アセットを優先する
+  runWorkerFirst: ["/api/*"],
+}
+```
+
+- `/api/*` は Worker、`/` 以下は Vite のビルド出力（`public/` を含む）
+- `assets.directory` は設定にありません。置き場所はビルドが決めます（[Carousel Navi](../works/carousel-navi.qmd)）
+
+## 選び方の目安
+
+1. 静的サイト単体で、Git 連携の自動ビルド・プレビューが欲しい → **Pages**
+1. API（Worker）と画面を同じデプロイ・同じ URL でまとめたい → **Workers Assets**
+1. まず最小で置いてみたい → **assets-only**（コードなしで公開できる）
+
+迷ったら「動的な処理が同居するか」で決めるのが速いです。
+
+## よくある失敗
+
+| 症状 | 原因 | 対処 |
+|---|---|---|
+| assets-only がデプロイできない | entrypoint が要ると思った | 省略可。Vite ビルドがアセットを出す |
+| 画面が 404 になる | 入口 HTML が `public/` のまま | Vite の入口はプロジェクト直下の `index.html` |
+| API がアセットに食われる | Worker 本体があるが優先順位が逆 | `runWorkerFirst: ["/api/*"]` を設定 |
+| デプロイ直後に 404 | 伝播待ち | 数秒〜数十秒待って再確認する |
+
+## 確認
+
+- [ ] assets-only（コードなし）でページと CSS を配信する
+- [ ] Worker 同居型では `/api/*` が Worker、`/` がアセットで返る
+- [ ] 用途（静的単体か、API同居か）で Pages / Assets を選べる
+
+## 出典
+
+- Workers Static Assets 公式ドキュメント: https://developers.cloudflare.com/workers/static-assets/
+- 実践例: https://cf-seedling-assets-only.watanabe3ti.workers.dev/
+
+## 次に読む
+
+- 実践例（コードなし）→ [Assets Only](../works/assets-only.qmd)
+- 実践例（同居型）→ [Carousel Navi](../works/carousel-navi.qmd)
+- 設定の読み方 → [config.ts 特集：基本形を読む](../config/02-anatomy.qmd)

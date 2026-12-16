@@ -95,6 +95,9 @@ website:
           - works/do-counter.qmd
           - works/r2-files.qmd
           - works/queue-jobs.qmd
+          - works/cron-ping.qmd
+          - works/assets-only.qmd
+          - works/ai-chat.qmd
           - works/carousel-navi.qmd
       - section: "基本セットアップ"
         contents:
@@ -155,6 +158,9 @@ website:
           - guides/43-dns-and-security.qmd
           - guides/44-vectorize-and-ai.qmd
           - guides/61-queues.qmd
+          - guides/62-cron-scheduled.qmd
+          - guides/63-pages-vs-assets.qmd
+          - guides/64-versions-and-rollback.qmd
       - section: "cf CLI 1.0 リファレンス"
         contents:
           - guides/56-cf-cli-1.0.qmd

@@ -88,13 +88,13 @@ cf zones list
 ```
 
 結果は **stdout に JSON**、進捗やプロンプトは **stderr** に出ます。
-ファイルに保存するときは、そのままリダイレクトできます。
+ファイルに保存するときは、そのままリダイレクトします。
 
 ```bash
 cf zones list > zones.json
 ```
 
-`jq` がある場合は、ゾーン名だけを抽出できます。
+`jq` がある場合は、ゾーン名だけを抽出します。
 
 ```bash
 cf zones list | jq -r '.[].name'
@@ -121,14 +121,14 @@ CI では 1 の API トークンを使います。`.env` はコミットしな�
 | サインインできない | ブラウザを開けない環境 | `cf auth login --no-browser` を使う |
 | アカウントが選べない | 複数アカウントにアクセスできる | `CLOUDFLARE_ACCOUNT_ID` を設定する |
 | Bun で設定読み込みに失敗する | Bun 非対応 | Node.js で実行する |
-| API トークンが使われない | プロファイルより環境変数が優先される | `CLOUDFLARE_API_TOKEN` を確認する |
+| API トークンを使わない | プロファイルより環境変数を優先する | `CLOUDFLARE_API_TOKEN` を確認する |
 
 ## 確認
 
 - [ ] `cf --version` が 1.0 系を返す
 - [ ] `cf auth whoami` が自分のアカウントを返す
 - [ ] `cf zones list` が JSON を返す
-- [ ] `cf zones list > zones.json` で標準出力だけが保存される
+- [ ] `cf zones list > zones.json` で標準出力だけを保存する
 - [ ] `.env` やトークンをリポジトリにコミットしていない
 
 ## 出典

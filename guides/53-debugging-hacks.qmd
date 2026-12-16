@@ -75,7 +75,7 @@ cat packages/workshop-backend/wrangler.dev.jsonc   # バインディング確認
 ```
 
 「見た場所（DevTools / ログ / 生成 config）」を明記すると、
-次回は見た順序から再現できます（報告の型は [33](33-template-bug-report.qmd)）。
+次回は同じ順序で再現します（報告の型は [33](33-template-bug-report.qmd)）。
 
 ## よくある失敗
 

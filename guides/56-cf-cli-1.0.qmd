@@ -105,7 +105,7 @@ cf migrate              # 移行実行
 | 設定ファイルで警告が出る | `package.json` に `"type": "module"` がない | `"type": "module"` を追加する |
 | `cf dev` が既存設定を無視した | Wrangler プロジェクトを未移行のまま実行した | 変更を戻し、先に `cf migrate` を実行する |
 | CI で認証できない | 対話ログインを前提にしている | `CLOUDFLARE_API_TOKEN` と `CLOUDFLARE_ACCOUNT_ID` を設定する |
-| 破壊的コマンドが中止される | 非対話セッションで `--force` がない | 内容を確認したうえで `--force` を付ける |
+| 破壊的コマンドを中止する | 非対話セッションで `--force` がない | 内容を確認したうえで `--force` を付ける |
 | 別の `cf` コマンドと衝突する | 同名の別ツールが PATH にある | `cloudflare` コマンドを使う |
 
 ## 確認

@@ -1,0 +1,19 @@
+{
+  "name": "cf-seedling-assets-only",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "description": "Worker コードなしで静的アセットだけを公開する assets-only Worker の実験。",
+  "scripts": {
+    "dev": "cf dev",
+    "build": "cf build",
+    "deploy": "cf deploy",
+    "check": "cf workers types && tsc --noEmit"
+  },
+  "devDependencies": {
+    "@cloudflare/vite-plugin": "^2.0.1",
+    "cf": "^1.1.0",
+    "typescript": "^7.0.2",
+    "vite": "^8.4.2"
+  }
+}

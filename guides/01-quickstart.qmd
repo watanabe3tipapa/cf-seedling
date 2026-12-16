@@ -56,7 +56,7 @@ pnpm run-local
 ```
 
 最後に `Starting: wrangler dev [...]` が出れば成功。
-ブラウザで **http://localhost:8787** を開くと UI が表示されます。
+ブラウザで **http://localhost:8787** を開くと UI を表示します。
 
 ### TypeB：QNAP NAS で常時起動する（ショートカット）
 
@@ -91,7 +91,7 @@ QNAP の場合はストレージ設計や永続化（`.wrangler/` の退避）�
 ## 確認
 
 - [ ] `pnpm run-local` がエラーなく立ち上がる
-- [ ] `http://localhost:8787`（または `http://<NAS-IP>:8787`）で UI が表示される
+- [ ] `http://localhost:8787`（または `http://<NAS-IP>:8787`）で UI を表示する
 - [ ] 新規ワークスペースを作り、Gadget を 1 個作れる
 
 ## 出典

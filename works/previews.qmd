@@ -92,7 +92,7 @@ pnpm exec cf deploy --prebuilt
 
 - ビルドを 1 回だけ行い、**検証した成果物そのもの**をデプロイできる
 - 「ビルドは通ったが、デプロイ時に再ビルドして中身が違う」を防げる
-- CI では「build ジョブで成果物を作る → deploy ジョブで `--prebuilt`」と分けられる
+- CI では「build ジョブで成果物を作る → deploy ジョブで `--prebuilt`」と分けます
 
 このサイトの `experiments.yml` は現在、dry-run までの自動確認です。
 実際に CI からデプロイする場合は、この分離が土台になります。

@@ -55,7 +55,7 @@ export default {
 ### 3. 起動して bind を確認
 
 ```bash
-pnpm run-local        # 自動で service binding に含まれる
+pnpm run-local        # 自動で service binding に含めます
 # backend 側から GATEKEEPER_MYSVC が利用できることを確認
 ```
 
@@ -87,10 +87,10 @@ bind されない場合は、実装の中身より先に「名前と配置」（
 
 ## 確認
 
-- [ ] 自作 Gatekeeper が `pnpm run-local` で bind される
+- [ ] 自作 Gatekeeper を `pnpm run-local` で bind する
 - [ ] UI から接続 → 外部 API 呼び出しが成功する
 - [ ] README（設定値・スコープ・注意）がある
-- [ ] bind されるか最小確認（名前・配置）を実装より先に済ませた
+- [ ] bind できるか最小確認（名前・配置）を実装より先に済ませた
 
 ## 出典
 

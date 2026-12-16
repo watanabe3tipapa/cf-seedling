@@ -63,7 +63,7 @@ cd cloudflare-os && pnpm install --frozen-lockfile && pnpm run-local &
 「復元できるか」を一度は試します。
 
 - [ ] バックアップ tarball の中身に `.wrangler` が入っている
-- [ ] 復元後にワークスペース／Gadget が表示される
+- [ ] 復元後にワークスペース／Gadget を表示する
 - [ ] `.dev.vars` の連携が再び有効
 
 
@@ -78,7 +78,7 @@ cd cloudflare-os && pnpm install --frozen-lockfile && pnpm run-local &
 | 中身の確認 | `tar tzf cfos-backup-2026-12-12.tgz` で `.wrangler` / `.dev.vars` を確認 |
 | 復元後に見たもの | ワークスペース表示 / Gadget 一覧 / ログイン可否 |
 
-展開テストは本番を壊さずにできます。
+展開テストは本番を壊さずに実行します。
 
 ```bash
 mkdir -p /tmp/cfos-restore-test

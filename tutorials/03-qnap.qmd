@@ -80,7 +80,7 @@ AI リソースを使える可能性があります。
 - パスワード認証は既定で有効
   - OAuth のみにするなら `AUTH_GATEKEEPERS=cloudflare,google,github` と
     `DISABLE_PASSWORD_AUTH=true` をセットで設定する
-  - `AUTH_GATEKEEPERS` が空だと、ロックアウト防止のため `DISABLE_PASSWORD_AUTH` は無視される
+  - `AUTH_GATEKEEPERS` が空だと、ロックアウト防止のため `DISABLE_PASSWORD_AUTH` は無視します
 - Cloudflare Access を使う構成では、Access が認証を担当し、
   パスワード認証とサインアップは無効になる
 

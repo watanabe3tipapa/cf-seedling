@@ -1,0 +1,110 @@
+---
+title: "Gadget 64：バージョンとロールバック"
+description: "Worker のバージョン（版）とデプロイメント（流量）の違い、percentage 分割での段階公開とロールバックを実測ベースで整理する"
+---
+
+::: {.callout-note title="検証状態"}
+最終確認日: 2026-12-13 / 対象: `cf` 1.1.0、実験プロジェクト `experiments/hello-worker`。
+`cf workers versions create` と `cf workers deployments create`（公開→前バージョンへのロールバック）まで実機で確認しています。
+手順の実践版は [CLI 入門 7](../cli/07-previews-and-versions.qmd) にもあります。
+:::
+
+Worker の公開には「版を作る」と「流量を切り替える」が分かれています。
+このページでは、その2層を分けて理解し、段階公開とロールバックができるようにします。
+
+## 目的
+
+- バージョン（版）とデプロイメント（流量配分）の違いを説明できる
+- 公開前にその版だけを URL で確認できる
+- 流量を分けて段階公開し、問題時に前版へ戻せる
+
+## 前提条件
+
+- 通常のデプロイ（`cf deploy`）を一度は実行している
+- 手順の実践版: [CLI 入門 7：プレビューとバージョンで確かめる](../cli/07-previews-and-versions.qmd)
+
+## 概念：バージョンとデプロイメント
+
+| 概念 | 意味 | 作り方 |
+|---|---|---|
+| バージョン | Worker のコードと設定の版（ID付きスナップショット） | `cf workers versions create` または `cf deploy` |
+| デプロイメント | その版へ何%の流量を向けるかの割当て | `cf workers deployments create` |
+| バージョン URL | 版ごとに確認できる URL | 版を作るたびに発行します |
+
+通常の `cf deploy` は「新しい版を作って、流量100%を向ける」までを一括で行います。
+このページの流れは、その一括を2段に分けたものです。
+
+## 手順
+
+### 1. 版だけを作る（公開しない）
+
+```bash
+pnpm exec cf workers versions create
+```
+
+出力にバージョン ID と専用プレビュー URL が出ます。この URL で中身を確認します。
+
+```text
+Worker Version ID: f1003b2e-51aa-46c4-823c-78dbe6153036
+Version Preview URL: https://f1003b2e-cf-seedling-hello-worker.watanabe3ti.workers.dev
+```
+
+### 2. 流量を切り替える
+
+```bash
+pnpm exec cf workers deployments create \
+  --worker cf-seedling-hello-worker \
+  --strategy percentage \
+  --versions '[{"version_id":"f1003b2e-51aa-46c4-823c-78dbe6153036","percentage":100}]'
+```
+
+`--versions` の JSON で「どの版を何%」を指定します（合計100）。
+段階公開なら旧版と新版を分けて指定し、様子を見て配分を変えます。
+
+### 3. ロールバックする
+
+前のバージョンを指定して新しいデプロイメントを作るだけです。
+再ビルドは不要で、指定した版がそのまま流量を受けます。
+
+```bash
+pnpm exec cf workers deployments create \
+  --worker cf-seedling-hello-worker \
+  --strategy percentage \
+  --versions '[{"version_id":"<前のバージョンID>","percentage":100}]'
+```
+
+## 通常デプロイとの使い分け
+
+| 場面 | 向く方法 |
+|---|---|
+| 小さな変更をすぐ公開したい | `cf deploy`（版作成＋100%切替を一括） |
+| 公開前に版専用 URL で確認したい | `versions create` → 確認 → `deployments create` |
+| 影響範囲を小さく段階公開したい | `deployments create` で percentage 分割 |
+| 問題が出た版からすぐ戻したい | 前のバージョンでデプロイメントを作る |
+
+## よくある失敗
+
+| 症状 | 原因 | 対処 |
+|---|---|---|
+| 版を作ったのに本番が変わらない | 流量はまだ古い版のまま | `deployments create` で切り替える |
+| percentage の合計が合わない | 指定ミス（合計100が必須） | JSON の合計を確認する |
+| 戻す版の ID が分からない | 版 ID を控えていない | デプロイ時に出る Version ID を記録する |
+| 設定だけ変えて版が効かない | 非バージョン設定（logpush等）は次回デプロイで反映と出力に明記 | 出力を読んで切り替え方法を確認する |
+
+## 確認
+
+- [ ] 版だけを作り、専用 URL で中身を確認した
+- [ ] デプロイメントでその版へ流量を向けた
+- [ ] 前のバージョンへ戻すデプロイメントを作れた
+- [ ] 版 ID とデプロイメント ID を記録に残した
+
+## 出典
+
+- Workers のバージョンとデプロイメント公式ドキュメント: https://developers.cloudflare.com/workers/versions-and-deployments/
+- 実践手順: [CLI 入門 7：プレビューとバージョンで確かめる](../cli/07-previews-and-versions.qmd)
+
+## 次に読む
+
+- プレビューでの確認 → [CLI 入門 7：プレビューとバージョンで確かめる](../cli/07-previews-and-versions.qmd)
+- ビルドとデプロイの分離 → [Gadget 59：cf のビルド・デプロイと CI](59-cf-build-deploy-ci.qmd)
+- 実践例での実験 → [実践例：プレビューと事前ビルド](../works/previews.qmd)

@@ -61,7 +61,7 @@ export default defineConfig({
 
 ## 自動プロビジョンの実測
 
-`cf deploy --dry-run` の時点では、次のように「要プロビジョン」と表示されます。
+`cf deploy --dry-run` の時点では、次のように「要プロビジョン」と表示します。
 
 ```text
 The following bindings need to be provisioned:
@@ -79,7 +79,7 @@ Uploaded cf-seedling-kv-counter
 ```
 
 出力には「ID を設定ファイルに書いてもよいが、書かなくても次回以降のデプロイは動作する」と
-案内されます。namespace をコードの外で先に作る運用もできますが、
+案内を表示します。namespace をコードの外で先に作る運用も選べますが、
 小さな実験ではこの自動プロビジョンで十分です。
 
 ## Worker 側

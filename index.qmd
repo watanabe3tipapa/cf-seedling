@@ -93,7 +93,7 @@ Wrangler からの移行までを、専用コーナーで掘り下げます。
 ## Cloudflare 図鑑（6 枚）
 
 文章だけでは見失いやすい全体像を、インタラクティブな図で眺めるセクションです。
-ズーム、検索、テーマ切替、関係のトレースができます。
+ズーム・検索・テーマ切替・関係のトレースを操作します。
 
 | # | 図 | 種類 |
 |---|---|---|
@@ -104,7 +104,7 @@ Wrangler からの移行までを、専用コーナーで掘り下げます。
 | 5 | [Worker のデプロイと復帰](zukan/05-worker-lifecycle.qmd) | ライフサイクル |
 | 6 | [データサービスの使い分け](zukan/06-data-services.qmd) | データフロー |
 
-## 実践例（9 本）
+## 実践例（12 本）
 
 Cloudflare に実際に置いて動かした小さなプロダクトです。
 ガイドで扱った Workers、静的アセット、キャッシュ、外部 API 連携を、
@@ -120,9 +120,12 @@ Cloudflare に実際に置いて動かした小さなプロダクトです。
 | [DO Counter](works/do-counter.qmd) | Durable Objects の厳密カウンタ（KVとの対比） | [Workers](https://cf-seedling-do-counter.watanabe3ti.workers.dev/) |
 | [R2 Files](works/r2-files.qmd) | R2 ファイル保存の実験（ローカル検証済み。本番は要有効化） | [実験記録](works/r2-files.qmd) |
 | [Queue Jobs](works/queue-jobs.qmd) | Queues の producer/consumer（非同期ジョブ） | [Workers](https://cf-seedling-queue-jobs.watanabe3ti.workers.dev/) |
+| [Cron Ping](works/cron-ping.qmd) | 5分ごとの定期実行を KV に記録して確認する実験 | [Workers](https://cf-seedling-cron-ping.watanabe3ti.workers.dev/) |
+| [Assets Only](works/assets-only.qmd) | コードなしで静的アセットだけを公開する最小構成 | [Workers](https://cf-seedling-assets-only.watanabe3ti.workers.dev/) |
+| [AI Chat](works/ai-chat.qmd) | Workers AI と KV 履歴の小さなチャット | [Workers](https://cf-seedling-ai-chat.watanabe3ti.workers.dev/) |
 | [Carousel Navi](works/carousel-navi.qmd) | 国立国会図書館「リサーチ・ナビ」を carousel でめぐるビューア。Wrangler から cf 1.0 への移行記録も兼ねる | [Workers](https://cf-seedling-carousel-navi.watanabe3ti.workers.dev/) |
 
-## Gadget 一覧（59 本）
+## Gadget 一覧（62 本）
 
 「Gadget」は、ここでは 1 トピック 1 ページの実践ガイドを指します。
 すべてのページを同じテンプレート（目的 / 前提条件 / 手順 / よくある失敗 / 確認 / 次に読む）で揃えています。
@@ -142,7 +145,7 @@ Cloudflare に実際に置いて動かした小さなプロダクトです。
 | 04 | [04-gatekeeper-integration](guides/04-gatekeeper-integration.qmd) | Gatekeeper 連携と「やってはいけない設定」 |
 | 09 | [09-access-control-recipes](guides/09-access-control-recipes.qmd) | 目的別アクセス制御レシピ |
 | 10 | [10-common-misconfigurations](guides/10-common-misconfigurations.qmd) | 典型設定ミス一覧（再発防止） |
-| 12 | [12-security-hardening](guides/12-security-hardening.qmd) | 最小権限・FW・不要機能の切り方 |
+| 12 | [12-security-hardening](guides/12-security-hardening.qmd) | 最小権限・ファイアウォール・不要機能の切り方 |
 
 ### ネットワーク・TLS
 
@@ -209,6 +212,9 @@ Cloudflare に実際に置いて動かした小さなプロダクトです。
 | 43 | [43-dns-and-security](guides/43-dns-and-security.qmd) | DNS のフル活用と WAF |
 | 44 | [44-vectorize-and-ai](guides/44-vectorize-and-ai.qmd) | Vectorize で RAG を構成 |
 | 61 | [61-queues](guides/61-queues.qmd) | Queues で非同期処理（producer/consumer） |
+| 62 | [62-cron-scheduled](guides/62-cron-scheduled.qmd) | Cron で定期実行する |
+| 63 | [63-pages-vs-assets](guides/63-pages-vs-assets.qmd) | Pages と Workers Assets の使い分け |
+| 64 | [64-versions-and-rollback](guides/64-versions-and-rollback.qmd) | バージョンとロールバック |
 
 ### cf CLI 1.0
 
@@ -263,6 +269,9 @@ Cloudflare OS 本体は Wrangler と Vite で動く別系統のプロジェク�
 - `experiments/do-counter/` — Durable Objects の厳密カウンタ
 - `experiments/r2-files/` — R2 ファイル保存の実験（ローカル検証済み）
 - `experiments/queue-jobs/` — Queues の非同期ジョブ
+- `experiments/cron-ping/` — Cron の定期実行（結果を KV へ）
+- `experiments/assets-only/` — コードなしの静的アセット公開
+- `experiments/ai-chat/` — Workers AI と KV 履歴のチャット
 - `experiments/carousel-navi/` — cf 1.0 + Vite で公開中の Carousel Navi
 
 ```bash

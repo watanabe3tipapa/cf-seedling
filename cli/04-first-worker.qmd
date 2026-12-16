@@ -34,13 +34,13 @@ description: "cf init で Worker プロジェクトを作成し、cloudflare.con
 cf init my-worker
 ```
 
-対話でパッケージマネージャを選びます。スクリプトから実行する場合は指定できます。
+対話でパッケージマネージャを選びます。スクリプトから実行する場合は明示的に指定します。
 
 ```bash
 cf init my-worker --package-manager pnpm
 ```
 
-主に次のファイルが生成されます。
+主に次のファイルを生成します。
 
 | ファイル | 役割 |
 |---|---|
@@ -111,7 +111,7 @@ cf dev --port 8788
 cf workers types
 ```
 
-`.cloudflare/types/index.d.ts` にバインディングとランタイムの型が生成されます。
+`.cloudflare/types/index.d.ts` にバインディングとランタイムの型を生成します。
 プロジェクトの `check` スクリプトがある場合は、それを使うのが簡単です。
 
 ```bash
@@ -124,7 +124,7 @@ pnpm run check
 cf build
 ```
 
-Build Output は `.cloudflare/output/v1/` に出力されます。
+Build Output は `.cloudflare/output/v1/` へ出力します。
 この段階ではまだ Cloudflare にアップロードしていません。
 
 ### 6. デプロイ内容を検証する
@@ -145,7 +145,7 @@ cf deploy --dry-run
 | 型が補完されない | `.cloudflare/types` を `include` していない | `tsconfig.json` を確認する |
 | 変更が反映されない | 別のポートを見ている | `cf dev` が表示した URL を開く |
 | ビルドが通らない | 依存が未導入 | `pnpm install` などを実行する |
-| `.cloudflare/` がコミットされる | `.gitignore` に未追加 | `.cloudflare/` を追加する |
+| `.cloudflare/` をコミットする | `.gitignore` に未追加 | `.cloudflare/` を追加する |
 
 ## 確認
 
