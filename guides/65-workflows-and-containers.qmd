@@ -1,0 +1,122 @@
+---
+title: "Gadget 65：Workflows と Containers の概観"
+description: "durable な複数ステップ処理（Workflows）とコンテナ実行（Containers）を、実践例ベースで位置づける入口ガイド"
+---
+
+::: {.callout-note title="検証状態"}
+最終確認日: 2026-12-16 / 対象: `cf` 1.1.0、Cloudflare Workflows / Containers。
+Workflows は [実践例：Workflow Hello](../works/workflow-hello.qmd) でインスタンスの起動から完了まで実機確認しています。
+Containers は公式ドキュメントに基づく概観であり、デプロイ実測は未実施です。
+:::
+
+Workers の基本形（fetch / queue / cron）では扱いにくい処理が2つあります。
+時間がかかる複数ステップの処理と、既存のコンテナでしか動かない処理です。
+このページでは、その受け皿である **Workflows** と **Containers** を位置づけます。
+
+## 目的
+
+- Workflows が「何を durable にしてくれるか」を説明できる
+- Containers を使う場面と、使わない場面を分けられる
+- 最小の Workflow を起動して完了まで確認できる
+
+## 前提条件
+
+- Workers の基礎（[36](36-workers-basics.qmd)）
+- Durable Objects の基礎（[37](37-durable-objects.qmd)）— Workflows の土台をなぞるため
+- Cron（[62](62-cron-scheduled.qmd)）との違いが分かると読みやすい
+
+## Workflows とは
+
+長い処理をステップに分け、途中で止まっても続きから再開できる仕組みです。
+各ステップの結果は保存され、インスタンス単位で状態（queued / running / complete など）を
+いつでも確認します。
+
+```ts
+export class Greeter extends WorkflowEntrypoint<Env, GreeterParams> {
+  async run(event: WorkflowEvent<GreeterParams>, step: WorkflowStep): Promise<GreeterResult> {
+    const greeting = await step.do("greet", async () => `こんにちは、${event.payload.label}さん`);
+    await step.sleep("wait", "2 seconds");
+    const finishedAt = await step.do("finish", async () => new Date().toISOString());
+    return { greeting, finishedAt };
+  }
+}
+```
+
+- `step.do` — 結果を記録するステップ（再実行しても結果を使い回します）
+- `step.sleep` — 処理の途中で待つ（待機中もインスタンスが残る）
+- インスタンスは `create()` で起動し、`status()` で状態を確認します
+
+設定ではクラスを export として宣言します（自分の Worker からは `ctx.exports` で呼びます）。
+
+```ts
+exports: {
+  Greeter: exports.workflow({ name: "greeter" }),
+},
+```
+
+## Containers とは
+
+既存のコンテナイメージを Cloudflare 上で動かす仕組みです。
+Durable Object と組み合わせて、インスタンスごとにコンテナを割り当てます。
+
+向く場面:
+
+- 既存のバイナリ・ライブラリしか動かない処理
+- 特定の言語ランタイムやシステム系ツールが要る処理
+
+向かない場面（Workers で足りる）:
+
+- HTTP API だけの処理（[Gadget 36](36-workers-basics.qmd)）
+- 状態を持つ小さな処理（Durable Objects で足りる）
+
+::: {.callout-warning title="概観としての注意"}
+Containers は従量課金と運用（イメージ管理・起動時間）が伴います。
+このページではデプロイ実測をしていません。「まず Workers / DO / Workflows で足りるか」を
+先に考え、コンテナが要る理由が明確なときだけ検討するのが安全です。
+:::
+
+## 使い分けの目安
+
+| やりたいこと | 選ぶもの |
+|---|---|
+| 複数ステップの長い処理を確実に完走させたい | Workflows |
+| 同じ対象への同時アクセスを直列化したい | Durable Objects（[37](37-durable-objects.qmd)） |
+| 定期実行で軽く回したい | Cron（[62](62-cron-scheduled.qmd)） |
+| 既存コンテナをそのまま動かしたい | Containers |
+| HTTP に応答するだけの処理 | 通常の Worker（fetch） |
+
+## 手順（最小の Workflow を回す）
+
+1. `exports.workflow({ name })` でクラスを宣言する
+1. `WorkflowEntrypoint` を継承し、`run(event, step)` を書く
+1. `ctx.exports.<Name>.create({ id, params })` でインスタンスを起動する
+1. `instance.status()` をポーリングして `complete` と結果を確認する
+
+実働コードは [実践例：Workflow Hello](../works/workflow-hello.qmd) にあります。
+
+## よくある失敗
+
+| 症状 | 原因 | 対処 |
+|---|---|---|
+| 型チェックでインスタンスの型が合わない | `get()` が Promise を返す形を見落とした | `await ctx.exports.<Name>.get(id)` とする |
+| 状態が `queued` のまま進まない | 起動直後の伝播待ち | 間隔を空けてポーリングし直す |
+| ステップ結果が保存されない | `step.do` を使わず素の非同期で書いた | 記録したい処理は `step.do` に入れる |
+| Containers を選んで後悔する | Workers で足りた | まず上の使い分け表で十分か確かめる |
+
+## 確認
+
+- [ ] インスタンスを起動し、`queued → running → complete` を確認した
+- [ ] `step.do` の結果が完了時の出力に含まれる
+- [ ] Workflows / DO / Cron の使い分けを説明できる
+
+## 出典
+
+- Workflows 公式ドキュメント: https://developers.cloudflare.com/workflows/
+- Containers 公式ドキュメント: https://developers.cloudflare.com/containers/
+- 実践例: https://cf-seedling-workflow-hello.watanabe3ti.workers.dev/
+
+## 次に読む
+
+- 実践例 → [Workflow Hello](../works/workflow-hello.qmd)
+- 土台となる DO → [Gadget 37：Durable Objects 深掘り](37-durable-objects.qmd)
+- 定期実行との対比 → [Gadget 62：Cron で定期実行する](62-cron-scheduled.qmd)

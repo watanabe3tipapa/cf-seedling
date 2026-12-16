@@ -1,0 +1,89 @@
+---
+title: "実践例の設定を読む（比較解剖）"
+description: "hello-worker から Carousel Navi まで、実際に公開中の cloudflare.config.ts を並べて読み比べる総仕上げ"
+---
+
+この特集の5本は設定の部品を1つずつ見てきました。
+最後は、実際に公開している実験プロジェクトの設定を並べて読みます。
+部品が組み合わさるとき、どこを見れば全体像が掴めるかを確認します。
+
+## 読む順序（毎回この順で見る）
+
+1. `name` と `compatibilityDate` — どの Worker で、いつの実行モデルか
+1. `entrypoint` の有無 — コードを持つ Worker か、静的アセットだけか
+1. `exports` と `triggers` — 公開するクラスと、呼ばれるきっかけ
+1. `env` のバインディング一覧 — 外部の保存先と設定値
+1. デプロイ時に自動で作られるもの / 事前に作るもの — 運用の差分
+
+## 実践例の設定 一覧
+
+| プロジェクト | entrypoint | exports / triggers | env の中身 | 自動プロビジョン |
+|---|---|---|---|---|
+| hello-worker | あり | なし | `WORLD`（text） | なし |
+| kv-counter | あり | なし | `COUNTER`（kv） | KV を自動作成 |
+| d1-memo | あり | なし | `MEMOS`（d1・名前指定） | D1 を自動作成 |
+| do-counter | あり | `Counter`（sqlite） | なし（`ctx.exports`） | DO クラスを作成 |
+| queue-jobs | あり | queue consumer | `JOBS`（queue）／`RESULTS`（kv） | Queue と KV を自動作成 |
+| r2-files | あり | なし | `FILES`（r2・名前指定） | **されない**（事前作成が必要） |
+| cron-ping | あり | scheduled（5分間隔） | `RUNS`（kv） | KV を自動作成 |
+| ai-chat | あり | なし | `AI`（ai）／`HISTORY`（kv） | KV を自動作成 |
+| assets-only | **なし** | なし | なし | なし |
+| carousel-navi | あり | なし | `ASSETS`／`FAVORITES`（kv）／`AI`（ai）／`CRD_API_ORIGIN`／`NDL_LIB_ID`（text） | KV を自動作成 |
+
+## 読み方のポイント
+
+### 1. `entrypoint` の有無で形態が決まる
+
+- 省略すると assets-only（静的アセットだけ）。Worker コードは生成されません
+- import すると型推論の起点になります（`with { type: "cf-worker" }`）
+
+### 2. `env` バインディングは「つなぎ目」だけを書く
+
+実値や ID を直書きせず、ビルダー（`bindings.kv()`、`bindings.d1({name})` など）で宣言します。
+型は `cf workers types` が生成し、Worker 側の `env` に反映されます。
+
+### 3. `exports` と `triggers` は「呼ばれる形」を決める
+
+- DO クラスは `exports.durableObject({ storage: "sqlite" })` で宣言し、
+  自分の Worker からは `ctx.exports.Counter` で呼びます（`env` バインディングは不要です）
+- Queue の consumer と Cron は `triggers` で宣言します。producer は `env` のバインディングです
+
+### 4. 自動プロビジョンの有無を見落とさない
+
+KV / D1 / Queue は初回デプロイで自動作成されますが、R2 バケットは事前作成が必要です。
+新しい保存先を足すときは、まずこの表で「作られるか」を確認します。
+
+## 複合形の例（Carousel Navi が最終形）
+
+```ts
+env: {
+  ASSETS: bindings.assets(),
+  FAVORITES: bindings.kv(),
+  AI: bindings.ai(),
+  CRD_API_ORIGIN: bindings.text("https://crd.ndl.go.jp"),
+  NDL_LIB_ID: bindings.text("1110001"),
+},
+assets: {
+  runWorkerFirst: ["/api/*"],
+},
+```
+
+静的アセット・KV・AI・テキスト設定が1つの `env` に並びます。
+画面はアセット、API は Worker、という分担も `assets.runWorkerFirst` で表します。
+
+## 確認
+
+- [ ] 実践例の設定を「entrypoint → exports/triggers → env」の順で読める
+- [ ] 自動プロビジョンするものと事前作成が要るものを区別する
+- [ ] 新しいプロジェクトで、まず最小構成（hello-worker の形）から始められる
+
+## 出典
+
+- cf CLI 公式ドキュメント: https://developers.cloudflare.com/cf/
+- 実践例コード: https://github.com/watanabe3tipapa/cf-seedling/tree/main/experiments
+
+## 次に読む
+
+- 基本形から読み直す → [基本形を読む](02-anatomy.qmd)
+- バインディングの詳細 → [バインディング](03-bindings.qmd)
+- 実践例の一覧 → [実践例](../works/index.qmd)

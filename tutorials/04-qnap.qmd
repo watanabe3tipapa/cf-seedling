@@ -1,5 +1,5 @@
 ---
-title: "入門 3：QNAP NAS で運用"
+title: "入門 4：QNAP NAS で運用"
 description: "Cloudflare OS を QNAP NAS 上で常時稼働させるための現実的なアプローチと注意点"
 ---
 
@@ -107,8 +107,8 @@ AI リソースを使える可能性があります。
 
 ## 次のステップ
 
-[入門 4：Gatekeeper 連携](04-gatekeeper.qmd) で外部サービスを繋ぎ、
-[入門 5：トラブルシューティング](05-troubleshoot.qmd) でよくある問題に備えてください。
+[入門 5：Gatekeeper 連携](05-gatekeeper.qmd) で外部サービスを繋ぎ、
+[入門 6：トラブルシューティング](06-troubleshoot.qmd) でよくある問題に備えてください。
 
 ## 出典
 

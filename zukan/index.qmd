@@ -24,6 +24,8 @@ Cloudflare は、サービスも用語も多く、文章だけを追うと全体
 | cf CLI のデプロイ手順を眺めたい | [cf CLI 1.0 のデプロイ](04-cf-deploy.qmd) | ワークフロー |
 | Worker の公開と復帰を整理したい | [Worker のデプロイと復帰](05-worker-lifecycle.qmd) | ライフサイクル |
 | データサービスをどう選ぶか知りたい | [データサービスの使い分け](06-data-services.qmd) | データフロー |
+| プレビューと版の公開・復帰を整理したい | [プレビューとバージョンのライフサイクル](07-deploy-lifecycle.qmd) | ライフサイクル |
+| KV/D1/DO/R2/Queue の選び方を眺めたい | [保存先の使い分け](08-storage-selection.qmd) | アーキテクチャ |
 
 ## 図とガイドの関係
 

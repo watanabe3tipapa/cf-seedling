@@ -100,8 +100,8 @@ pnpm dev-client   # フロントを Vite で起動  → http://localhost:3000
 
 ## 次のステップ
 
-ローカルで動いたら、次は外部サービス連携（[入門 4：Gatekeeper](04-gatekeeper.qmd)）、
-そして常時稼働（[入門 3：QNAP NAS](03-qnap.qmd)）へ進みましょう。
+ローカルで動いたら、次は外部サービス連携（[入門 5：Gatekeeper](05-gatekeeper.qmd)）、
+そして常時稼働（[入門 4：QNAP NAS](04-qnap.qmd)）へ進みましょう。
 
 ## 出典
 

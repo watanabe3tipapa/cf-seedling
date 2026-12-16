@@ -55,9 +55,10 @@ website:
         contents:
           - tutorials/index.qmd
           - tutorials/02-macos.qmd
-          - tutorials/03-qnap.qmd
-          - tutorials/04-gatekeeper.qmd
-          - tutorials/05-troubleshoot.qmd
+          - tutorials/03-linux.qmd
+          - tutorials/04-qnap.qmd
+          - tutorials/05-gatekeeper.qmd
+          - tutorials/06-troubleshoot.qmd
       - section: "CLI 入門"
         contents:
           - cli/index.qmd
@@ -75,6 +76,7 @@ website:
           - config/04-modes.qmd
           - config/05-migration.qmd
           - config/06-recipes.qmd
+          - config/07-reading-real-configs.qmd
       - section: "Cloudflare 図鑑"
         contents:
           - zukan/index.qmd
@@ -84,6 +86,8 @@ website:
           - zukan/04-cf-deploy.qmd
           - zukan/05-worker-lifecycle.qmd
           - zukan/06-data-services.qmd
+          - zukan/07-deploy-lifecycle.qmd
+          - zukan/08-storage-selection.qmd
       - section: "実践例"
         contents:
           - works/index.qmd
@@ -98,6 +102,7 @@ website:
           - works/cron-ping.qmd
           - works/assets-only.qmd
           - works/ai-chat.qmd
+          - works/workflow-hello.qmd
           - works/carousel-navi.qmd
       - section: "基本セットアップ"
         contents:
@@ -161,6 +166,7 @@ website:
           - guides/62-cron-scheduled.qmd
           - guides/63-pages-vs-assets.qmd
           - guides/64-versions-and-rollback.qmd
+          - guides/65-workflows-and-containers.qmd
       - section: "cf CLI 1.0 リファレンス"
         contents:
           - guides/56-cf-cli-1.0.qmd

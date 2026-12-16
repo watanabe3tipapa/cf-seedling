@@ -30,8 +30,8 @@ Current structure:
 - **CLI tutorial**: installing cf CLI 1.0, finding commands, building a first Worker, deploying, and wiring up CI and agents
 - **config.ts corner**: `cloudflare.config.ts` from the basic shape through bindings, modes, migration, and recipes
 - **Cloudflare illustrated guide**: six interactive diagrams covering the platform, request path, Cloudflare OS, cf CLI, lifecycle, and data services
-- **Works**: small products actually deployed to Cloudflare (minimal cf Worker, KV Counter, D1 Memo, preview experiment, benchmark, DO Counter, R2 Files, Queue Jobs, Cron Ping, Assets Only, AI Chat, Carousel Navi)
-- **62 Gadgets**: setup, operations, incident response, the Cloudflare platform, cf CLI 1.0, and advanced tricks
+- **Works**: small products actually deployed to Cloudflare (minimal cf Worker, KV Counter, D1 Memo, preview experiment, benchmark, DO Counter, R2 Files, Queue Jobs, Cron Ping, Assets Only, AI Chat, Workflow Hello, Carousel Navi)
+- **63 Gadgets**: setup, operations, incident response, the Cloudflare platform, cf CLI 1.0, and advanced tricks
 - **experiments/**: a minimal cf CLI 1.0 Worker plus a live Workers app
 - **scripts/**: content checks for links, frontmatter, image alt text, and more
 
@@ -146,7 +146,7 @@ cf-seedling/
 │   ├── d1-memo.qmd
 │   ├── previews.qmd
 │   └── carousel-navi.qmd
-├── guides/                      # Gadgets (62 files, 01–64, 2 gaps)
+├── guides/                      # Gadgets (63 files, 01–65, 2 gaps)
 ├── experiments/                 # Experiment and live projects
 │   ├── hello-worker/            # Minimal cf CLI 1.0 Worker
 │   ├── kv-counter/              # bindings.kv() counter
@@ -172,9 +172,9 @@ Reading in this order gives the best overview:
 
 1. [Cloudflare OS tutorial](tutorials/index.qmd) — what Cloudflare OS is
 2. [Tutorial 1: Run on macOS](tutorials/02-macos.qmd) — the shortest local path
-3. [Tutorial 2: Run on QNAP NAS](tutorials/03-qnap.qmd) — a realistic always-on setup
-4. [Tutorial 3: Gatekeeper integration](tutorials/04-gatekeeper.qmd) — connecting external services
-5. [Tutorial 4: Troubleshooting](tutorials/05-troubleshoot.qmd) — fixing common blockers
+3. [Tutorial 2: Run on QNAP NAS](tutorials/04-qnap.qmd) — a realistic always-on setup
+4. [Tutorial 3: Gatekeeper integration](tutorials/05-gatekeeper.qmd) — connecting external services
+5. [Tutorial 4: Troubleshooting](tutorials/06-troubleshoot.qmd) — fixing common blockers
 
 For cf CLI 1.0, start from the separate [CLI tutorial](cli/index.qmd). Its five pages cover
 installation, command discovery, a first Worker, deployment, and CI/agent integration.

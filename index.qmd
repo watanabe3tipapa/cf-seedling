@@ -46,7 +46,7 @@ Cloudflare OS 側に `cf migrate` を適用しないでください。詳細は
 | 壊しても戻せるようにする | [Gadget 08：バックアップと復元](guides/08-backup-restore.qmd) |
 | よくある質問を引く | [Gadget 11：FAQ](guides/11-faq.qmd) |
 
-## Cloudflare OS 入門（4 本）
+## Cloudflare OS 入門（5 本）
 
 Cloudflare OS を初めて触る方向けの、通しで読めるチュートリアルです。
 細かい運用ガイドに入る前に、まずここで全体像と起動方法をつかみます。
@@ -55,9 +55,10 @@ Cloudflare OS を初めて触る方向けの、通しで読めるチュートリ
 |---|---|---|
 | 1 | [はじめに](tutorials/index.qmd) | Cloudflare OS とは何か、この入門の読み方 |
 | 2 | [macOS で動かす](tutorials/02-macos.qmd) | ローカル実行の最短手順と `pnpm run-local` の内部 |
-| 3 | [QNAP NAS で運用](tutorials/03-qnap.qmd) | 常時稼働させるための現実的な構成と制約（QNAP NAS を持っている人だけ先に進む。持っていない場合は飛ばして 4 へ） |
-| 4 | [Gatekeeper 連携](tutorials/04-gatekeeper.qmd) | 外部サービス接続と承認・監査の考え方 |
-| 5 | [トラブルシューティング](tutorials/05-troubleshoot.qmd) | 起動・ポート・永続化のつまずき対処 |
+| 3 | [Linux / Docker で動かす](tutorials/03-linux.qmd) | 汎用 Linux と Docker での起動（検証記録つき） |
+| 4 | [QNAP NAS で運用](tutorials/04-qnap.qmd) | 常時稼働させるための現実的な構成と制約（QNAP NAS を持っている人だけ先に進む。持っていない場合は飛ばして 5 へ） |
+| 5 | [Gatekeeper 連携](tutorials/05-gatekeeper.qmd) | 外部サービス接続と承認・監査の考え方 |
+| 6 | [トラブルシューティング](tutorials/06-troubleshoot.qmd) | 起動・ポート・永続化のつまずき対処 |
 
 ## CLI 入門（6 本）
 
@@ -75,7 +76,7 @@ Cloudflare OS とは別系統のため、混同しないよう注意してくだ
 | 6 | [CI とエージェント](cli/06-ci-agents.qmd) | API トークン、GitHub Actions、安全ルール |
 | 7 | [プレビューとバージョンで確かめる](cli/07-previews-and-versions.qmd) | previews deploy、versions、ロールバック |
 
-## config.ts 特集（6 本）
+## config.ts 特集（7 本）
 
 `cloudflare.config.ts` は、cf 1.0 の Worker プロジェクト設定を 1 つの
 TypeScript ファイルに集約する仕組みです。基本形からバインディング、モード分離、
@@ -89,8 +90,9 @@ Wrangler からの移行までを、専用コーナーで掘り下げます。
 | 4 | [mode と isPreview](config/04-modes.qmd) | 環境分離の考え方と落とし穴 |
 | 5 | [Wrangler から移行する](config/05-migration.qmd) | `cf migrate` と手動対応 |
 | 6 | [レシピとつまずき](config/06-recipes.qmd) | よく使う形と失敗の直し方 |
+| 7 | [実践例の設定を読む](config/07-reading-real-configs.qmd) | 公開中の設定を並べて読み比べる |
 
-## Cloudflare 図鑑（6 枚）
+## Cloudflare 図鑑（8 枚）
 
 文章だけでは見失いやすい全体像を、インタラクティブな図で眺めるセクションです。
 ズーム・検索・テーマ切替・関係のトレースを操作します。
@@ -103,8 +105,10 @@ Wrangler からの移行までを、専用コーナーで掘り下げます。
 | 4 | [cf CLI 1.0 のデプロイ](zukan/04-cf-deploy.qmd) | ワークフロー |
 | 5 | [Worker のデプロイと復帰](zukan/05-worker-lifecycle.qmd) | ライフサイクル |
 | 6 | [データサービスの使い分け](zukan/06-data-services.qmd) | データフロー |
+| 7 | [プレビューとバージョンのライフサイクル](zukan/07-deploy-lifecycle.qmd) | ライフサイクル |
+| 8 | [保存先の使い分け](zukan/08-storage-selection.qmd) | データフロー |
 
-## 実践例（12 本）
+## 実践例（13 本）
 
 Cloudflare に実際に置いて動かした小さなプロダクトです。
 ガイドで扱った Workers、静的アセット、キャッシュ、外部 API 連携を、
@@ -123,9 +127,10 @@ Cloudflare に実際に置いて動かした小さなプロダクトです。
 | [Cron Ping](works/cron-ping.qmd) | 5分ごとの定期実行を KV に記録して確認する実験 | [Workers](https://cf-seedling-cron-ping.watanabe3ti.workers.dev/) |
 | [Assets Only](works/assets-only.qmd) | コードなしで静的アセットだけを公開する最小構成 | [Workers](https://cf-seedling-assets-only.watanabe3ti.workers.dev/) |
 | [AI Chat](works/ai-chat.qmd) | Workers AI と KV 履歴の小さなチャット | [Workers](https://cf-seedling-ai-chat.watanabe3ti.workers.dev/) |
+| [Workflow Hello](works/workflow-hello.qmd) | Workflows のライフサイクル（queued→complete） | [Workers](https://cf-seedling-workflow-hello.watanabe3ti.workers.dev/) |
 | [Carousel Navi](works/carousel-navi.qmd) | 国立国会図書館「リサーチ・ナビ」を carousel でめぐるビューア。Wrangler から cf 1.0 への移行記録も兼ねる | [Workers](https://cf-seedling-carousel-navi.watanabe3ti.workers.dev/) |
 
-## Gadget 一覧（62 本）
+## Gadget 一覧（63 本）
 
 「Gadget」は、ここでは 1 トピック 1 ページの実践ガイドを指します。
 すべてのページを同じテンプレート（目的 / 前提条件 / 手順 / よくある失敗 / 確認 / 次に読む）で揃えています。
@@ -215,6 +220,7 @@ Cloudflare に実際に置いて動かした小さなプロダクトです。
 | 62 | [62-cron-scheduled](guides/62-cron-scheduled.qmd) | Cron で定期実行する |
 | 63 | [63-pages-vs-assets](guides/63-pages-vs-assets.qmd) | Pages と Workers Assets の使い分け |
 | 64 | [64-versions-and-rollback](guides/64-versions-and-rollback.qmd) | バージョンとロールバック |
+| 65 | [65-workflows-and-containers](guides/65-workflows-and-containers.qmd) | Workflows と Containers の概観 |
 
 ### cf CLI 1.0
 
@@ -272,6 +278,7 @@ Cloudflare OS 本体は Wrangler と Vite で動く別系統のプロジェク�
 - `experiments/cron-ping/` — Cron の定期実行（結果を KV へ）
 - `experiments/assets-only/` — コードなしの静的アセット公開
 - `experiments/ai-chat/` — Workers AI と KV 履歴のチャット
+- `experiments/workflow-hello/` — Workflows のライフサイクル
 - `experiments/carousel-navi/` — cf 1.0 + Vite で公開中の Carousel Navi
 
 ```bash

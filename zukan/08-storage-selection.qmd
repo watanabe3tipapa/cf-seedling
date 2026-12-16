@@ -1,0 +1,30 @@
+---
+title: "保存先の使い分け（KV / D1 / DO / R2 / Queue）"
+description: "Worker から各保存先への読み書きの形と、整合性の違いを1枚で眺めるデータフロー図"
+---
+
+Worker のデータの置き場所は、形によって選び方が変わります。
+KV・D1・Durable Objects・R2・Queues への読み書きと、画面・API への返し方を1枚にまとめた図です。
+
+::: {.callout-tip title="この図はインタラクティブです"}
+下の図は静止画ではありません。ズーム・検索・テーマ切替・関係のトレースを操作します。
+操作しにくい場合は「別タブで大きく開く」から開いてください。縦長の図のため、埋め込みの高さは大きめに取っています。
+:::
+
+```{=html}
+<iframe src="diagrams/08-storage-selection.html" title="保存先の使い分け" style="width:100%;height:1250px;border:0;border-radius:12px;background:#0b1220;" loading="lazy"></iframe>
+```
+
+[別タブで大きく開く](diagrams/08-storage-selection.html){target="_blank"}
+
+## この図で見ること
+
+- 設定とキャッシュは KV、一覧と集計は D1、厳密な状態は DO、ファイルは R2、後回しの処理は Queue
+- KV は結果整合、DO は直列化による強整合という対比
+- cf は KV と D1 と Queue を自動プロビジョンしますが、R2 は事前作成が必要な点
+
+## 次に読む
+
+- 保存先の基礎 → [Gadget 39：D1 データベース](../guides/39-d1-database.qmd) / [Gadget 40：R2](../guides/40-r2-storage.qmd) / [Gadget 41：KV とキャッシュ](../guides/41-kv-and-cache.qmd)
+- 非同期処理 → [Gadget 61：Queues で非同期に処理する](../guides/61-queues.qmd)
+- 実践例 → [KV Counter](../works/kv-counter.qmd) / [DO Counter](../works/do-counter.qmd) / [Queue Jobs](../works/queue-jobs.qmd)
