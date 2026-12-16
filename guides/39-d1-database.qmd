@@ -87,7 +87,7 @@ async fetch(request, env) {
 ## cf 1.0 での自動プロビジョン（実践例）
 
 `bindings.d1({ name: "cf-seedling-d1-memo" })` のように名前だけ指定すると、
-`cf deploy` 時にデータベースが自動作成されます（[実践例：D1 Memo](../works/d1-memo.qmd)）。
+`cf deploy` 時に cf はデータベースを自動作成します（[実践例：D1 Memo](../works/d1-memo.qmd)）。
 ID を事前に作って貼る手順は不要です。
 
 小さい実験では、スキーマを初回リクエスト時の `CREATE TABLE IF NOT EXISTS` で用意し、
@@ -111,7 +111,7 @@ ID を事前に作って貼る手順は不要です。
 
 D1 の強みは SQL で一覧・集計できることです。小さく始めて migration へ育てる過程でも、スキーマの変更履歴を残すことが本格運用への橋渡しになります。
 
-D1 を触るなら、まず CREATE TABLE から INSERT → SELECT までを通します。cf 1.0 の自動プロビジョン（[実践例：D1 Memo](../works/d1-memo.qmd)）で、手元でも同じ流れを確認できます。
+D1 を触るなら、まず CREATE TABLE から INSERT → SELECT までを通します。cf 1.0 の自動プロビジョン（[実践例：D1 Memo](../works/d1-memo.qmd)）で、手元でも同じ流れを確認します。
 
 ## 出典
 

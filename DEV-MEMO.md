@@ -104,7 +104,7 @@ cf-seedling/
 │   ├── 06-data-services.qmd
 │   ├── diagrams/                 # archify 生成のインタラクティブ HTML
 │   └── specs/                    # 図の仕様 JSON
-├── guides/                      # Gadget 本体（59 本、01〜61・欠番2）
+├── guides/                      # Gadget 本体（62 本、01〜64・欠番2）
 ├── experiments/
 │   ├── README.md
 │   ├── hello-worker/            # cf 1.0 の最小 Worker
@@ -127,7 +127,7 @@ cf-seedling/
 └── LICENSE                      # CC BY 4.0（本文）＋ Apache-2.0（コード）
 ```
 
-## Gadget 一覧（59 本）
+## Gadget 一覧（62 本）
 
 ### Cloudflare OS 入門（tutorials）
 
@@ -258,6 +258,9 @@ archify の Viewer UI は英語のため、図鑑の入口にその旨を明記�
 | 58 | `59-cf-build-deploy-ci.qmd` | ビルド・デプロイ・CI |
 | 59 | `60-cf-for-agents.qmd` | コーディングエージェントと cf |
 | 60 | `61-queues.qmd` | Queues（producer/consumer） |
+| 61 | `62-cron-scheduled.qmd` | Cron で定期実行する |
+| 62 | `63-pages-vs-assets.qmd` | Pages と Workers Assets の使い分け |
+| 63 | `64-versions-and-rollback.qmd` | バージョンとロールバック |
 
 ### 裏技シリーズ
 
@@ -760,3 +763,11 @@ v0.1.0 は公開プレビューとして公開済み。以下は v0.2.0 以降�
   - 実践例を追加: DO Counter（`exports.durableObject` + `ctx.exports`、本番確認済み）、R2 Files（ローカル検証済み。本番はR2の有効化とバケット事前作成が必要で未デプロイ）、Queue Jobs（producer/consumer、本番でpending→done確認）
   - Gadget 61「Queues」を新設（計59本）し、CLI入門7「プレビューとバージョンで確かめる」を追加（previews deploy / versions create / deployments create での公開とロールバックを実測）
   - experiments のCIマトリクスに3プロジェクトを追加
+- 2026-12-13: コンテンツ追加プラン Phase 2を実施（Cron / Pagesとの使い分け / バージョンとロールバック / AIチャット）。
+  - 実験と実践例を追加: Cron Ping（`triggers.scheduled`、本番で実行確認）、Assets Only（entrypointなしの静的公開）、AI Chat（Workers AI + KV履歴）
+  - Gadget 62「Cron で定期実行する」、63「Pages と Workers Assets の使い分け」、64「バージョンとロールバック」を新設（計62本）
+  - ローカルでの scheduled 手動発火（Local Explorer API）はこの環境では owner unavailable で失敗したため、本番の時刻境界で確認する形にした
+- 2026-12-13: LPとドキュメント類のタイポチェックと能動態スタイルの徹底を再実施。
+  - タイポスキャン（重複語・助詞、綴り変種、半角カタカナ、URL切れ）を全ファイルで実施し、README の旧番号（入門番号・欠番18/19・cf表記・最終更新日）とガイド51の英単語混入（`Now`）などを修正
+  - 受動態（〜される／〜されます／〜できます）を全86件＋α洗い出し、LP・README・ガイド群・入門・特集・実践例・図鑑を能動態へ書き換えた（残る「〜ことがあります」は KV の結果整合など不確定な事象3件のみ）
+  - 残作業として次に控えるもの: config.ts特集7「実践例の設定を読む」、Gadget 65（Workflows/Containers概観）、図鑑2枚の追加、Cloudflare OS入門「Linuxで動かす」、R2 Files の本番デプロイ（アカウントでR2有効化が必要）

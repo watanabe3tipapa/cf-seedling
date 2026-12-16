@@ -40,7 +40,7 @@ pnpm run-local
 Starting: wrangler dev [...]
 ```
 
-ブラウザで **http://localhost:8787** を開けば UI が表示されます。
+ブラウザで **http://localhost:8787** を開けば UI を表示します。
 
 ## `pnpm run-local` は何をしているのか（内部解説）
 
@@ -67,10 +67,10 @@ Starting: wrangler dev [...]
 つまり「サーバー 1 本」ではなく、**開発用 Router + バックエンド + 各 Gatekeeper が
 1つの workerd ランタイムで同時に動く**ということです。
 
-## データがどこに保存されるか
+## データの保存先
 
 - `.wrangler/` ディレクトリが生成され、Durable Objects のローカル永続化データが
-  ここに保存されます。
+  ここへ保存します。
 - このフォルダを消すと、作ったワークスペースや Gadget は失われます。
 
 ## 秘密情報は `.dev.vars` に書く

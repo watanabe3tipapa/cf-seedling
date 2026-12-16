@@ -24,6 +24,9 @@ description: "Cloudflare に実際に置いて動かした小さなプロダク�
 | [DO Counter](do-counter.qmd) | Durable Objects の厳密カウンタ。KV Counter との対比で整合性を学ぶ | cf 1.1 / Durable Objects（sqlite） |
 | [R2 Files](r2-files.qmd) | R2 へのファイル保存。ローカル検証済み（本番はアカウントで R2 有効化が必要） | cf 1.1 / R2 |
 | [Queue Jobs](queue-jobs.qmd) | Queues の producer/consumer。結果を KV に書く非同期の型 | cf 1.1 / Queues / KV |
+| [Cron Ping](cron-ping.qmd) | Cron の定期実行（5分間隔）の結果を KV で確認する実験 | cf 1.1 / Cron Triggers |
+| [Assets Only](assets-only.qmd) | コードなしで静的アセットだけを公開する最小構成 | cf 1.1 / Workers Assets |
+| [AI Chat](ai-chat.qmd) | Workers AI と KV 履歴のチャット（無料モデルの選定込み） | cf 1.1 / Workers AI / KV |
 | [Carousel Navi](carousel-navi.qmd) | 国立国会図書館「リサーチ・ナビ」を carousel でめぐるビューア。Wrangler から cf 1.0 への移行記録も兼ねる | cf 1.0 / Workers / Vite / Cache API / レファ協 API 2.0 |
 
 ## 実践例を読むときの約束

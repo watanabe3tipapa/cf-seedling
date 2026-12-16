@@ -11,6 +11,9 @@ Quarto のレンダリング対象には含めていません。
 | `do-counter/` | Durable Objects（`exports.durableObject` + `ctx.exports`）の厳密カウンタ |
 | `r2-files/` | R2 ファイル保存の実験（ローカル検証済み。本番は要有効化） |
 | `queue-jobs/` | Queues の producer/consumer（結果は KV） |
+| `cron-ping/` | Cron の定期実行（結果を KV へ） |
+| `assets-only/` | コードなしの assets-only Worker |
+| `ai-chat/` | Workers AI と KV 履歴のチャット |
 | `carousel-navi/` | cf 1.0 + Vite で公開中の実践例。Wrangler からの移行記録も兼ねる |
 
 ## 動作確認済み環境と CI
@@ -26,7 +29,8 @@ Quarto のレンダリング対象には含めていません。
 | Vite | 8.4.2 |
 
 GitHub Actions（`.github/workflows/experiments.yml`）で、`hello-worker` / `kv-counter` / `d1-memo` / `do-counter` /
-`r2-files` / `queue-jobs` / `carousel-navi` の
+`r2-files` / `queue-jobs` / `cron-ping` / `assets-only` /
+`ai-chat` / `carousel-navi` の
 `pnpm install --frozen-lockfile` / `pnpm run check` / `pnpm run build` / `cf deploy --dry-run`
 を自動確認しています。`cf deploy` 本体は認証が必要なため CI では dry-run までを確認します。
 

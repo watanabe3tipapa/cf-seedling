@@ -107,13 +107,13 @@ export default defineConfig({
 ### 読むポイント
 
 - **`entrypoint` は import する**: `with { type: "cf-worker" }` を付けると、
-  Worker の export とバインディングの型が推論されます。`cf migrate` は文字列パスを生成しますが、
+  TypeScript は Worker の export とバインディングの型を推論します。`cf migrate` は文字列パスを生成しますが、
   ここでは型推論を優先して import に変えました。
 - **`compatibilityDate` は移行前を維持**: Wrangler の `2026-03-17` をそのまま残しました。
   新規プロジェクトなら `cf init` が生成する日付で構いませんが、既存アプリでは
   ランタイムの挙動変更を意図せず持ち込まないほうが安全です。
 - **`assets.runWorkerFirst`**: `/api/*` だけ Worker を先に通します。
-  それ以外は Vite がビルドした静的アセットが優先されます。
+  それ以外では Vite がビルドした静的アセットを優先します。
 - **`env` は「つなぎ目」**: `ASSETS` は `bindings.assets()`、API の定数は `bindings.text()`。
   設定に実値を直書きするのではなく、ビルダーを通すのが `cloudflare.config.ts` の作法です。
 - **`assets.directory` は存在しない**: 静的アセットの置き場所は Vite 側で決まります。
@@ -123,14 +123,14 @@ export default defineConfig({
 
 Wrangler では `assets.directory = "./public"` と書いていました。
 cf 1.0 の Vite バンドラでは、**Vite の client build 出力がそのまま静的アセット** になります。
-`public/` は Vite の `publicDir` なので、CSS と JS はそのままコピーされます。
+`public/` は Vite の `publicDir` なので、CSS と JS はそのままコピーします。
 
 ```text
 experiments/carousel-navi/
 ├── index.html              # Vite の入口。画面の HTML
 ├── public/
-│   ├── styles.css          # そのまま配信される
-│   └── app.js              # そのまま配信される
+│   ├── styles.css          # そのまま配信する
+│   └── app.js              # そのまま配信する
 ├── src/index.ts            # Worker（/api/*）
 ├── cloudflare.config.ts    # Worker とバインディング
 ├── vite.config.ts          # Cloudflare Vite plugin
@@ -202,7 +202,7 @@ function buildUpstreamUrl(query: string, type: ResultType, limit: number, env: E
 ## API の扱い
 
 レファ協 API 2.0 は XML を返します。ブラウザで直接扱うより、Worker で JSON に整えたほうが
-フロントエンドを単純にできます。
+フロントエンドを単純化します。
 
 ```text
 GET /api/search?q=地図&type=manual&limit=20
@@ -249,7 +249,7 @@ if (hit) return json({ ...(await hit.json()), cached: true });
 | `/` が表示されない | Vite の入口 HTML が `public/` にあった | `index.html` を root へ移す |
 | `env.ASSETS` が型にない | バインディングを宣言していない | `ASSETS: bindings.assets()` を追加する |
 | `cf deploy` が認証で止まる | cf 独自のログインがない | `cf auth login`、または `CLOUDFLARE_API_TOKEN` + `CLOUDFLARE_ACCOUNT_ID` |
-| `pnpm install` でビルドスクリプトが無視される | pnpm 10 の許可制 | `pnpm-workspace.yaml` の `allowBuilds` に `esbuild` / `workerd` を入れる |
+| `pnpm install` でビルドスクリプトを無視する | pnpm 10 の許可制 | `pnpm-workspace.yaml` の `allowBuilds` に `esbuild` / `workerd` を入れる |
 | scripts が Wrangler のまま | `cf migrate` は build しか書き換えない | `dev` / `deploy` / `types` / `check` を手で cf に変える |
 
 `cf migrate` は必須の follow-up が残ると exit 1 で止まります。
@@ -301,7 +301,7 @@ pnpm run deploy         # cf deploy
 ## 機能追加（2026-12-12）
 
 - **お気に入り KV 同期**: クライアントごとに生成した ID をキーに、KV へ同期します（端末をまたいで使えます。アカウントは作りません）。`PUT/GET/DELETE /api/favorites?client=...`
-- **検索履歴チップ**: 最近の検索（最大12件を端末に保存）をチップで表示し、クリックで再検索できます
+- **検索履歴チップ**: 最近の検索（最大12件を端末に保存）をチップで表示し、クリックで再検索します
 - **Workers AI 要約**: カードの「やさしく要約」で概要を言い換えます。`POST /api/summarize`（モデルは無料枠で使える `@cf/meta/llama-3.2-3b-instruct`。8B モデルはこのアカウントでは使えなかったため 3B を採用し、使えない場合は要約なしで返します）
 
 ::: {.callout-note title="ローカル開発での注意"}

@@ -94,7 +94,7 @@ GET /api/jobs/<id> を数秒おきにポーリング
 
 ## 初回デプロイの自動プロビジョン
 
-Queue と KV namespace は、初回デプロイ時に自動作成されることを確認しました
+cf は初回デプロイ時に Queue と KV namespace を自動作成することを確認しました
 （出力に `Creating new Queue "cf-seedling-queue-jobs"` と表示）。
 R2 バケットのように事前作成が必要なものとは違う点です。
 

@@ -54,17 +54,17 @@ cf deploy
 ```
 
 `cf deploy` はビルド、Worker Version のアップロード、デプロイまでを実行します。
-成功すると `workers.dev` の URL などが表示されます。
+成功すると `workers.dev` の URL などを表示します。
 
 ### 4. ログを見る
 
-Workers Logs を有効にしたうえで、ログをストリームできます。
+Workers Logs を有効にしたうえで、ログをストリームします。
 
 ```bash
 cf observability tail --worker my-worker
 ```
 
-ブラウザのダッシュボードでも確認できますが、ターミナルから見られると
+ブラウザのダッシュボードでも確認しますが、ターミナルから見ると
 デプロイ直後の切り分けが速くなります。
 
 ### 5. シークレットを設定する
@@ -91,7 +91,7 @@ cf workers versions --help
 cf workers deployments --help
 ```
 
-Worker のバージョンとデプロイの履歴を確認できます。
+Worker のバージョンとデプロイの履歴を確認します。
 特定のバージョンを再デプロイする場合の手順は、プロジェクトの運用ルールに合わせます。
 
 ### 7. ビルドを固定してデプロイする

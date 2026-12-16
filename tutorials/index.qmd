@@ -59,7 +59,7 @@ pnpm install
 pnpm run-local
 ```
 
-ブラウザで `http://localhost:8787` を開くと UI が表示されます。
+ブラウザで `http://localhost:8787` を開くと UI を表示します。
 
 ## 出典
 

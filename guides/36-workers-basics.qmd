@@ -84,7 +84,7 @@ npx wrangler tail     # 本番ログを見る
 ## cf 1.0 での最小確認（このサイトの実践例）
 
 手順 1 の `wrangler` での流れと並行して、cf 1.0 では
-`cloudflare.config.ts` と Vite プラグインで同じことが確認できます。
+`cloudflare.config.ts` と Vite プラグインで同じことを確認します。
 最小の実物は [実践例：最小の cf Worker](../works/hello-worker.qmd) にあります。
 
 ```bash

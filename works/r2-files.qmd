@@ -67,8 +67,8 @@ DELETE /api/files?key=...    → {"deleted":"up-test.txt"}
 
 | バインディング | デプロイ時の自動プロビジョン |
 |---|---|
-| `bindings.kv()` | される（namespace を自動作成） |
-| `bindings.d1({name})` | される（データベースを自動作成） |
+| `bindings.kv()` | 自動作成する（namespace） |
+| `bindings.d1({name})` | 自動作成する（データベース） |
 | `bindings.r2({name})` | **されない**（バケットの事前作成が必要） |
 
 加えて R2 自体はアカウント単位の有効化（ダッシュボードでの同意等）が必要です。

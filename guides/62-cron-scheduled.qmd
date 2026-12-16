@@ -1,0 +1,120 @@
+---
+title: "Gadget 62：Cron で定期実行する"
+description: "triggers.scheduled で定期実行を宣言し、実行結果を KV に残して確認するまでの手順を実践例ベースで整理する"
+---
+
+::: {.callout-note title="検証状態"}
+最終確認日: 2026-12-13 / 対象: `cf` 1.1.0、Cron Triggers。
+[実践例：Cron Ping](../works/cron-ping.qmd) で5分間隔の定期実行と KV への記録を本番で確認しています。
+cron 式の対応範囲や上限は変わりやすいため、実行前に公式ドキュメントで確認してください。
+:::
+
+定時に何かを動かしたいとき、Workers では **Cron Triggers**（`scheduled` ハンドラ）を使います。
+このページでは、設定への宣言から実行結果の確認までを通します。
+
+## 目的
+
+- 定期実行を `cloudflare.config.ts` で宣言できる
+- 実行されたことを結果の保存先（KV）で確認できる
+- ローカルで手動発火を試すときの注意点を知る
+
+## 前提条件
+
+- Workers の基礎（[36](36-workers-basics.qmd)）
+- KV の基礎（[41](41-kv-and-cache.qmd)）— 実行結果の置き場所に使う
+- 実働コード: [実践例：Cron Ping](../works/cron-ping.qmd)
+
+## 手順
+
+### 1. トリガーを宣言する
+
+```ts
+import { bindings, defineConfig, triggers } from "cf/config";
+import * as entrypoint from "./src/index.ts" with { type: "cf-worker" };
+
+export default defineConfig({
+  worker: {
+    name: "cf-seedling-cron-ping",
+    compatibilityDate: "2026-12-09",
+    entrypoint,
+    triggers: [
+      triggers.scheduled({ schedule: "*/5 * * * *" }),
+    ],
+    env: {
+      RUNS: bindings.kv(),
+    },
+  },
+});
+```
+
+`schedule` は cron 式（分 時 日 月 曜日）です。上の例は5分ごとです。
+
+### 2. scheduled ハンドラを書く
+
+```ts
+async scheduled(controller: ScheduledController, env: Env, ctx: ExecutionContext): Promise<void> {
+  const record = {
+    cron: controller.cron,
+    scheduledTime: new Date(controller.scheduledTime).toISOString(),
+    executedAt: new Date().toISOString(),
+  };
+  ctx.waitUntil(env.RUNS.put("last", JSON.stringify(record)));
+  console.log("cron-ping run", record);
+}
+```
+
+- `controller.cron`: 発火させた cron 式そのもの
+- `controller.scheduledTime`: 予定された時刻（ミリ秒エポック）
+- 書き込みは `ctx.waitUntil` で、応答（定期実行には応答が無い）を待たない形にします
+
+### 3. 結果を確認する
+
+通常の `fetch` で結果を返すだけの小さな確認口を用意します。
+
+```ts
+if (url.pathname === "/api/last") {
+  const raw = await env.RUNS.get("last");
+  return jsonResponse(raw ? JSON.parse(raw) : { status: "not-run-yet" });
+}
+```
+
+KV は結果整合のため、書いた直後に読むと古い値が返ることがあります。
+「まだ来ていない」と「実行されていない」を区別するには、数分待ってから確認します。
+
+## ローカルで手動発火を試す注意
+
+`cf dev` の Local Explorer API には scheduled を手動発火する口がありますが、
+この環境（2026-12-13、`cf` 1.1.0）では次の2段で失敗しました。
+
+1. 本体なしで叩くと `cron: Invalid input: expected string, received undefined`
+   （本体に `{"cron": "*/5 * * * *"}` が必要）
+1. 本体を付けても `The owner of Worker ... is unavailable`
+
+ローカル都合で詰まったら、本番にデプロイして時刻境界を待つ方が確実です。
+5分間隔なら最大で次の境界まで待てば、KV の `last` が埋まります。
+
+## よくある失敗
+
+| 症状 | 原因 | 対処 |
+|---|---|---|
+| 実行されない | trigger の宣言漏れ / 式の誤り | `triggers.scheduled` と式を再確認 |
+| 結果が古いまま | KV の伝播待ち | 数分待ってから確認する |
+| ローカルで発火できない | Explorer API の都合（上記） | 本番で時刻を待って確認する |
+| 二重に実行する | 旧デプロイの trigger が残る | デプロイで trigger を置き換える |
+
+## 確認
+
+- [ ] デプロイ出力に `schedule: */5 * * * *` を表示する
+- [ ] 時刻境界を過ぎると `/api/last` が実行レコードを返す
+- [ ] レコードに `cron` / `scheduledTime` / `executedAt` が入っている
+
+## 出典
+
+- Cron Triggers 公式ドキュメント: https://developers.cloudflare.com/workers/configuration/cron-triggers/
+- 実践例: https://cf-seedling-cron-ping.watanabe3ti.workers.dev/
+
+## 次に読む
+
+- 実践例の詳細 → [Cron Ping](../works/cron-ping.qmd)
+- 結果の置き場所 → [Gadget 41：KV とキャッシュ](41-kv-and-cache.qmd)
+- 設定への宣言 → [config.ts 特集：基本形を読む](../config/02-anatomy.qmd)

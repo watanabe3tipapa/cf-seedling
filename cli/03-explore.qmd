@@ -48,7 +48,7 @@ cf dns records create --help
 cf schema dns records create
 ```
 
-API パス、パラメータ、body のフィールドを確認できます。
+API パス、パラメータ、body のフィールドを確認します。
 公式ドキュメントをターミナルから検索する場合は `cf docs search` を使います。
 
 ```bash
@@ -128,10 +128,10 @@ cf dns records delete <RECORD_ID> --zone example.com --force
 | 症状 | 原因 | 対処 |
 |---|---|---|
 | コマンドが見つからない | 名前を推測している | `cf cli search` → `cf schema` の順で確認する |
-| 引数が足りないと言われる | body の形式が違う | `cf schema` と `--help` を確認する |
+| 引数が足りないとエラーになる | body の形式が違う | `cf schema` と `--help` を確認する |
 | dry-run の URL が変 | ドメイン名を渡している | dry-run ではゾーン ID を使う |
 | ページ情報が JSON に混ざる | stderr を stdout にマージしている | `2>` で分離し、`2>&1` を使わない |
-| 削除が中止される | 非対話で `--force` がない | 内容を確認して `--force` を付ける |
+| 削除を中止する | 非対話で `--force` がない | 内容を確認して `--force` を付ける |
 | 意図しない削除になる | `--force` の意味を誤解している | 各コマンドの `--help` を読む |
 
 ## 確認

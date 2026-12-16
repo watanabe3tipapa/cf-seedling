@@ -30,7 +30,7 @@ Wrangler 4.77.0 で公開していた Carousel Navi を、cf 1.0 + Vite へ移�
 ## 目的
 
 - 移行前に何が変わるかを `--dry-run` で確認する
-- 自動変換される項目と、手動で直す項目を切り分ける
+- 自動で変換する項目と、手動で直す項目を切り分ける
 - 移行後に `cf dev` / `cf build` / `cf deploy --dry-run` で検証する
 
 ## 前提条件
@@ -52,7 +52,7 @@ git switch -c migrate-to-cf
 ```
 
 未コミットの変更があると `cf migrate` は中止します。
-`--force` で回避できますが、差分が追えなくなるためおすすめしません。
+`--force` を付けると回避しますが、差分が追えなくなるためおすすめしません。
 
 ### 2. 移行内容をプレビューする
 
@@ -86,7 +86,7 @@ cf migrate
 
 ### 4. 手動対応項目を解消する
 
-生成された `cloudflare.config.ts` には、cf が付ける要対応の TODO コメントが残ることがあります。
+生成された `cloudflare.config.ts` には、cf が要対応箇所へ TODO コメントを残します。
 ビルドは、必須項目が残っている間は失敗します。
 
 代表的な手動対応:
@@ -129,7 +129,7 @@ cf deploy
 
 | 症状 | 原因 | 対処 |
 |---|---|---|
-| 移行が中止される | Git 作業ツリーが clean でない | コミットまたは stash する |
+| 移行を中止する | Git 作業ツリーが clean でない | コミットまたは stash する |
 | `cloudflare.config.ts already exists` | 過去の移行・自動生成が残っている | 中身を確認して TODO を解消する。上書きはされない |
 | Wrangler が見つからない / 古い | Wrangler が未導入または古い | Wrangler を更新するか、移行後に手動で設定する |
 | `cf dev` が既存設定を無視した | 移行前に `cf dev/build/deploy` を実行した | 変更を戻し、`cf migrate` を先に実行する |

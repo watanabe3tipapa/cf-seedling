@@ -90,7 +90,7 @@ Worker 側では `env.DB.prepare(...)` のように使えます。
 
 ## バインディングの探し方
 
-すべてのビルダー名を暗記する必要はありません。次の 3 つで確認できます。
+すべてのビルダー名を暗記する必要はありません。次の 3 つで確認します。
 
 1. **エディタの補完**: `bindings.` まで打つと候補が出る
 2. **Configuration explorer**: [公式の設定エクスプローラ](https://developers.cloudflare.com/cf/projects/config-explorer/)
@@ -102,7 +102,7 @@ cf workers types
 
 ## 値の出し分け
 
-`false` / `null` / `undefined` を渡したバインディングは省略されます。
+`false` / `null` / `undefined` を渡したバインディングは省略します。
 条件付きのリソースに向いています。
 
 ```ts
@@ -152,7 +152,7 @@ cf workers secrets update API_TOKEN --worker my-worker --type secret_text
 - [ ] 文字列は `bindings.text()`、D1 は `bindings.d1()` で宣言している
 - [ ] 秘密情報の実値を `cloudflare.config.ts` に書いていない
 - [ ] `.dev.vars*` が gitignore されている
-- [ ] `cf workers types` で型が更新される
+- [ ] `cf workers types` で型を更新する
 
 ## 出典
 

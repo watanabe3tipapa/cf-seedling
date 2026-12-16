@@ -56,7 +56,7 @@ export default defineConfig({
 - `entrypoint` は `with { type: "cf-worker" }` を付けてモジュールとして import する
 - `compatibilityDate` は必須
 - `env` の値は `bindings.text()` などのビルダーで宣言する
-- `false` / `null` / `undefined` を渡したバインディングは省略される
+- `false` / `null` / `undefined` を渡したバインディングは省略します
 
 ## package.json と tsconfig
 
@@ -80,7 +80,7 @@ export default defineConfig({
 }
 ```
 
-`tsconfig.json` では、生成される型と設定ファイルを `include` に入れます。
+`tsconfig.json` では、生成する型と設定ファイルを `include` に入れます。
 
 ```json
 {
@@ -131,7 +131,7 @@ export default defineConfig({
 
 `bindings.d1()` のようにリソース種別ごとのビルダーを使います。
 どのビルダーがあるかは、エディタの補完か
-[Configuration explorer](https://developers.cloudflare.com/cf/projects/config-explorer/) で確認できます。
+[Configuration explorer](https://developers.cloudflare.com/cf/projects/config-explorer/) で確認します。
 
 ## モードで環境を分ける
 
@@ -185,7 +185,7 @@ cf deploy --dry-run --mode staging
 - [ ] `cloudflare.config.ts` に `name` / `compatibilityDate` / `entrypoint` がある
 - [ ] `.cloudflare/` を `.gitignore` に入れている
 - [ ] `cf build --mode <name>` がモードごとに通る
-- [ ] `cf deploy --dry-run` でバインディングが想定どおり表示される
+- [ ] `cf deploy --dry-run` でバインディングを想定どおり表示する
 
 ## 出典
 

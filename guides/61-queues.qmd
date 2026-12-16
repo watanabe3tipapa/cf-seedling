@@ -54,7 +54,7 @@ export default defineConfig({
 
 - `bindings.queue()` が producer（`env.JOBS.send()`）
 - `triggers.queue()` が consumer（同じ Worker の `queue` ハンドラ）
-- 初回デプロイ時に Queue と KV namespace は自動プロビジョンされます
+- 初回デプロイ時に cf は Queue と KV namespace を自動プロビジョンします
 
 ### 2. 投入する（fetch ハンドラ）
 
@@ -94,8 +94,8 @@ async queue(batch: MessageBatch<JobMessage>, env: Env): Promise<void> {
 |---|---|---|
 | バッチ | 複数メッセージをまとめて届ける | `maxBatchSize` / `maxBatchTimeout` で調整 |
 | ack | 「処理できた」の合図 | 処理後に必ず呼ぶ。呼ばないと再配信の対象になる |
-| リトライ | 失敗時の再-delivery | 例外を投げると再試行される（回数・間隔は設定次第） |
-| デッドレター | 何度も失敗した先 | 設定しておくと、失敗メッセージを後で調べられる |
+| リトライ | 失敗時の再-delivery | 例外を投げると再試行します（回数・間隔は設定次第） |
+| デッドレター | 何度も失敗した先 | 設定しておくと、失敗メッセージを後で調べます |
 
 「バッチが埋まるまで待つ」分、完了確認は即時には見えません。
 画面で待つ場合は、pending の間も状態を表示する作りにします。

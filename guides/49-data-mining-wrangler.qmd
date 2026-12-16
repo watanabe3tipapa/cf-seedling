@@ -49,7 +49,7 @@ find .wrangler -type f -size +1M -exec ls -lh {} \;
 DO の SQLite ストレージは `sqlite3` で開けます（バイナリ、開くときは停止してから）。
 
 ```bash
-# 起動中はロックされるため、run-local 停止後に実施
+# 起動中はロックするため、run-local 停止後に実施
 pkill -f run-local
 sqlite3 .wrangler/state/v3/<do-id>/sqlite.db ".tables"
 sqlite3 .wrangler/state/v3/<do-id>/sqlite.db "SELECT * FROM <table> LIMIT 20;"
@@ -94,7 +94,7 @@ tar czf wrangler-state.tgz .wrangler/state
 ## 確認
 
 - [ ] `sqlite3` で中身を読める（読み取り専用）
-- [ ] バックアップ tarball を取れる
+- [ ] バックアップ tarball を取得する
 - [ ] 復元手順（[21](21-rollback-procedure.qmd)）とつながっている
 - [ ] 調査結果（対象・方法・結果）をメモに残した
 

@@ -78,7 +78,7 @@ cf deploy --prebuilt --mode production
 
 ## 共通部分を関数に切り出す
 
-モードが増えてきたら、TypeScript の関数で共通化できます。
+モードが増えてきたら、TypeScript の関数で共通化します。
 Wrangler の継承に頼らず、自分で明示的に組み立てるのがポイントです。
 
 ```ts

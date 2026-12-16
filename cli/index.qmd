@@ -62,7 +62,7 @@ npm --version
 
 **重要**: Wrangler 設定があるプロジェクトでは、`cf migrate` を済ませる前に
 `cf dev` / `cf build` / `cf deploy` を実行しないでください。
-既存設定を無視した `cloudflare.config.ts` が生成されることがあります。
+既存設定を無視した `cloudflare.config.ts` を生成します（条件によっては生成されません）。
 
 ## 出典
 

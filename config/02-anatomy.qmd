@@ -91,7 +91,7 @@ Workers ランタイムの互換日です。**必須** です。
 バインディングの宣言です。`WORLD: bindings.text("World")` は、
 Worker 側から `env.WORLD` で読める文字列になります。
 
-`false` / `null` / `undefined` を渡したバインディングは省略されます。
+`false` / `null` / `undefined` を渡したバインディングは省略します。
 条件によってバインディングを出し分けたいときに使えます。
 
 ## package.json の前提
@@ -140,7 +140,7 @@ Worker 側から `env.WORLD` で読める文字列になります。
 ```
 
 `.cloudflare/types` を `include` に入れると、生成されたバインディング型が
-エディタに認識されます。
+エディタが認識します。
 
 ## 型を生成する
 
@@ -148,9 +148,9 @@ Worker 側から `env.WORLD` で読める文字列になります。
 cf workers types
 ```
 
-`.cloudflare/types/index.d.ts` に、バインディングとランタイムの型が生成されます。
+`.cloudflare/types/index.d.ts` に、バインディングとランタイムの型を生成します。
 `package.json` の `check` スクリプトを用意しておくと、設定とコードのズレを
-CI でも検出できます。
+CI でも検出します。
 
 ```bash
 pnpm run check
@@ -165,7 +165,7 @@ pnpm run check
 | Bun で設定を読めない | Bun 非対応 | Node.js で実行する |
 | `env.WORLD` の型が `unknown` になる | `.cloudflare/types` を `include` していない | `tsconfig.json` を見直し、`cf workers types` を実行する |
 | entrypoint が見つからない | パスの拡張子や位置が違う | `./src/index.ts` を実ファイルと突き合わせる |
-| `compatibilityDate` がないと言われる | 必須項目が抜けている | `worker.compatibilityDate` を追加する |
+| `compatibilityDate` がないとエラーになる | 必須項目が抜けている | `worker.compatibilityDate` を追加する |
 
 ## 確認
 
@@ -173,7 +173,7 @@ pnpm run check
 - [ ] `cloudflare.config.ts` に `name` / `entrypoint` / `compatibilityDate` がある
 - [ ] `entrypoint` の import に `with { type: "cf-worker" }` が付いている
 - [ ] `.cloudflare/` を `.gitignore` に入れている
-- [ ] `cf workers types` で型が生成される
+- [ ] `cf workers types` で型を生成する
 - [ ] `pnpm run check`（または `tsc --noEmit`）が通る
 
 ## 出典

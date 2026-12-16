@@ -83,7 +83,7 @@ Cloudflare OS は、デフォルトではエージェント・Gadget は **ど�
 
 ## Gatekeeper の自前デプロイ（今後の話）
 
-現状、Gatekeeper 自身もリポジトリ内の package であり、OS 本体と一緒にデプロイされます。
+現状、Gatekeeper 自身もリポジトリ内の package であり、OS 本体と一緒にデプロイします。
 将来は「Gatekeeper サービスを OS とは独立して展開・保守できるようにする」ことが
 構想されていますが、まだ詳細は決まっていません。
 

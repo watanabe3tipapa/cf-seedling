@@ -32,7 +32,7 @@ description: "変更・更新を適用した後、必ず通す確認リスト"
 ### B. 主要機能
 
 - [ ] ログインできる（[01](01-quickstart.qmd)）
-- [ ] 既存ワークスペース / Gadget が表示される
+- [ ] 既存ワークスペース / Gadget を表示する
 - [ ] Gatekeeper 連携が `connected`（[04](04-gatekeeper-integration.qmd)）
 - [ ] ヘルスチェックが通る
 

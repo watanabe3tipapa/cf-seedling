@@ -40,7 +40,7 @@ Cloudflare は、サービスも用語も多く、文章だけを追うと全体
 ## 図の再生成
 
 図の仕様は `zukan/specs/` に JSON として置いています。archify が使える環境では、
-リポジトリ直下で archify の `bin/archify.mjs` を指定して再生成できます。
+リポジトリ直下で archify の `bin/archify.mjs` を指定して再生成します。
 
 ```bash
 # ARCHIFY は archify skill を配置したディレクトリに読み替える

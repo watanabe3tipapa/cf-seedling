@@ -71,7 +71,7 @@ const matches = await env.VECTORIZE.query(embeddings.data[0], { topK: 5 });
 
 ## cf 1.0 での最小確認（実践例）
 
-`cloudflare.config.ts` では `bindings.ai()` で同じ AI バインディングを用意できます。
+`cloudflare.config.ts` では `bindings.ai()` で同じ AI バインディングを用意します。
 Carousel Navi の要約機能では、[実践例：Carousel Navi](../works/carousel-navi.qmd) で
 Workers AI を実際に組み込み、モデルが使えない場合は要約なしで返すフォールバックも確認しています。
 

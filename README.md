@@ -29,9 +29,9 @@ Cloudflare OS を一通り動かすための入門チュートリアルを同居
 - **CLI 入門**: cf CLI 1.0 の導入から最初の Worker、デプロイ、CI・エージェント連携まで
 - **config.ts 特集**: `cloudflare.config.ts` の基本形、バインディング、モード分離、移行、レシピ
 - **Cloudflare 図鑑**: 全体像、リクエスト、Cloudflare OS、cf CLI、ライフサイクル、データを図で眺める
-- **実践例**: Cloudflare に実際に置いて動かした小さなプロダクト（最小の cf Worker、KV Counter、D1 Memo、プレビュー実験、ベンチマーク、DO Counter、R2 Files、Queue Jobs、Carousel Navi）
-- **Gadget 59 本**: セットアップ、運用、障害対応、Cloudflare プラットフォーム、cf CLI 1.0、裏技
-- **experiments/**: cf CLI 1.0 の最小 Worker と、公開中の Workers アプリ
+- **実践例**: Cloudflare に実際に置いて動かした小さなプロダクト（最小の cf Worker、KV Counter、D1 Memo、プレビュー実験、ベンチマーク、DO Counter、R2 Files、Queue Jobs、Cron Ping、Assets Only、AI Chat、Carousel Navi）
+- **Gadget 62 本**: セットアップ、運用、障害対応、Cloudflare プラットフォーム、cf CLI 1.0、裏技
+- **experiments/**: cf 1.1 の最小 Worker から公開中の実践例プロジェクトまで
 - **scripts/**: リンク・frontmatter・画像 alt などのコンテンツ検査
 
 ## コンセプト（なぜ Seedling か）
@@ -42,7 +42,7 @@ Seedling は「苗木」です。苗木は、植えた瞬間に完成するも�
 
 このリポジトリは、完成した教科書ではなく、**育てている途中の記録**を公開する場所です。
 「公式にはこう書いてある」「実際にはこうだった」「自分はこう付き合うことにした」を
-分けて残すことで、あとから読み返した自分と、同じところでつまずく誰かの役に立てます。
+分けて残すことで、あとから読み返す自分と、同じところでつまずく誰かの役に立ちます。
 
 ## 主な特徴
 
@@ -51,7 +51,7 @@ Seedling は「苗木」です。苗木は、植えた瞬間に完成するも�
 - 共通テンプレート（目的 / 前提条件 / 手順 / よくある失敗 / 確認 / 次に読む）で品質を揃える
 - Cloudflare OS と cf CLI 1.0 を **別系統として扱い**、混同しない方針を明記
 - ガイドの知見を `experiments/` の実プロジェクトで試せる
-- 実際に Cloudflare へデプロイした実践例（最小の cf Worker、KV Counter、D1 Memo、プレビュー実験、ベンチマーク、Carousel Navi）を公開
+- 実際に Cloudflare へデプロイした実践例（最小の cf Worker、KV Counter、D1 Memo、プレビュー実験、ベンチマーク、DO Counter、Queue Jobs、Carousel Navi）を公開
 - 内部リンク・frontmatter・画像 alt を検査するスクリプトを同梱
 
 ## 前提条件
@@ -62,9 +62,9 @@ Seedling は「苗木」です。苗木は、植えた瞬間に完成するも�
 | Python | >= 3.9（検査スクリプト用） | `python3 --version` |
 | Git | 任意（履歴・公開時） | `git --version` |
 | Node.js | 22 LTS 以上（実験環境用） | `node --version` |
-| cf | 1.0 系（実験環境用） | `cf --version` |
+| cf | 1.1 系（実験環境用） | `cf --version` |
 
-macOS では `brew install quarto python git node` で主要なツールを導入できます。
+macOS では `brew install quarto python git node` で主要ツールを導入します。
 Node.js はバージョン管理ツール（nvm / mise など）の利用を推奨します。
 
 ## 開始手順（確認できる事実のみ）
@@ -114,13 +114,14 @@ cf-seedling/
 │   ├── 03-qnap.qmd
 │   ├── 04-gatekeeper.qmd
 │   └── 05-troubleshoot.qmd
-├── cli/                         # CLI 入門（cf CLI 1.0、5 本）
+├── cli/                         # CLI 入門（cf CLI 1.1、6 本）
 │   ├── index.qmd
 │   ├── 02-install.qmd
 │   ├── 03-explore.qmd
 │   ├── 04-first-worker.qmd
 │   ├── 05-deploy.qmd
-│   └── 06-ci-agents.qmd
+│   ├── 06-ci-agents.qmd
+│   └── 07-previews-and-versions.qmd
 ├── config/                      # config.ts 特集（cloudflare.config.ts、5 本）
 │   ├── index.qmd
 │   ├── 02-anatomy.qmd
@@ -144,31 +145,41 @@ cf-seedling/
 │   ├── kv-counter.qmd
 │   ├── d1-memo.qmd
 │   ├── previews.qmd
+│   ├── benchmark.qmd
 │   ├── do-counter.qmd
 │   ├── r2-files.qmd
 │   ├── queue-jobs.qmd
+│   ├── cron-ping.qmd
+│   ├── assets-only.qmd
+│   ├── ai-chat.qmd
 │   └── carousel-navi.qmd
-├── guides/                      # Gadget 本体（59 本、01〜61・欠番2）
+├── guides/                      # Gadget 本体（62 本、01〜64・欠番2）
 ├── experiments/                 # 実験・公開プロジェクト
-│   ├── hello-worker/            # cf CLI 1.0 の最小 Worker
+│   ├── hello-worker/            # cf 1.1 の最小 Worker
 │   ├── kv-counter/              # bindings.kv() のカウンタ
 │   ├── d1-memo/                 # bindings.d1() のメモ
 │   ├── do-counter/              # Durable Objects の厳密カウンタ
 │   ├── r2-files/                # R2 ファイル保存（ローカル検証済み）
 │   ├── queue-jobs/              # Queues の非同期ジョブ
+│   ├── cron-ping/               # Cron の定期実行
+│   ├── assets-only/             # コードなしの静的公開
+│   ├── ai-chat/                 # Workers AI チャット
 │   └── carousel-navi/           # cf 1.0 + Vite の公開アプリ
-├── scripts/                     # コンテンツ検査
-│   └── check-content.py
+├── scripts/                     # コンテンツ・リンク検査と計測
+│   ├── check-content.py
+│   ├── check-links.py
+│   └── measure-latency.py
 ├── styles/custom.scss           # Cloudflare オレンジのテーマ
 ├── images/                      # favicon / hero
 ├── .github/workflows/deploy.yml # GitHub Pages デプロイ
+├── .github/workflows/experiments.yml # 実験プロジェクトの自動確認
 ├── README.md
 ├── README_en.md                 # English README
 ├── DEV-MEMO.md                  # 設計・実装・検証の記録
 └── LICENSE
 ```
 
-`guides/` の番号には欠番（17 / 18）があります。これは統合時に除外したガイドの番号を
+`guides/` の番号には欠番（18 / 19）があります。これは統合時に除外したガイドの番号を
 再利用しないための意図的な欠番です。
 
 ## ドキュメントと学習順序
@@ -176,22 +187,22 @@ cf-seedling/
 まずは次の順で読むと、全体像をつかみやすいです。
 
 1. [Cloudflare OS 入門](tutorials/index.qmd) — Cloudflare OS とは何か
-2. [入門 1：macOS で動かす](tutorials/02-macos.qmd) — ローカル実行の最短手順
-3. [入門 2：QNAP NAS で運用](tutorials/03-qnap.qmd) — 常時稼働の現実的な構成
-4. [入門 3：Gatekeeper 連携](tutorials/04-gatekeeper.qmd) — 外部サービス接続
-5. [入門 4：トラブルシューティング](tutorials/05-troubleshoot.qmd) — つまずき対処
+2. [入門 2：macOS で動かす](tutorials/02-macos.qmd) — ローカル実行の最短手順
+3. [入門 3：QNAP NAS で運用](tutorials/03-qnap.qmd) — 常時稼働の現実的な構成
+4. [入門 4：Gatekeeper 連携](tutorials/04-gatekeeper.qmd) — 外部サービス接続
+5. [入門 5：トラブルシューティング](tutorials/05-troubleshoot.qmd) — つまずき対処
 
 cf CLI 1.0 を触る場合は、別系統の [CLI 入門](cli/index.qmd) から始めます。
-インストール、コマンド探索、最初の Worker、デプロイ、CI・エージェント連携の 5 本です。
+インストール、コマンド探索、最初の Worker、デプロイ、CI・エージェント連携、プレビューとバージョンの 6 本です。
 設定ファイルを深く知りたいときは、[config.ts 特集](config/index.qmd) が
 基本形から移行までを 5 本で掘り下げます。
 
 全体像を先に眺めたい場合は [Cloudflare 図鑑](zukan/index.qmd) を使います。
 プラットフォーム、リクエスト、Cloudflare OS、cf CLI、ライフサイクル、データサービスの
-6 枚の図を、インタラクティブ HTML で見られます。
+6 枚の図を、インタラクティブ HTML で見ます。
 
 実際に Cloudflare で動いているものを見たい場合は [実践例](works/index.qmd) へ。
-[Carousel Navi](works/carousel-navi.qmd) は cf 1.0 + Vite + Workers + Cache API で
+[Carousel Navi](works/carousel-navi.qmd) は cf 1.1 + Vite + Workers + Cache API で
 公開中の小さなビューアです。Wrangler からの移行手順も教材として残しています。
 
 目的別の入口:
@@ -225,7 +236,7 @@ pnpm deploy               # cf deploy（要 cf auth login）
 
 `experiments/kv-counter/` は、`bindings.kv()` で Workers KV を使うカウンタです。
 公開中の [KV Counter](works/kv-counter.qmd) の本体で、namespace ID を書かずに
-自動プロビジョンする様子を確認できます。
+自動プロビジョンする様子を確認します。
 
 ```bash
 cd experiments/kv-counter
@@ -275,7 +286,7 @@ Wrangler + `pnpm run-local` のまま運用し、cf 1.0 は自前の Worker 実�
 ## 開発・保守状態
 
 - バージョン: **v0.1.0（公開プレビュー）**
-- 公開状況: GitHub Pages で公開中。v0.2.0 で内容の正確性と公開品質を上げる
-- 最終更新: 2026-12-09
+- 公開状況: GitHub Pages で公開中
+- 最終更新: 2026-12-13
 - Cloudflare OS は更新が速いため、ガイドの内容は執筆時点の情報です
 - 仕様確認は必ず公式ドキュメントと上流リポジトリを優先してください

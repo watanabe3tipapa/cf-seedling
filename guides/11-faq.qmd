@@ -24,7 +24,7 @@ A. 本体はオープンソース（Apache-2.0）で無料です。自分のデ�
 A. ローカル実行（`run-local`）には不要です。外部サービス連携や公開デプロイには必要になる場合があります。
 
 **Q. QNAP NAS だけでも動きますか？**
-A. できます。ただし常時稼働には Docker（Container Station）での調整が必要です（[03-qnap-basics](03-qnap-basics.qmd)）。
+A. 動きます。ただし常時稼働には Docker（Container Station）での調整が必要です（[03-qnap-basics](03-qnap-basics.qmd)）。
 
 **Q. ARM（arm64）の NAS で動きますか？**
 A. 未確認・非推奨です。ネイティブバイナリの依存で失敗しやすいため、x86_64 機を前提にしてください。
@@ -38,7 +38,7 @@ A. `.wrangler/` にワークスペース・Gadget の永続データが入りま
 **Q. 更新して壊れたらどうする？**
 A. 前のタグへ戻します。戻し方は [21-rollback-procedure](21-rollback-procedure.qmd) にあります。
 
-**Q. OAuth 連携が `Callback URL` で拒否される**
+**Q. OAuth 連携が `Callback URL` の不一致で失敗する**
 A. URL が http、または完全一致でない可能性が高いです。https でホスト・ポート・末尾まで合わせてください（[04-gatekeeper-integration](04-gatekeeper-integration.qmd)）。
 
 **Q. 既定の `admin` はこのまま使えますか？**

@@ -55,7 +55,7 @@ cf deploy --prebuilt --mode production
 
 - `--prebuilt` はビルドを省略し、既存の Build Output を使う
 - `--mode` はビルド時とデプロイ時で一致させる
-- モードが一致しない場合、デプロイはアップロード前に中止される
+- モードが一致しない場合、cf はアップロード前にデプロイを中止します
 - Build Output に複数の Worker がある場合、既定では default Worker が対象
   （必要なら `--worker <NAME>`）
 
@@ -124,7 +124,7 @@ jobs:
 | デプロイがモード不一致で止まる | build と deploy の `--mode` が違う | 同じモードを指定する |
 | アカウント不一致で止まる | `CLOUDFLARE_ACCOUNT_ID` と Build Output が違う | 環境変数か `accountId` を揃えて再ビルドする |
 | 意図しない Worker が出る | Build Output に複数 Worker がある | `--worker <NAME>` を指定する |
-| CI で設定が自動生成される | `cloudflare.config.ts` をコミットしていない | ローカルで `cf init .` を通し、差分をコミットする |
+| CI で設定を自動生成する | `cloudflare.config.ts` をコミットしていない | ローカルで `cf init .` を通し、差分をコミットする |
 | `cf deploy` が毎回ビルドする | `--prebuilt` を使っていない | ビルドを分離して `--prebuilt` を使う |
 
 ## 確認
