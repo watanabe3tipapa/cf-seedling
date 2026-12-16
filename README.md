@@ -29,8 +29,8 @@ Cloudflare OS を一通り動かすための入門チュートリアルを同居
 - **CLI 入門**: cf CLI 1.0 の導入から最初の Worker、デプロイ、CI・エージェント連携まで
 - **config.ts 特集**: `cloudflare.config.ts` の基本形、バインディング、モード分離、移行、レシピ
 - **Cloudflare 図鑑**: 全体像、リクエスト、Cloudflare OS、cf CLI、ライフサイクル、データを図で眺める
-- **実践例**: Cloudflare に実際に置いて動かした小さなプロダクト（最小の cf Worker、KV Counter、D1 Memo、プレビュー実験、ベンチマーク、DO Counter、R2 Files、Queue Jobs、Cron Ping、Assets Only、AI Chat、Carousel Navi）
-- **Gadget 62 本**: セットアップ、運用、障害対応、Cloudflare プラットフォーム、cf CLI 1.0、裏技
+- **実践例**: Cloudflare に実際に置いて動かした小さなプロダクト（最小の cf Worker、KV Counter、D1 Memo、プレビュー実験、ベンチマーク、DO Counter、R2 Files、Queue Jobs、Cron Ping、Assets Only、AI Chat、Workflow Hello、Carousel Navi）
+- **Gadget 63 本**: セットアップ、運用、障害対応、Cloudflare プラットフォーム、cf CLI 1.0、裏技
 - **experiments/**: cf 1.1 の最小 Worker から公開中の実践例プロジェクトまで
 - **scripts/**: リンク・frontmatter・画像 alt などのコンテンツ検査
 
@@ -108,12 +108,13 @@ pnpm dev
 cf-seedling/
 ├── _quarto.yml                  # サイト設定（ナビ・テーマ・リソース）
 ├── index.qmd                    # LP（ヒーロー＋全 Gadget 一覧）
-├── tutorials/                   # Cloudflare OS 入門（4 本）
+├── tutorials/                   # Cloudflare OS 入門（5 本）
 │   ├── index.qmd
 │   ├── 02-macos.qmd
-│   ├── 03-qnap.qmd
-│   ├── 04-gatekeeper.qmd
-│   └── 05-troubleshoot.qmd
+│   ├── 03-linux.qmd
+│   ├── 04-qnap.qmd
+│   ├── 05-gatekeeper.qmd
+│   └── 06-troubleshoot.qmd
 ├── cli/                         # CLI 入門（cf CLI 1.1、6 本）
 │   ├── index.qmd
 │   ├── 02-install.qmd
@@ -152,6 +153,7 @@ cf-seedling/
 │   ├── cron-ping.qmd
 │   ├── assets-only.qmd
 │   ├── ai-chat.qmd
+│   ├── workflow-hello.qmd
 │   └── carousel-navi.qmd
 ├── guides/                      # Gadget 本体（62 本、01〜64・欠番2）
 ├── experiments/                 # 実験・公開プロジェクト
@@ -164,7 +166,8 @@ cf-seedling/
 │   ├── cron-ping/               # Cron の定期実行
 │   ├── assets-only/             # コードなしの静的公開
 │   ├── ai-chat/                 # Workers AI チャット
-│   └── carousel-navi/           # cf 1.0 + Vite の公開アプリ
+│   ├── workflow-hello/          # Workflows のライフサイクル
+│   └── carousel-navi/           # cf 1.1 + Vite の公開アプリ
 ├── scripts/                     # コンテンツ・リンク検査と計測
 │   ├── check-content.py
 │   ├── check-links.py
@@ -188,9 +191,10 @@ cf-seedling/
 
 1. [Cloudflare OS 入門](tutorials/index.qmd) — Cloudflare OS とは何か
 2. [入門 2：macOS で動かす](tutorials/02-macos.qmd) — ローカル実行の最短手順
-3. [入門 3：QNAP NAS で運用](tutorials/03-qnap.qmd) — 常時稼働の現実的な構成
-4. [入門 4：Gatekeeper 連携](tutorials/04-gatekeeper.qmd) — 外部サービス接続
-5. [入門 5：トラブルシューティング](tutorials/05-troubleshoot.qmd) — つまずき対処
+3. [入門 3：Linux / Docker で動かす](tutorials/03-linux.qmd) — 汎用 Linux と Docker での起動
+4. [入門 4：QNAP NAS で運用](tutorials/04-qnap.qmd) — 常時稼働の現実的な構成
+5. [入門 5：Gatekeeper 連携](tutorials/05-gatekeeper.qmd) — 外部サービス接続
+6. [入門 6：トラブルシューティング](tutorials/06-troubleshoot.qmd) — つまずき対処
 
 cf CLI 1.0 を触る場合は、別系統の [CLI 入門](cli/index.qmd) から始めます。
 インストール、コマンド探索、最初の Worker、デプロイ、CI・エージェント連携、プレビューとバージョンの 6 本です。

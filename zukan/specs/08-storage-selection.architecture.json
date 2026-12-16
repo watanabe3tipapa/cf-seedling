@@ -1,0 +1,248 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "保存先の使い分け（KV / D1 / DO / R2 / Queue）",
+    "quality_profile": "showcase",
+    "views": [
+      {
+        "id": "stores",
+        "label": "保存先の選択",
+        "focus": [
+          "worker",
+          "kv",
+          "d1",
+          "durable",
+          "r2",
+          "reader"
+        ],
+        "note": "Worker から各保存先へ読み書きし、画面や API へ返します"
+      },
+      {
+        "id": "async",
+        "label": "非同期処理",
+        "focus": [
+          "worker",
+          "queue",
+          "reader"
+        ],
+        "note": "Queue 投入から完了確認までの非同期の流れ"
+      },
+      {
+        "id": "consistency",
+        "label": "整合性の対比",
+        "focus": [
+          "worker",
+          "kv",
+          "durable",
+          "d1"
+        ],
+        "note": "結果整合の KV、強整合の DO、SQL の D1 の違い"
+      }
+    ]
+  },
+  "layout": {
+    "mode": "grid",
+    "cols": 3,
+    "gapX": 72,
+    "gapY": 36,
+    "cellW": 168,
+    "cellH": 120
+  },
+  "components": [
+    {
+      "id": "worker",
+      "type": "backend",
+      "label": "Worker",
+      "sublabel": "fetch ハンドラ",
+      "row": 2,
+      "col": 0,
+      "tag": "起点"
+    },
+    {
+      "id": "kv",
+      "type": "database",
+      "label": "KV",
+      "sublabel": "設定・キャッシュ",
+      "row": 0,
+      "col": 1,
+      "tag": "結果整合"
+    },
+    {
+      "id": "d1",
+      "type": "database",
+      "label": "D1",
+      "sublabel": "一覧・集計（SQL）",
+      "row": 1,
+      "col": 1,
+      "tag": "自動作成"
+    },
+    {
+      "id": "durable",
+      "type": "database",
+      "label": "Durable Objects",
+      "sublabel": "厳密な状態",
+      "row": 2,
+      "col": 1,
+      "tag": "直列化"
+    },
+    {
+      "id": "r2",
+      "type": "database",
+      "label": "R2",
+      "sublabel": "ファイル保存",
+      "row": 3,
+      "col": 1,
+      "tag": "事前作成が必要"
+    },
+    {
+      "id": "queue",
+      "type": "messagebus",
+      "label": "Queues",
+      "sublabel": "非同期ジョブ",
+      "row": 4,
+      "col": 1,
+      "tag": "at-least-once"
+    },
+    {
+      "id": "reader",
+      "type": "frontend",
+      "label": "画面・API",
+      "sublabel": "結果を返す",
+      "row": 2,
+      "col": 2,
+      "tag": "応答"
+    }
+  ],
+  "cards": [
+    {
+      "dot": "cyan",
+      "title": "保存先の選び方",
+      "items": [
+        "設定とキャッシュは KV、一覧と集計は D1 に置きます",
+        "同時書き込みで壊れさせない状態は DO に置きます",
+        "ファイルは R2、後回しの処理は Queue に流します"
+      ]
+    },
+    {
+      "dot": "emerald",
+      "title": "整合性の違い",
+      "items": [
+        "KV は結果整合で、書き込み直後の読み取りが古いことがあります",
+        "DO は単一オブジェクト内で直列化し、強整合を保ちます",
+        "Queue は少なくとも1回配達を前提に、冪等に書きます"
+      ]
+    },
+    {
+      "dot": "amber",
+      "title": "用意の仕方",
+      "items": [
+        "KV と D1 と Queue は初回デプロイで自動プロビジョンします",
+        "R2 バケットは事前に作成します（有効化も必要です）",
+        "DO クラスは exports で宣言し、ライフサイクルを管理します"
+      ]
+    }
+  ],
+  "connections": [
+    {
+      "from": "worker",
+      "to": "kv",
+      "label": "読む",
+      "variant": "emphasis",
+      "labelAt": [
+        200,
+        110
+      ]
+    },
+    {
+      "from": "worker",
+      "to": "d1",
+      "label": "引く",
+      "variant": "emphasis",
+      "labelAt": [
+        200,
+        266
+      ]
+    },
+    {
+      "from": "worker",
+      "to": "durable",
+      "label": "数える",
+      "variant": "emphasis",
+      "labelAt": [
+        190,
+        452
+      ]
+    },
+    {
+      "from": "worker",
+      "to": "r2",
+      "label": "置く",
+      "variant": "default",
+      "labelAt": [
+        200,
+        578
+      ]
+    },
+    {
+      "from": "worker",
+      "to": "queue",
+      "label": "投入",
+      "variant": "emphasis",
+      "labelAt": [
+        200,
+        734
+      ]
+    },
+    {
+      "from": "kv",
+      "to": "reader",
+      "label": "値を返す",
+      "variant": "default",
+      "labelAt": [
+        415,
+        150
+      ]
+    },
+    {
+      "from": "d1",
+      "to": "reader",
+      "label": "行を返す",
+      "variant": "default",
+      "labelAt": [
+        415,
+        306
+      ]
+    },
+    {
+      "from": "durable",
+      "to": "reader",
+      "label": "現在値を返す",
+      "variant": "default",
+      "labelAt": [
+        415,
+        462
+      ]
+    },
+    {
+      "from": "r2",
+      "to": "reader",
+      "label": "内容を返す",
+      "variant": "default",
+      "labelAt": [
+        415,
+        618
+      ]
+    },
+    {
+      "from": "queue",
+      "to": "reader",
+      "label": "完了を返す",
+      "variant": "dashed",
+      "labelAt": [
+        415,
+        774
+      ]
+    }
+  ]
+}

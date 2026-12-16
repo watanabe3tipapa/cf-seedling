@@ -33,6 +33,7 @@ TypeScript ファイルに集約する仕組みです。`wrangler.toml` / `wrang
 | 4 | [mode と isPreview](04-modes.qmd) | 環境分離の考え方と落とし穴 |
 | 5 | [Wrangler から移行する](05-migration.qmd) | `cf migrate` と手動対応の切り分け |
 | 6 | [レシピとつまずき](06-recipes.qmd) | よく使う形と失敗の直し方 |
+| 7 | [実践例の設定を読む](07-reading-real-configs.qmd) | 公開中の設定を並べて読み比べる |
 **読み方の目安**:
 
 - これから `cf init` する → 1 → 2 → 3

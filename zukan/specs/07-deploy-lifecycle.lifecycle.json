@@ -1,0 +1,213 @@
+{
+  "schema_version": 1,
+  "diagram_type": "lifecycle",
+  "meta": {
+    "title": "プレビューとバージョンのライフサイクル",
+    "viewBox": [
+      1040,
+      640
+    ],
+    "quality_profile": "showcase",
+    "views": [
+      {
+        "id": "main-rail",
+        "label": "公開までの流れ",
+        "focus": [
+          "preview",
+          "version",
+          "verify",
+          "deploy",
+          "live"
+        ],
+        "note": "プレビュー確認からバージョン作成、流量の切り替え、公開までの主経路"
+      },
+      {
+        "id": "rollback",
+        "label": "公開後の復帰",
+        "focus": [
+          "live",
+          "rollback",
+          "restored"
+        ],
+        "note": "公開後に異常が出たら、前のバージョンへ戻す"
+      },
+      {
+        "id": "exits",
+        "label": "終了状態",
+        "focus": [
+          "verify",
+          "rejected",
+          "rollback",
+          "failed",
+          "restored"
+        ],
+        "note": "公開見送りとロールバックの成否という終了状態"
+      }
+    ]
+  },
+  "lanes": [
+    {
+      "id": "main",
+      "label": "公開の流れ"
+    },
+    {
+      "id": "recovery",
+      "label": "復帰"
+    },
+    {
+      "id": "terminal",
+      "label": "終了状態"
+    }
+  ],
+  "states": [
+    {
+      "id": "preview",
+      "type": "start",
+      "label": "プレビュー",
+      "sublabel": "previews deploy",
+      "lane": "main",
+      "col": 0,
+      "step": "01",
+      "tag": "ブランチ確認"
+    },
+    {
+      "id": "version",
+      "type": "active",
+      "label": "バージョン作成",
+      "sublabel": "versions create",
+      "lane": "main",
+      "col": 1,
+      "step": "02",
+      "tag": "版を作る"
+    },
+    {
+      "id": "verify",
+      "type": "decision",
+      "label": "版の確認",
+      "sublabel": "専用 URL",
+      "lane": "main",
+      "col": 2,
+      "step": "03",
+      "tag": "確認"
+    },
+    {
+      "id": "deploy",
+      "type": "active",
+      "label": "流量の切り替え",
+      "sublabel": "deployments create",
+      "lane": "main",
+      "col": 3,
+      "step": "04",
+      "tag": "percentage"
+    },
+    {
+      "id": "live",
+      "type": "success",
+      "label": "公開中",
+      "sublabel": "本番 URL",
+      "lane": "main",
+      "col": 4,
+      "step": "05",
+      "tag": "live"
+    },
+    {
+      "id": "rollback",
+      "type": "active",
+      "label": "ロールバック",
+      "sublabel": "前バージョンへ",
+      "lane": "recovery",
+      "col": 1,
+      "tag": "復帰"
+    },
+    {
+      "id": "rejected",
+      "type": "failure",
+      "label": "公開見送り",
+      "sublabel": "確認で問題あり",
+      "lane": "terminal",
+      "col": 0,
+      "tag": "終了"
+    },
+    {
+      "id": "failed",
+      "type": "failure",
+      "label": "復帰失敗",
+      "sublabel": "戻せなかった",
+      "lane": "terminal",
+      "col": 1,
+      "tag": "終了"
+    },
+    {
+      "id": "restored",
+      "type": "success",
+      "label": "復帰完了",
+      "sublabel": "旧版で稼働中",
+      "lane": "terminal",
+      "col": 2,
+      "tag": "終了"
+    }
+  ],
+  "transitions": [
+    {
+      "from": "preview",
+      "to": "version",
+      "label": "ブランチで確認",
+      "route": "straight",
+      "labelDy": -25
+    },
+    {
+      "from": "version",
+      "to": "verify",
+      "label": "専用URLで確認",
+      "route": "straight",
+      "labelDy": -25
+    },
+    {
+      "from": "verify",
+      "to": "deploy",
+      "label": "問題なし",
+      "route": "straight",
+      "labelDy": -25
+    },
+    {
+      "from": "deploy",
+      "to": "live",
+      "label": "流量を切替",
+      "route": "straight",
+      "labelDy": -25
+    },
+    {
+      "from": "verify",
+      "to": "rejected",
+      "variant": "security",
+      "route": "straight",
+      "fromSide": "bottom",
+      "toSide": "top"
+    },
+    {
+      "from": "live",
+      "to": "rollback",
+      "label": "異常時は前版へ",
+      "variant": "emphasis",
+      "route": "auto"
+    },
+    {
+      "from": "rollback",
+      "to": "failed",
+      "variant": "security",
+      "label": "戻せない",
+      "route": "auto",
+      "fromSide": "bottom",
+      "toSide": "top",
+      "labelDy": 24
+    },
+    {
+      "from": "rollback",
+      "to": "restored",
+      "variant": "emphasis",
+      "label": "旧版で復帰",
+      "route": "auto",
+      "labelDx": -36
+    }
+  ]
+}

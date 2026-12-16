@@ -30,12 +30,13 @@ AI があなた専用の小さなアプリ（Gadget）を作り、サンドボ�
 | # | ページ | こんなときに |
 |---|---|---|
 | 2 | [macOS で動かす](02-macos.qmd) | まず手元で試したい |
-| 3 | [QNAP NAS で運用](03-qnap.qmd) | 常時稼働させたい（QNAP NAS を持っている人向け。持っていない場合は飛ばして 4 へ） |
-| 4 | [Gatekeeper 連携](04-gatekeeper.qmd) | 外部サービスと繋ぎたい |
-| 5 | [トラブルシューティング](05-troubleshoot.qmd) | 起動や接続でつまずいた |
+| 3 | [Linux / Docker で動かす](03-linux.qmd) | 汎用 Linux・Docker で試したい |
+| 4 | [QNAP NAS で運用](04-qnap.qmd) | 常時稼働させたい（QNAP NAS を持っている人向け。持っていない場合は飛ばして 5 へ） |
+| 5 | [Gatekeeper 連携](05-gatekeeper.qmd) | 外部サービスと繋ぎたい |
+| 6 | [トラブルシューティング](06-troubleshoot.qmd) | 起動や接続でつまずいた |
 ::: {.callout-note title="QNAP NAS は任意のステップです"}
-3 の QNAP NAS で運用は、常時稼働させたい人向けの任意ステップです。
-QNAP NAS を持っていない場合は飛ばして、4 の Gatekeeper 連携へ進んでください。
+4 の QNAP NAS で運用は、常時稼働させたい人向けの任意ステップです。
+QNAP NAS を持っていない場合は飛ばして、5 の Gatekeeper 連携へ進んでください。
 順番は「手元で試す →（任意）常時稼働 → 外部連携 → トラブル対処」と読んでください。
 :::
 

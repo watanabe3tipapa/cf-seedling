@@ -1,0 +1,98 @@
+---
+title: "入門 3：Linux / Docker で動かす"
+description: "汎用 Linux と Docker コンテナで Cloudflare OS を動かす手順。macOS で Docker を使って検証した記録を含む"
+---
+
+::: {.callout-note title="検証状態"}
+最終確認日: 2026-12-16 / 対象: Docker コンテナ（`node:22-bookworm`、Apple silicon 上の Docker Desktop）。
+`git clone` → `pnpm install --frozen-lockfile` → `pnpm run-local` をコンテナ内で実行し、
+コンテナ内の `curl http://127.0.0.1:8787` が 200 を返すことと、wrangler の `Ready on http://localhost:8787` ログを確認済みです。
+OrbStack でも同じ手順を試みましたが、コンテナを作成する前に中断されたため、OrbStack での動作は未確認です。
+ベアメタルの Linux（x86_64）や QNAP 以外の NAS での検証は未実施です。
+:::
+
+macOS でも QNAP でもない環境で動かしたい場合の入口がこの章です。
+Docker コンテナで動かす形を検証しました。
+
+## 前提条件
+
+| 項目 | 必要条件 | 備考 |
+|---|---|---|
+| Docker | コンテナが動くこと | Docker Desktop / Engine どちらでも |
+| イメージ | `node:22-bookworm` | Node 22 LTS の公式イメージ |
+| ポート | 8787 | 公開方法は下記の注意を読む |
+| ディスク | 10 GB 程度 | clone と `node_modules` を含む |
+
+## 手順（Docker で動かす）
+
+```bash
+# 1) コンテナを起動する（データ保存先をボリュームに分ける）
+docker run -d --name cfos-linux \
+  -v cfos_data:/app/cfos/.wrangler \
+  -p 8787:8787 \
+  node:22-bookworm \
+  bash -c "git clone --depth 1 https://github.com/cloudflare/cloudflare-os.git /app/cfos \
+    && cd /app/cfos \
+    && corepack enable \
+    && corepack prepare pnpm@11.17.0 --activate \
+    && pnpm install --frozen-lockfile \
+    && pnpm run-local"
+
+# 2) ログと疎通を確認する
+docker logs -f cfos-linux
+docker exec cfos-linux curl -sS -o /dev/null -w '%{http_code}\n' http://127.0.0.1:8787
+```
+
+初回の `pnpm install` は数分かかります。ログに
+`[wrangler:info] Ready on http://localhost:8787` が出れば起動側は完了です。
+
+## ポート公開の注意（実測で分かったこと）
+
+`run-local` はコンテナ内の **127.0.0.1:8787** で待ち受けます。
+Docker の `-p 8787:8787` はコンテナ IP へ転送するため、ホストのブラウザからは
+Docker Desktop のポート転送が接続をリセットします（2026-12-16 に観測）。
+
+- コンテナ内での疎通確認は上記の `docker exec` + `curl` で行います
+- ホスト／外部へ公開する場合は、待ち受けアドレス（0.0.0.0）やネットワークモードを
+  環境に合わせて設定します。QNAP の場合は [入門 4：QNAP NAS で運用](04-qnap.qmd) を参照してください
+- ベアメタル Linux で直接動かす場合はこの問題は起きません（手元の Node がそのまま待ち受けます）
+
+## ベアメタル Linux で動かす場合
+
+Docker を使わず、Linux ホストに直接入れる場合は macOS と同じ手順が基本です。
+
+```bash
+# Node 22 LTS（バージョン管理ツールで入れる例）
+fnm install 22 && fnm use 22
+corepack enable && corepack prepare pnpm@11.17.0 --activate
+git clone https://github.com/cloudflare/cloudflare-os.git
+cd cloudflare-os && pnpm install && pnpm run-local
+```
+
+常駐させる場合は systemd 等のサービス化を検討します（QNAP の常駐設定は [入門 4](04-qnap.qmd)）。
+
+## よくある失敗
+
+| 症状 | 原因 | 対処 |
+|---|---|---|
+| ブラウザから繋がらない（リセット） | コンテナ内が 127.0.0.1 待ち受け | 上記の公開注意を読む。コンテナ内で疎通確認する |
+| watcher が SIGKILL で落ちる | 資源不足で一部プロセスが落とされた（検証時に観測） | 画面が返ることもあります。安定しない場合はメモリを増やす（[Gadget 16](../guides/16-resource-sizing.qmd)） |
+| `pnpm install` が止まる | ディスク不足 | 10 GB 以上の空きを確保する |
+| 再作成でデータが消える | `.wrangler` をボリュームに置いていない | 名前付きボリュームへマウントする（[Gadget 17](../guides/17-storage-persistence.qmd)） |
+
+## 確認
+
+- [ ] コンテナ内で `curl http://127.0.0.1:8787` が 200 を返す
+- [ ] ログに `Ready on http://localhost:8787` が出る
+- [ ] 公開方法（ポートの待ち受けアドレス）を自分の環境に合わせて決めた
+
+## 出典
+
+- Cloudflare OS 公式リポジトリ: https://github.com/cloudflare/cloudflare-os
+- Docker 公式ドキュメント: https://docs.docker.com/
+
+## 次のステップ
+
+- 外部サービスと繋ぐ → [入門 5：Gatekeeper 連携](05-gatekeeper.qmd)
+- QNAP で常駐させる → [入門 4：QNAP NAS で運用](04-qnap.qmd)
+- つまずいたら → [入門 6：トラブルシューティング](06-troubleshoot.qmd)

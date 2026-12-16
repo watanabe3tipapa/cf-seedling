@@ -1,5 +1,5 @@
 ---
-title: "入門 5：トラブルシューティング"
+title: "入門 6：トラブルシューティング"
 description: "Cloudflare OS を自前で動かすときによくあるトラブルと対処法"
 ---
 
@@ -49,7 +49,7 @@ kill <PID>          # 該当プロセスを終了
 - **原因**: 外部サービス側に登録したコールバック URL が **http のまま**、または
   ホスト・ポートが一致していない（OAuth は完全一致が必須）
 - **対処**: `https://<ホスト名>/...` を OAuth アプリ設定へ、そしてアクセス先もその URL に。
-  - NAS 外部公開の場合は [入門 2](03-qnap.qmd)（TLS / cloudflared）を先に。
+  - NAS 外部公開の場合は [入門 2](04-qnap.qmd)（TLS / cloudflared）を先に。
 
 ## 5. ログイン / Gatekeeper 認証が失敗する
 
@@ -72,7 +72,7 @@ kill <PID>          # 該当プロセスを終了
   さらに既定の `ADMINS=["admin"]` が残っている。
 - **対処**: 管理画面でサインアップを無効化し、`ADMINS` を自分（JSON 配列）へ置き換える。
   OAuth のみにするなら `AUTH_GATEKEEPERS` と `DISABLE_PASSWORD_AUTH=true` をセットで。
-  詳細は [入門 3：QNAP NAS](03-qnap.qmd) と
+  詳細は [入門 4：QNAP NAS](04-qnap.qmd) と
   [Gadget 12：セキュリティ強化](../guides/12-security-hardening.qmd) を再確認。
 
 ## 8. `wrangler login` を要求された
