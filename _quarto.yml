@@ -113,6 +113,7 @@ website:
           - adventure/01-brew-start.qmd
           - adventure/02-traffic-split.qmd
           - adventure/03-ai-model-hunt.qmd
+          - adventure/04-linear-nonlinear.qmd
       - section: "基本セットアップ"
         contents:
           - guides/01-quickstart.qmd
