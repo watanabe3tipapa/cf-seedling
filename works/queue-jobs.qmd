@@ -4,7 +4,7 @@ description: "bindings.queue と triggers.queue で非同期ジョブを回し�
 ---
 
 ::: {.callout-note title="検証状態"}
-最終確認日: 2026-12-12 / 対象: `cf` 1.1.0、`@cloudflare/vite-plugin` 2.0 系、Vite 8.4.2。
+最終確認日: 2026-12-31 / 対象: `cf` 1.4.0、`@cloudflare/vite-plugin` 2.0 系、Vite 8.4.2。
 `cf dev` / `cf build` / `cf deploy --dry-run` / `cf deploy` を実機で実行し、
 公開 URL でジョブ投入から処理完了（pending → done）までを確認済みです。
 :::
@@ -105,7 +105,7 @@ R2 バケットのように事前作成が必要なものとは違う点です�
 | `pnpm run check` | 成功（`ExportedHandler<Env, JobMessage>` 指定後） |
 | `cf build` / `cf deploy --dry-run` | 成功 |
 | `cf dev`（ローカル） | pending → done を確認 |
-| `cf deploy` | 成功（Queue/KV を自動作成、Version ID `50e9b951-fbb1-4770-89ea-6abbf2beb45d`） |
+| `cf deploy` | 成功（Queue/KV を自動作成、Version ID `7dd6b2bb-ea28-4e66-a5d5-9682bb2b31cb`） |
 | 本番 `POST /api/jobs` | `queued` と id を返す |
 | 本番ポーリング | 数十秒で `done`（processedAt 付き）を確認 |
 

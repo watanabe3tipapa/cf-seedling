@@ -30,6 +30,7 @@ Current structure:
 - **CLI tutorial**: installing cf CLI 1.0, finding commands, building a first Worker, deploying, and wiring up CI and agents
 - **config.ts corner**: `cloudflare.config.ts` from the basic shape through bindings, modes, migration, and recipes
 - **Cloudflare illustrated guide**: six interactive diagrams covering the platform, request path, Cloudflare OS, cf CLI, lifecycle, and data services
+- **Adventure corner**: hands-on exploration records with the cf CLI (traffic splitting, AI model hunting)
 - **Works**: small products actually deployed to Cloudflare (minimal cf Worker, KV Counter, D1 Memo, preview experiment, benchmark, DO Counter, R2 Files, Queue Jobs, Cron Ping, Assets Only, AI Chat, Workflow Hello, Carousel Navi)
 - **63 Gadgets**: setup, operations, incident response, the Cloudflare platform, cf CLI 1.0, and advanced tricks
 - **experiments/**: a minimal cf CLI 1.0 Worker plus a live Workers app

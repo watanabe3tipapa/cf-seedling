@@ -4,7 +4,7 @@ description: "exports.workflow で宣言した Workflow を起動し、queued �
 ---
 
 ::: {.callout-note title="検証状態"}
-最終確認日: 2026-12-16 / 対象: `cf` 1.1.0、Cloudflare Workflows。
+最終確認日: 2026-12-31 / 対象: `cf` 1.4.0、Cloudflare Workflows。
 `cf build` / `cf deploy` を実機で実行し、公開 URL でインスタンスの起動から完了（出力付き）までを確認済みです。
 :::
 
@@ -86,7 +86,7 @@ GET /api/workflows/<id> をポーリング
 |---|---|
 | `pnpm run check` | 成功（`get()` の await 修正後） |
 | `cf build` / `cf deploy --dry-run` | 成功 |
-| `cf deploy` | 成功（Version ID `2dfa7e8d-3ef5-4b88-8b1a-eb6d657949a7`、出力に `workflow: greeter`） |
+| `cf deploy` | 成功（Version ID `ef525de2-9d53-40bc-bbed-b5cf121b23f1`、出力に `workflow: greeter`） |
 | 本番ライフサイクル | queued → running → complete（出力付き）を確認 |
 
 ## 次に読む

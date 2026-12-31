@@ -4,7 +4,7 @@ description: "Durable Objects を exports.durableObject と ctx.exports で宣�
 ---
 
 ::: {.callout-note title="検証状態"}
-最終確認日: 2026-12-12 / 対象: `cf` 1.1.0、`@cloudflare/vite-plugin` 2.0 系、Vite 8.4.2。
+最終確認日: 2026-12-31 / 対象: `cf` 1.4.0、`@cloudflare/vite-plugin` 2.0 系、Vite 8.4.2。
 `cf dev` / `cf build` / `cf deploy --dry-run` / `cf deploy` を実機で実行し、
 公開 URL で加算とリセットを確認済みです。
 :::
@@ -106,7 +106,7 @@ export default {
 | `pnpm run check` | 成功（`DurableObject` 継承への修正後） |
 | `cf build` / `cf deploy --dry-run` | 成功 |
 | `cf dev`（ローカル） | GET/POST/リセットを確認 |
-| `cf deploy` | 成功（Version ID `eb9dab7e-dc5a-4d5a-8d09-3a9673257fcb`） |
+| `cf deploy` | 成功（Version ID `7ebb39e5-ff08-4fe5-866e-5249b12979fd`） |
 | 公開 URL `POST /api/count` ×2 | 1 → 2 |
 | `POST /api/reset` | 0 に戻ることを確認 |
 

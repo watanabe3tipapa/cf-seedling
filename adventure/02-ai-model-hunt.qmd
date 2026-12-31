@@ -1,0 +1,66 @@
+---
+title: "冒険 2：AIモデル探しの冒険"
+description: "346件のモデルカタログから無料枠で実際に動くテキスト生成モデルを探し、廃止されたモデルに当たった記録"
+---
+
+::: {.callout-note title="検証状態"}
+最終確認日: 2026-12-31 / 対象: `cf` 1.4.0、Workers AI カタログ（`cf ai models list` で全346件を確認）。
+記載の可否は実行時点のこのアカウントでの結果です。モデル名と提供状況は変わりやすいため、利用前に再確認してください。
+:::
+
+## 問い
+
+Workers AI のモデルは346件あります。無料枠・このアカウントで、
+実際に「動く」テキスト生成モデルはどれか。
+カタログを眺めて、候補を1つずつ実測します。
+
+## 探し方
+
+1. `cf ai models list` でカタログ全体を確認する（346件、Text Generation はページ1だけで26件）
+1. 候補について `cf ai run <model> --help` で入力仕様が読めるかを見る
+   （読めない場合は `not found, or this account can't access it` と出ます）
+1. 実際に短いプロンプトを投げて応答を確認する
+
+## 当たった壁：廃止されたモデル
+
+当初使っていた `@cf/meta/llama-3.2-3b-instruct` は、2026-12-31 の時点で
+次のエラーになりました。
+
+```text
+AiError: Model has been deprecated: @cf/meta/llama-3.2-3b-instruct was deprecated on 2026-11-20.
+```
+
+廃止日は11月20日ですが、12月半ばまでは動いていました。
+「昨日動いたモデルが今日404（410）」ということが起きるため、
+モデル名はログイン情報と同じくらい、定期的に棚卸しが必要です。
+
+## 実測した候補（2026-12-31）
+
+| モデル | 結果 |
+|---|---|
+| `@cf/openai/gpt-oss-20b` | 応答を確認できず（出力形式の差異も含め未確定） |
+| `@cf/ibm-granite/granite-4.0-h-micro` | 応答を確認できず |
+| `@cf/meta/llama-3.2-1b-instruct` | 応答を確認できず（3.2系の廃止の影響とみられる） |
+| `@cf/mistral/mistral-7b-instruct-v0.1` | **日本語で応答を確認（採用）** |
+
+## 採用と注意
+
+- 採用モデル: `@cf/mistral/mistral-7b-instruct-v0.1`（AIチャットと Carousel Navi の要約をこのモデルへ差し替え済み）
+- 古いモデルだけに、日本語の応答に英語が混ざることがあります（要約の品質はモデルとプロンプトで変わります）
+- 消費量の目安として、旧モデルでの実測では1回の要約で約1.5 neurons でした
+
+## 学び
+
+- モデルの「存在」と「このアカウントで動くか」は別です。`--help` の可否確認が安い入口になります
+- 廃止は事前告知なしに効いてきます。アプリ側は、モデルが使えないときのフォールバック（要約なしで返す等）を用意します
+- カタログは346件規模です。名前だけで選ばず、タスク（Text Generation）と課金要否（paid属性）で絞ります
+
+## 関連
+
+- 実践例 → [AI Chat](../works/ai-chat.qmd) / [Carousel Navi](../works/carousel-navi.qmd)
+- 基礎 → [Gadget 38：Workers AI 活用法](../guides/38-workers-ai.qmd)
+
+## 出典
+
+- Workers AI モデルカタログ: https://developers.cloudflare.com/workers-ai/models/
+- cf CLI 公式ドキュメント: https://developers.cloudflare.com/cf/

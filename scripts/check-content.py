@@ -24,6 +24,7 @@ TARGET_DIRS = [
     ROOT / "config",
     ROOT / "zukan",
     ROOT / "works",
+    ROOT / "adventure",
 ]
 SINGLE_FILES = [ROOT / "index.qmd"]
 

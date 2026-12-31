@@ -29,7 +29,7 @@ DO へのアクセスは `env` バインディングではなく `ctx.exports.Co
 
 - Node.js: cf が対応する LTS / active release
 - pnpm: 10.x 以上
-- `cf`: `package.json` で固定（^1.1.0、lockfile で 1.1.0）
+- `cf`: `package.json` で固定（^1.4.0、lockfile で 1.4.0）
 
 ## 動かす
 
