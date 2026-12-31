@@ -91,6 +91,27 @@ VERIFIED な異常が5件返りました（抜粋）。
 数式そのものではなく、「割合・順位・状態・波・文章」へ翻訳して見せるのがレンダリングです。
 どの翻訳を選ぶかで、同じ数学でも伝わり方が変わります。
 
+## 数理モデル遊びに疲れたら
+
+式とグラフを追いかけて疲れたら、息抜きをどうぞ。
+センリはまっすぐな杖で直線を、ノンリは跳ねる足で波を連れてきました。
+
+```{=html}
+<div style="display:flex;gap:1.5rem;justify-content:center;flex-wrap:wrap;margin:1rem 0;">
+  <figure style="margin:0;text-align:center;">
+    <img src="../images/mascots/senri.svg" alt="直線の妖精センリ" style="width:170px;">
+    <figcaption>センリ「直線はまっすぐでいいのよ」</figcaption>
+  </figure>
+  <figure style="margin:0;text-align:center;">
+    <img src="../images/mascots/nonri.svg" alt="波うさぎの妖精ノンリ" style="width:170px;">
+    <figcaption>ノンリ「跳ねてもいいじゃない！」</figcaption>
+  </figure>
+</div>
+```
+
+線形の日はまっすぐ進み、非線形の日は跳ねて迷子になる。
+どちらも冒険のうちです。疲れたら2人と一緒に休みましょう。
+
 ## まとめ
 
 - 線形は「割合・行・時刻」として、非線形は「波・跳び・状態」として人間に届きます

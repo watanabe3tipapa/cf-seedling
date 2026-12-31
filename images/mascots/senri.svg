@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 300" role="img" aria-label="直線の妖精センリ">
+  <!-- センリ（直線の妖精）: まっすぐなボブと定規の髪留め、星の杖を持つ案内役 -->
+  <!-- 後ろ髪（まっすぐ） -->
+  <path d="M62 58 L178 58 L182 196 Q182 208 170 208 L70 208 Q58 208 58 196 Z" fill="#5b8fd6" stroke="#4a3428" stroke-width="4" stroke-linejoin="round"/>
+  <!-- 体（ワンピース） -->
+  <path d="M92 148 L148 148 L172 246 Q174 258 162 258 L78 258 Q66 258 68 246 Z" fill="#8fc1f0" stroke="#4a3428" stroke-width="4" stroke-linejoin="round"/>
+  <!-- 襟 -->
+  <path d="M104 148 L136 148 L120 170 Z" fill="#ffffff" stroke="#4a3428" stroke-width="3" stroke-linejoin="round"/>
+  <!-- 腕 -->
+  <path d="M92 158 Q68 180 62 204" fill="none" stroke="#4a3428" stroke-width="11" stroke-linecap="round"/>
+  <path d="M92 158 Q68 180 62 204" fill="none" stroke="#ffe9d6" stroke-width="5" stroke-linecap="round"/>
+  <path d="M148 158 Q172 176 186 172" fill="none" stroke="#4a3428" stroke-width="11" stroke-linecap="round"/>
+  <path d="M148 158 Q172 176 186 172" fill="none" stroke="#ffe9d6" stroke-width="5" stroke-linecap="round"/>
+  <!-- 顔 -->
+  <circle cx="120" cy="106" r="44" fill="#ffe9d6" stroke="#4a3428" stroke-width="4"/>
+  <!-- 前髪（直線） -->
+  <path d="M76 102 Q76 58 120 58 Q164 58 164 102 L164 92 L76 92 Z" fill="#5b8fd6" stroke="#4a3428" stroke-width="4" stroke-linejoin="round"/>
+  <!-- 定規の髪留め -->
+  <g transform="rotate(-8 92 74)">
+    <rect x="72" y="66" width="42" height="13" rx="3" fill="#ffd94d" stroke="#4a3428" stroke-width="3"/>
+    <path d="M82 66 L82 73 M92 66 L92 75 M102 66 L102 73" stroke="#4a3428" stroke-width="2.5"/>
+  </g>
+  <!-- 目と口と頬 -->
+  <circle cx="103" cy="114" r="4.5" fill="#4a3428"/>
+  <circle cx="137" cy="114" r="4.5" fill="#4a3428"/>
+  <path d="M112 130 Q120 138 128 130" fill="none" stroke="#4a3428" stroke-width="3.5" stroke-linecap="round"/>
+  <ellipse cx="92" cy="126" rx="8" ry="5" fill="#ffb3ba" opacity="0.85"/>
+  <ellipse cx="148" cy="126" rx="8" ry="5" fill="#ffb3ba" opacity="0.85"/>
+  <!-- 星の杖 -->
+  <line x1="186" y1="172" x2="202" y2="116" stroke="#8a5a33" stroke-width="6" stroke-linecap="round"/>
+  <path d="M202 84 L209 104 L230 104 L213 117 L219 138 L202 125 L185 138 L191 117 L174 104 L195 104 Z" fill="#ffd94d" stroke="#4a3428" stroke-width="3.5" stroke-linejoin="round"/>
+  <!-- 脚と靴 -->
+  <path d="M104 258 L104 276 M136 258 L136 276" stroke="#4a3428" stroke-width="8" stroke-linecap="round"/>
+  <ellipse cx="100" cy="282" rx="14" ry="7" fill="#35507a" stroke="#4a3428" stroke-width="3"/>
+  <ellipse cx="140" cy="282" rx="14" ry="7" fill="#35507a" stroke="#4a3428" stroke-width="3"/>
+</svg>

@@ -24,6 +24,23 @@ description: "cf CLI を片手に Cloudflare の機能を実際に掘って確�
 1. 課金や上限に触れる機能は、小さな回数で試します
 1. Cloudflare OS 本体には触りません（冒険の対象は自前の Worker 実験のみです）
 
+## 案内役の2人
+
+数理モデル遊びに疲れたら、息抜きにどうぞ。直線の妖精センリと、波うさぎの妖精ノンリが案内します。
+
+```{=html}
+<div style="display:flex;gap:1.5rem;justify-content:center;flex-wrap:wrap;margin:1rem 0;">
+  <figure style="margin:0;text-align:center;">
+    <img src="../images/mascots/senri.svg" alt="直線の妖精センリ" style="width:150px;">
+    <figcaption>センリ「まっすぐ進む日も、悪くないわよ」</figcaption>
+  </figure>
+  <figure style="margin:0;text-align:center;">
+    <img src="../images/mascots/nonri.svg" alt="波うさぎの妖精ノンリ" style="width:150px;">
+    <figcaption>ノンリ「跳ねて迷子になる日があってもいいじゃない！」</figcaption>
+  </figure>
+</div>
+```
+
 ## 冒険の一覧
 
 まず [冒険 1](01-brew-start.qmd) で足場を作り、そこから掘ります。
