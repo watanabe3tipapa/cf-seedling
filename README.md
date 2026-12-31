@@ -29,6 +29,7 @@ Cloudflare OS を一通り動かすための入門チュートリアルを同居
 - **CLI 入門**: cf CLI 1.0 の導入から最初の Worker、デプロイ、CI・エージェント連携まで
 - **config.ts 特集**: `cloudflare.config.ts` の基本形、バインディング、モード分離、移行、レシピ
 - **Cloudflare 図鑑**: 全体像、リクエスト、Cloudflare OS、cf CLI、ライフサイクル、データを図で眺める
+- **冒険コーナー**: cf CLI で機能を実際に掘る探索記録（流量分割・AIモデル探し）
 - **実践例**: Cloudflare に実際に置いて動かした小さなプロダクト（最小の cf Worker、KV Counter、D1 Memo、プレビュー実験、ベンチマーク、DO Counter、R2 Files、Queue Jobs、Cron Ping、Assets Only、AI Chat、Workflow Hello、Carousel Navi）
 - **Gadget 63 本**: セットアップ、運用、障害対応、Cloudflare プラットフォーム、cf CLI 1.0、裏技
 - **experiments/**: cf 1.1 の最小 Worker から公開中の実践例プロジェクトまで
@@ -62,7 +63,7 @@ Seedling は「苗木」です。苗木は、植えた瞬間に完成するも�
 | Python | >= 3.9（検査スクリプト用） | `python3 --version` |
 | Git | 任意（履歴・公開時） | `git --version` |
 | Node.js | 22 LTS 以上（実験環境用） | `node --version` |
-| cf | 1.1 系（実験環境用） | `cf --version` |
+| cf | 1.4 系（実験環境用） | `cf --version` |
 
 macOS では `brew install quarto python git node` で主要ツールを導入します。
 Node.js はバージョン管理ツール（nvm / mise など）の利用を推奨します。
@@ -140,6 +141,7 @@ cf-seedling/
 │   ├── 06-data-services.qmd
 │   ├── diagrams/                # archify が生成したインタラクティブ HTML
 │   └── specs/                   # 図の仕様 JSON
+├── adventure/                   # 冒険コーナー（cf CLI の探索記録）
 ├── works/                       # 実践例（実際に Cloudflare へデプロイ）
 │   ├── index.qmd
 │   ├── hello-worker.qmd

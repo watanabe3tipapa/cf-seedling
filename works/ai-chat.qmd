@@ -4,7 +4,7 @@ description: "Workers AI で小さなチャットを作り、会話履歴を KV 
 ---
 
 ::: {.callout-note title="検証状態"}
-最終確認日: 2026-12-13 / 対象: `cf` 1.1.0、Workers AI（`@cf/meta/llama-3.2-3b-instruct`）。
+最終確認日: 2026-12-31 / 対象: `cf` 1.4.0、Workers AI（`@cf/mistral/mistral-7b-instruct-v0.1`）。
 `cf build` / `cf deploy` を実機で実行し、公開 URL で2ターンの会話と履歴取得を確認済みです。
 AI の応答品質や無料枠の消費はモデルと利用量で変わります。
 :::
@@ -69,7 +69,8 @@ await env.HISTORY.put(`session:${session}`, JSON.stringify(next), {
 | モデル | 可否 |
 |---|---|
 | `@cf/meta/llama-3.1-8b-instruct` | 使えない（このアカウント） |
-| `@cf/meta/llama-3.2-3b-instruct` | 使える（採用） |
+| `@cf/meta/llama-3.2-3b-instruct` | 廃止済み（2026-11-20廃止。2026-12-31に410を確認） |
+| `@cf/mistral/mistral-7b-instruct-v0.1` | 使える（現行採用） |
 | `@cf/meta/llama-3.2-1b-instruct` | 使える |
 | `@cf/mistral/mistral-7b-instruct-v0.1` | 使える |
 
@@ -81,7 +82,7 @@ await env.HISTORY.put(`session:${session}`, JSON.stringify(next), {
 | 項目 | 結果 |
 |---|---|
 | `pnpm run check` / `cf build` | 成功 |
-| `cf deploy` | 成功（Version ID `6b53e471-0d3f-468b-ad6b-39ed48366f77`、KV 自動プロビジョン） |
+| `cf deploy` | 成功（Version ID `d71dda5f-be4d-4ccb-89cd-1940b3e2f5f9`、KV 自動プロビジョン） |
 | 1往復目 | 「自己紹介を1文で」→ 回答を返す |
 | 2往復目 | 「今のは何についてでしたか？」→ 文脈を踏まえて回答 |
 | `GET /api/history` | 保存された4メッセージ（user/assistant ×2）を取得 |

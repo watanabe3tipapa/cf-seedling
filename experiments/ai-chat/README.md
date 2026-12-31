@@ -20,14 +20,14 @@ ai-chat/
 - `POST /api/chat` — `{session, message}` に答え、履歴を KV へ保存（24時間TTL）
 - `GET /api/history?session=...` — 保存された履歴（直近10往復）
 
-モデルは `@cf/meta/llama-3.2-3b-instruct` を使います
-（8B モデルはこのアカウントでは使えませんでした）。
+モデルは `@cf/mistral/mistral-7b-instruct-v0.1` を使います
+（当初採用した llama-3.2-3b は廃止済みのため差し替えました）。
 
 ## 前提条件
 
 - Node.js: cf が対応する LTS / active release
 - pnpm: 10.x 以上
-- `cf`: `package.json` で固定（^1.1.0）
+- `cf`: `package.json` で固定（^1.4.0）
 
 ## 動かす
 

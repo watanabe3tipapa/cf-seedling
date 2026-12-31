@@ -4,7 +4,7 @@ description: "entrypoint の無い assets-only Worker で静的ページだけ�
 ---
 
 ::: {.callout-note title="検証状態"}
-最終確認日: 2026-12-13 / 対象: `cf` 1.1.0、Vite 8.4.4。
+最終確認日: 2026-12-31 / 対象: `cf` 1.4.0、Vite 8.4.4。
 `cf build` / `cf deploy --dry-run` / `cf deploy` を実機で実行し、公開 URL で HTML と CSS の配信を確認済みです。
 :::
 
@@ -69,7 +69,7 @@ assets-only では client 側だけをビルドします。
 | `pnpm run check` | 成功 |
 | `cf build` | 成功（client のみ、Worker バンドルなし） |
 | `cf deploy --dry-run` | 成功（アセット2ファイルを列挙） |
-| `cf deploy` | 成功（Version ID `1bd52966-56e9-4666-9034-b6ee8e0004ae`） |
+| `cf deploy` | 成功（Version ID `3f378eb3-6518-4d49-b6f5-2cb416ab9c73`） |
 | 公開 URL `/` | 200、ページ HTML を配信 |
 | 公開 URL `/styles.css` | 200、`text/css` |
 

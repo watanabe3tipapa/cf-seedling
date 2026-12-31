@@ -41,6 +41,7 @@ Cloudflare OS 側に `cf migrate` を適用しないでください。詳細は
 | 全体像を図で眺める | [Cloudflare 図鑑](zukan/index.qmd) |
 | 実際に動くものを見る | [実践例](works/index.qmd) |
 | cf CLI 1.0 を一通り試す | [CLI 入門](cli/index.qmd) |
+| 気になる機能を実際に掘る | [冒険コーナー](adventure/index.qmd) |
 | 設定ファイルを深く知る | [config.ts 特集](config/index.qmd) |
 | cf CLI 1.0 の全体像を知る | [Gadget 56：cf CLI 1.0 概要](guides/56-cf-cli-1.0.qmd) |
 | 壊しても戻せるようにする | [Gadget 08：バックアップと復元](guides/08-backup-restore.qmd) |
@@ -129,6 +130,15 @@ Cloudflare に実際に置いて動かした小さなプロダクトです。
 | [AI Chat](works/ai-chat.qmd) | Workers AI と KV 履歴の小さなチャット | [Workers](https://cf-seedling-ai-chat.watanabe3ti.workers.dev/) |
 | [Workflow Hello](works/workflow-hello.qmd) | Workflows のライフサイクル（queued→complete） | [Workers](https://cf-seedling-workflow-hello.watanabe3ti.workers.dev/) |
 | [Carousel Navi](works/carousel-navi.qmd) | 国立国会図書館「リサーチ・ナビ」を carousel でめぐるビューア。Wrangler から cf 1.0 への移行記録も兼ねる | [Workers](https://cf-seedling-carousel-navi.watanabe3ti.workers.dev/) |
+
+## 冒険コーナー（2 本）
+
+cf CLI を片手に機能を実際に掘る探索の記録です。入門で順に学んだあと、気になった機能を実測します。
+
+| 冒険 | 確かめたこと |
+|---|---|
+| [流量分割の冒険](adventure/01-traffic-split.qmd) | バージョンを2つ作り、90/10で流量を分けて応答を数える |
+| [AIモデル探しの冒険](adventure/02-ai-model-hunt.qmd) | 346件のカタログから無料枠で動くモデルを探し、廃止に当たる |
 
 ## Gadget 一覧（63 本）
 

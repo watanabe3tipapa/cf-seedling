@@ -2,6 +2,7 @@ project:
   type: website
   render:
     - index.qmd
+    - adventure/*.qmd
     - tutorials/*.qmd
     - cli/*.qmd
     - config/*.qmd
@@ -42,6 +43,8 @@ website:
         file: zukan/index.qmd
       - text: "実践例"
         file: works/index.qmd
+      - text: "冒険"
+        file: adventure/index.qmd
       - text: "cf CLI 1.0 リファレンス"
         file: guides/56-cf-cli-1.0.qmd
     right:
@@ -104,6 +107,11 @@ website:
           - works/ai-chat.qmd
           - works/workflow-hello.qmd
           - works/carousel-navi.qmd
+      - section: "冒険"
+        contents:
+          - adventure/index.qmd
+          - adventure/01-traffic-split.qmd
+          - adventure/02-ai-model-hunt.qmd
       - section: "基本セットアップ"
         contents:
           - guides/01-quickstart.qmd

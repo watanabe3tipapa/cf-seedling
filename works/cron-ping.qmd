@@ -4,7 +4,7 @@ description: "triggers.scheduled の5分間隔実行を本番で確認し、実�
 ---
 
 ::: {.callout-note title="検証状態"}
-最終確認日: 2026-12-13 / 対象: `cf` 1.1.0、Cron Triggers（`*/5 * * * *`）。
+最終確認日: 2026-12-31 / 対象: `cf` 1.4.0、Cron Triggers（`*/5 * * * *`）。
 ローカルでの手動発火はこの環境では通らなかったため、本番デプロイ後に時刻境界を待って実行を確認しました。
 :::
 
@@ -64,7 +64,7 @@ async scheduled(controller: ScheduledController, env: Env, ctx: ExecutionContext
 | 項目 | 結果 |
 |---|---|
 | `pnpm run check` / `cf build` | 成功 |
-| `cf deploy` | 成功（Version ID `1088ad83-22e9-4481-91cb-247a42b11014`、KV 自動プロビジョン） |
+| `cf deploy` | 成功（Version ID `81275957-e724-4681-a5d4-b7d0325bedf7`、KV 自動プロビジョン） |
 | デプロイ出力 | `schedule: */5 * * * *` を表示 |
 | 本番の実行確認 | 境界時刻を過ぎて `/api/last` が実行レコードを返すことを確認 |
 | ローカル手動発火 | Explorer API では発火できず（上記） |

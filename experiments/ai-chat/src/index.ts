@@ -8,7 +8,7 @@ interface ChatMessage {
   content: string;
 }
 
-const AI_MODEL = "@cf/meta/llama-3.2-3b-instruct";
+const AI_MODEL = "@cf/mistral/mistral-7b-instruct-v0.1";
 const SESSION_PATTERN = /^[A-Za-z0-9_-]{8,64}$/;
 const MAX_HISTORY = 10;
 const HISTORY_TTL_SECONDS = 24 * 60 * 60;
@@ -136,7 +136,7 @@ function pageHtml(): string {
 </head>
 <body>
 <h1>AI Chat</h1>
-<p>Workers AI（<code>@cf/meta/llama-3.2-3b-instruct</code>）との小さなチャットです。履歴は KV に24時間保存します。</p>
+<p>Workers AI（<code>@cf/mistral/mistral-7b-instruct-v0.1</code>）との小さなチャットです。履歴は KV に24時間保存します。</p>
 <div id="log"></div>
 <form id="form">
   <input id="message" type="text" required maxlength="1000" placeholder="質問を書く">

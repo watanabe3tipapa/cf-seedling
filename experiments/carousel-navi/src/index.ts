@@ -14,7 +14,7 @@ const MAX_LIMIT = 50;
 const SUMMARY_LIMIT = 360;
 const MAX_FAVORITES = 100;
 const SUMMARY_INPUT_LIMIT = 2000;
-const AI_MODEL = "@cf/meta/llama-3.2-3b-instruct";
+const AI_MODEL = "@cf/mistral/mistral-7b-instruct-v0.1";
 const CLIENT_ID_PATTERN = /^[A-Za-z0-9_-]{8,64}$/;
 
 type ResultType = "manual" | "collection";
