@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 300" role="img" aria-label="波うさぎの妖精ノンリ">
+  <!-- ノンリ（波うさぎの妖精）: くるくる髪とばね、跳ねる案内役 -->
+  <!-- ばねアンテナ -->
+  <path d="M120 46 L110 34 L132 30 L116 16 L138 14" fill="none" stroke="#4a3428" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="142" cy="15" r="8" fill="#ff8fb2" stroke="#4a3428" stroke-width="3"/>
+  <!-- 体（波裾のワンピース） -->
+  <path d="M92 150 L148 150 L166 224 Q158 238 146 230 Q136 246 122 234 Q108 248 98 232 Q84 242 76 228 L74 222 Z" fill="#f6b26b" stroke="#4a3428" stroke-width="4" stroke-linejoin="round"/>
+  <!-- 襟（フリル） -->
+  <path d="M104 150 Q112 162 120 152 Q128 164 136 150" fill="none" stroke="#ffffff" stroke-width="5" stroke-linecap="round"/>
+  <!-- 腕（片方あげる） -->
+  <path d="M148 160 Q176 146 188 124" fill="none" stroke="#4a3428" stroke-width="11" stroke-linecap="round"/>
+  <path d="M148 160 Q176 146 188 124" fill="none" stroke="#ffe9d6" stroke-width="5" stroke-linecap="round"/>
+  <path d="M92 162 Q70 178 64 200" fill="none" stroke="#4a3428" stroke-width="11" stroke-linecap="round"/>
+  <path d="M92 162 Q70 178 64 200" fill="none" stroke="#ffe9d6" stroke-width="5" stroke-linecap="round"/>
+  <!-- 顔 -->
+  <circle cx="120" cy="108" r="44" fill="#ffe9d6" stroke="#4a3428" stroke-width="4"/>
+  <!-- くるくる髪（雲のような塊） -->
+  <g fill="#c39bd8" stroke="#4a3428" stroke-width="4">
+    <circle cx="82" cy="82" r="21"/>
+    <circle cx="104" cy="66" r="22"/>
+    <circle cx="130" cy="64" r="22"/>
+    <circle cx="154" cy="80" r="20"/>
+    <circle cx="162" cy="104" r="16"/>
+    <circle cx="78" cy="106" r="16"/>
+  </g>
+  <!-- 前髪の隙間を顔色でくり抜く -->
+  <path d="M84 104 Q120 82 156 104 L156 92 Q120 70 84 92 Z" fill="#ffe9d6"/>
+  <!-- 目（片方ウィンク）と口（にっこり） -->
+  <path d="M96 116 Q103 110 110 116" fill="none" stroke="#4a3428" stroke-width="3.5" stroke-linecap="round"/>
+  <circle cx="136" cy="115" r="4.5" fill="#4a3428"/>
+  <ellipse cx="120" cy="132" rx="6" ry="5" fill="#4a3428"/>
+  <ellipse cx="92" cy="128" rx="8" ry="5" fill="#ffb3ba" opacity="0.85"/>
+  <ellipse cx="148" cy="128" rx="8" ry="5" fill="#ffb3ba" opacity="0.85"/>
+  <!-- ゆらゆら杖 -->
+  <path d="M188 124 Q198 108 190 94 Q182 80 194 66" fill="none" stroke="#8a5a33" stroke-width="6" stroke-linecap="round"/>
+  <path d="M194 38 L200 56 L219 56 L204 67 L210 86 L194 75 L178 86 L184 67 L169 56 L188 56 Z" fill="#ff8fb2" stroke="#4a3428" stroke-width="3.5" stroke-linejoin="round"/>
+  <!-- ばね脚と靴 -->
+  <path d="M104 242 L98 254 L110 262 L102 272" fill="none" stroke="#4a3428" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M136 242 L142 254 L130 262 L138 272" fill="none" stroke="#4a3428" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <ellipse cx="96" cy="280" rx="15" ry="7" fill="#b0512f" stroke="#4a3428" stroke-width="3"/>
+  <ellipse cx="144" cy="280" rx="15" ry="7" fill="#b0512f" stroke="#4a3428" stroke-width="3"/>
+</svg>
