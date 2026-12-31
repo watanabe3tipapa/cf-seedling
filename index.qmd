@@ -131,14 +131,15 @@ Cloudflare に実際に置いて動かした小さなプロダクトです。
 | [Workflow Hello](works/workflow-hello.qmd) | Workflows のライフサイクル（queued→complete） | [Workers](https://cf-seedling-workflow-hello.watanabe3ti.workers.dev/) |
 | [Carousel Navi](works/carousel-navi.qmd) | 国立国会図書館「リサーチ・ナビ」を carousel でめぐるビューア。Wrangler から cf 1.0 への移行記録も兼ねる | [Workers](https://cf-seedling-carousel-navi.watanabe3ti.workers.dev/) |
 
-## 冒険コーナー（2 本）
+## 冒険コーナー（3 本）
 
 cf CLI を片手に機能を実際に掘る探索の記録です。入門で順に学んだあと、気になった機能を実測します。
 
 | 冒険 | 確かめたこと |
 |---|---|
-| [流量分割の冒険](adventure/01-traffic-split.qmd) | バージョンを2つ作り、90/10で流量を分けて応答を数える |
-| [AIモデル探しの冒険](adventure/02-ai-model-hunt.qmd) | 346件のカタログから無料枠で動くモデルを探し、廃止に当たる |
+| [brew install cloudflare-cli から始める](adventure/01-brew-start.qmd) | 冒険の出発点。Homebrew で cf CLI を入れる |
+| [流量分割の冒険](adventure/02-traffic-split.qmd) | バージョンを2つ作り、90/10で流量を分けて応答を数える |
+| [AIモデル探しの冒険](adventure/03-ai-model-hunt.qmd) | 346件のカタログから無料枠で動くモデルを探し、廃止に当たる |
 
 ## Gadget 一覧（63 本）
 

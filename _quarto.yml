@@ -110,8 +110,9 @@ website:
       - section: "冒険"
         contents:
           - adventure/index.qmd
-          - adventure/01-traffic-split.qmd
-          - adventure/02-ai-model-hunt.qmd
+          - adventure/01-brew-start.qmd
+          - adventure/02-traffic-split.qmd
+          - adventure/03-ai-model-hunt.qmd
       - section: "基本セットアップ"
         contents:
           - guides/01-quickstart.qmd
