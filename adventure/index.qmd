@@ -33,6 +33,7 @@ description: "cf CLI を片手に Cloudflare の機能を実際に掘って確�
 | 1 | [brew install cloudflare-cli から始める](01-brew-start.qmd) | 冒険の出発点。Homebrew で cf CLI を入れて足場を作る |
 | 2 | [流量分割の冒険](02-traffic-split.qmd) | バージョンを2つ作り、90/10で流量を分けて応答の混ざり具合を数える |
 | 3 | [AIモデル探しの冒険](03-ai-model-hunt.qmd) | モデルカタログ346件から、無料枠で実際に動くテキスト生成モデルを渡り歩く |
+| 4 | [線形と非線形をレンダリングする](04-linear-nonlinear.qmd) | Radar の実データで世界の波と跳びを数える |
 
 ## 次の冒険の候補
 
