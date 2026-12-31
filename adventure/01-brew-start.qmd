@@ -1,0 +1,69 @@
+---
+title: "冒険 1：brew install cloudflare-cli から始める"
+description: "冒険の出発点として Homebrew で cf CLI を入れる。グローバルに置く cf とプロジェクト固定の cf の使い分けまで"
+---
+
+::: {.callout-note title="検証状態"}
+最終確認日: 2026-12-31 / 対象: Homebrew の `cloudflare-cli` 1.4.0（この Mac に導入済み）。
+`brew info cloudflare-cli` と `cf --version` で実測しています。
+:::
+
+冒険は、足場づくりから始まります。
+このコーナーでは、まず Homebrew で cf CLI を入れるところから始めます。
+
+```bash
+brew install cloudflare-cli
+cf --version
+# cf 1.4.0
+```
+
+## 入れたものを確認する
+
+`brew info cloudflare-cli` の要点は次のとおりです（2026-12-31 時点）。
+
+| 項目 | 内容 |
+|---|---|
+| バージョン | 1.4.0（bottled） |
+| コマンド | `cf`（`/opt/homebrew/bin/cf`） |
+| 依存 | `node`、`workerd` |
+| サイズ | 74.3 MB |
+
+ポイントは、Homebrew のこの formula が **新しい cf CLI 本体**であることです。
+旧来の同名の CLI ではありません（formula の説明も
+「Official CLI for the Cloudflare API and developer platform」です）。
+
+## 衝突に注意
+
+formula の情報には、次との同時インストールができないことが書かれています。
+
+- `cf` formula（同じ `cf` バイナリを使うため）
+- `cloudfoundry-cli`（同じく `cf` バイナリを使うため）
+
+`cf` という短い名前は取り合いになるため、Homebrew ではどれか1つだけを選びます。
+
+## グローバルな cf と、プロジェクトの cf
+
+このサイトの実験プロジェクトは、再現性のために `cf` をプロジェクトの
+devDependency で固定しています（`pnpm exec cf ...`）。
+
+| 置き方 | 向く場面 |
+|---|---|
+| グローバル（brew） | 冒険の探索コマンド、カタログのぞき見、単発の確認 |
+| プロジェクト固定（devDependency） | 実験の再現性（lockfile で版を固定する） |
+
+どちらも中身は同じ `cf` です。探索はグローバル、記録に残す実験はプロジェクト固定、
+と分けると混乱しません。
+
+## 次の一手
+
+足場ができたら、次は実際に掘ります。
+
+- [冒険 2：流量分割を数える](02-traffic-split.qmd) — バージョンの流量を分けて確かめる
+- [冒険 3：AIモデル探しの冒険](03-ai-model-hunt.qmd) — カタログ346件から動くモデルを探す
+
+長い道のりですが、まずは一歩目を踏み出したところです。
+
+## 出典
+
+- Homebrew formula: https://github.com/Homebrew/homebrew-core/blob/HEAD/Formula/c/cloudflare-cli.rb
+- cf CLI 公式ドキュメント: https://developers.cloudflare.com/cf/
