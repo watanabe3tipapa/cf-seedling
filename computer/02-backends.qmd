@@ -1,0 +1,110 @@
+---
+title: "3つのバックエンドを選ぶ"
+description: "Container（FUSE）・Isolate shell・Codemode の違いと、exec の入口・ステータスの見方を整理する"
+---
+
+::: {.callout-note title="検証状態"}
+最終確認日: 2026-12-31 / 対象: `@cloudflare/computer` 0.11.6 のパッケージ README とリポジトリ構成。
+バックエンドの実測は [最初のワークスペース](01-first-workspace.qmd)（fs のみ）までで、
+Container / Isolate shell / Codemode の実行はこのページでは未実施です。ステータスは公式READMEを基準にしています。
+:::
+
+## 考え方（正は1つ、入口は1つ）
+
+Computer では、状態の正は常に Durable Object の SQLite です。
+実行の入口も `workspace.runtime.exec(source, { backend })` の1つに集約され、
+選んだバックエンドが「source の解釈（シェルコマンドか ECMAScript モジュールか）を決めます。
+
+ファイルシステムだけを使う形もあります（バックエンド無し）。
+まずはそこから始め、実行が要るときにバックエンドを足すのが安全です。
+
+## 3つのバックエンドの比較
+
+| 観点 | Container | Isolate shell | Codemode |
+|---|---|---|---|
+| 実体 | サンドボックスコンテナ上の FUSE マウント | Dynamic Worker 内の just-bash | Dynamic Worker で ECMAScript モジュール |
+| 同期 | daemon（`computerd`）が capnweb RPC で同期します | Workspace へ RPC で直接届きます（第二のストアなし） | Workspace バックの `node:fs/promises` を渡します |
+| 得意な仕事 | 実バイナリ・実ネットワーク・フル Linux | 軽いシェルコマンド（cat / grep 等） | 構造化された入出力のコード実行 |
+| 要るもの | コンテナ基盤 | Worker Loader バインディング＋`experimental` フラグ | Worker Loader バインディング |
+| ステータス | 実験的 | 実験的 | 安定 |
+
+## ステータスの読み方
+
+パッケージREADMEはコンポーネントごとに **Stable / Experimental / Deprecated** を明示しています。
+
+- **Stable**: 本番利用に適します（`Workspace` / `fs` / `runtime`、CodemodeBackend、Agent tools など）
+- **Experimental**: 実験・プロトタイプ用です（ContainerBackend、WorkerShellBackend、同期プロトコルなど）
+- **Deprecated**: 後継へ移行します（LegacyContainerBackend など）
+
+注意点として、安定した入口（例: agent tools の `exec`）でも、
+実行に使うバックエンドが実験的であれば、その部分は実験的として扱います。
+
+## 設定の例（Isolate shell を足す場合）
+
+```ts
+export class Agent extends withWorkspace(
+  class extends DurableObject<Env> {},
+  (self) => ({
+    storage: self.ctx.storage,
+    backends: [
+      new WorkerShellBackend({
+        loader: self.env.LOADER,
+        workspace: { binding: "Agent", id: self.ctx.id.toString() },
+        ctx: self.ctx,
+        commands: [curlModules],
+      }),
+    ],
+  }),
+) {}
+```
+
+```ts
+compatibilityFlags: ["nodejs_compat", "experimental"],
+env: {
+  LOADER: bindings.workerLoader(),
+},
+```
+
+シェルのコマンド群は機能グループ単位で import します（`curl`、`python`、`sqlite`、`jq` など）。
+import しないグループはバンドルから落ちます。
+
+## examples/ の見取り図
+
+リポジトリの `examples/` は、入口ごとの動く見本集です（一部）。
+
+| 例 | 何を見せるか |
+|---|---|
+| `container` | コンテナで `write / read / exec` の HTTP 面 |
+| `worker-shell` | コンテナ無しでシェルを実行する |
+| `codemode` | ECMAScript モジュールを評価する |
+| `mcp` | Code Mode ツール付きの MCP サーバー |
+| `think` | ワークスペースを作業ディレクトリに使うチャットエージェント |
+| `tutorial` | レシピカードを書いて pandoc で PDF 化する一連の流れ |
+| `assets` | Workers AI で画像を作り、ワークスペースへ置いてリンクを返す |
+| `egress` | バックエンドごとの外向き通信ポリシー（none / all / custom） |
+
+## よくある失敗
+
+| 症状 | 原因 | 対処 |
+|---|---|---|
+| exec が動かない | バックエンド未登録 | `withWorkspace` のオプションにバックエンドを渡したか確認します |
+| 型が `DurableObjectStub<undefined>` になる | 名前指定バインディングでは生成型がクラスに結ばない | 自分の export は `ctx.exports` 経由にします |
+| Loader が見つからない | `bindings.workerLoader()` と `experimental` フラグの不足 | Isolate shell / Codemode では両方を確認します |
+| 本番投入で不安が残る | 実験的コンポーネントを安定扱いした | ステータス表で1つずつ確認します |
+
+## 確認
+
+- [ ] まず fs のみで書き込み・読み出しを確認した
+- [ ] 使うバックエンドのステータスを確認した
+- [ ] Loader が要る形かどうかを事前に把握した
+
+## 出典
+
+- Cloudflare Computer: https://github.com/cloudflare/computer
+- パッケージ README: https://github.com/cloudflare/computer/blob/main/packages/computer/README.md
+
+## 次に読む
+
+- 最小の実測 → [最初のワークスペース](01-first-workspace.qmd)
+- 土台の理解 → [Gadget 37：Durable Objects 深掘り](../guides/37-durable-objects.qmd)
+- 対比: 自分の DO 実践例 → [DO Counter](../works/do-counter.qmd)

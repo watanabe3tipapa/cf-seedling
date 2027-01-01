@@ -15,6 +15,7 @@ Quarto のレンダリング対象には含めていません。
 | `assets-only/` | コードなしの assets-only Worker |
 | `ai-chat/` | Workers AI と KV 履歴のチャット |
 | `workflow-hello/` | Workflows のライフサイクル（`exports.workflow`） |
+| `computer-fs/` | Cloudflare Computer の fs のみ実験（exec なし） |
 | `carousel-navi/` | cf 1.0 + Vite で公開中の実践例。Wrangler からの移行記録も兼ねる |
 
 ## 動作確認済み環境と CI
@@ -31,7 +32,7 @@ Quarto のレンダリング対象には含めていません。
 
 GitHub Actions（`.github/workflows/experiments.yml`）で、`hello-worker` / `kv-counter` / `d1-memo` / `do-counter` /
 `r2-files` / `queue-jobs` / `cron-ping` / `assets-only` /
-`ai-chat` / `workflow-hello` / `carousel-navi` の
+`ai-chat` / `workflow-hello` / `computer-fs` / `carousel-navi` の
 `pnpm install --frozen-lockfile` / `pnpm run check` / `pnpm run build` / `cf deploy --dry-run`
 を自動確認しています。`cf deploy` 本体は認証が必要なため CI では dry-run までを確認します。
 

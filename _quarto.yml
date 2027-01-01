@@ -3,6 +3,7 @@ project:
   render:
     - index.qmd
     - adventure/*.qmd
+    - computer/*.qmd
     - tutorials/*.qmd
     - cli/*.qmd
     - config/*.qmd
@@ -45,6 +46,8 @@ website:
         file: works/index.qmd
       - text: "冒険"
         file: adventure/index.qmd
+      - text: "Computer"
+        file: computer/index.qmd
       - text: "cf CLI 1.0 リファレンス"
         file: guides/56-cf-cli-1.0.qmd
     right:
@@ -114,6 +117,11 @@ website:
           - adventure/02-traffic-split.qmd
           - adventure/03-ai-model-hunt.qmd
           - adventure/04-linear-nonlinear.qmd
+      - section: "Computer"
+        contents:
+          - computer/index.qmd
+          - computer/01-first-workspace.qmd
+          - computer/02-backends.qmd
       - section: "基本セットアップ"
         contents:
           - guides/01-quickstart.qmd

@@ -1,0 +1,53 @@
+---
+title: "Cloudflare Computer"
+description: "Durable Object 内の仮想ファイルシステムと3つの実行バックエンドを掘るコーナー。エージェントにコンピュータを渡す仕組みを実測する"
+---
+
+::: {.callout-note title="検証状態"}
+最終確認日: 2026-12-31 / 対象: `@cloudflare/computer` 0.11.6、`cf` 1.4.0。
+ファイルシステムのみの最小構成を本番デプロイして確認済みです。バックエンド（Container 等）の一部は実験的ステータスのため、ページ内で明記します。
+:::
+
+## このコーナーについて
+
+**Cloudflare Computer** は、Durable Object の中に仮想ファイルシステムを持つ仕組みです。
+状態の正は Durable Object の SQLite にあり、`workspace.fs`（`node:fs/promises` 風の API）と
+`workspace.runtime.exec()` の2つの入口から触れます。
+
+「エージェントにコンピュータを渡す」ための部品であり、当サイトで扱う
+Cloudflare OS や Durable Objects（[Gadget 37](../guides/37-durable-objects.qmd)）の延長線上にあります。
+
+## 3つの実行バックエンド
+
+| バックエンド | 中身 | ステータス |
+|---|---|---|
+| Container | コンテナに FUSE マウントし、実 Linux ユーザーランドで実行する | 実験的 |
+| Isolate shell | Dynamic Worker で just-bash を実行する | 実験的 |
+| Codemode | Dynamic Worker で ECMAScript モジュールを実行する | 安定 |
+
+バックエンド無しでファイルシステムだけを使う形もあります。本コーナーでは
+まずその最小形を実測し、次にバックエンドの選び方を整理します。
+
+## ページ一覧
+
+| # | ページ | 内容 |
+|---|---|---|
+| 1 | [最初のワークスペース](01-first-workspace.qmd) | fs のみで書き込み・読み出しをする最小実験（本番確認済み） |
+| 2 | [3つのバックエンドを選ぶ](02-backends.qmd) | Container / Isolate shell / Codemode の違いと選び方 |
+
+## 安全ルール
+
+- Container バックエンドは実験的コンポーネントです。本番投入の判断は公式のステータス表を確認してから行います
+- 公開する実験には認証を付けない場合があります。個人情報や秘密を書かないでください
+- Cloudflare OS 本体への適用はしません（このコーナーの実験は自前の Worker のみです）
+
+## 次に読む
+
+- 土台となる DO → [Gadget 37：Durable Objects 深掘り](../guides/37-durable-objects.qmd)
+- 厳密な状態の実例 → [実践例：DO Counter](../works/do-counter.qmd)
+- 設定の読み方 → [config.ts 特集](../config/index.qmd)
+
+## 出典
+
+- Cloudflare Computer リポジトリ: https://github.com/cloudflare/computer
+- パッケージ README（ステータス表）: https://github.com/cloudflare/computer/blob/main/packages/computer/README.md

@@ -1,0 +1,106 @@
+---
+title: "最初のワークスペース（fs のみで始める）"
+description: "バックエンド無しの最小構成で、Durable Object の仮想ファイルシステムへ書いて読む実験の記録"
+---
+
+::: {.callout-note title="検証状態"}
+最終確認日: 2026-12-31 / 対象: `@cloudflare/computer` 0.11.6、`cf` 1.4.0。
+`cf dev`（ローカル）と本番デプロイの両方で、ファイルの書き込みと読み出しを確認済みです。
+:::
+
+::: {.callout-tip title="公開中"}
+- ツール: <https://cf-seedling-computer-fs.watanabe3ti.workers.dev/>
+- コード: <https://github.com/watanabe3tipapa/cf-seedling/tree/main/experiments/computer-fs>
+:::
+
+## これは何か
+
+実行バックエンドを付けず、ファイルシステムだけを使う最小の Computer 実験です。
+Durable Object の SQLite を正として、`workspace.fs` で書き込みと読み出しを行います。
+
+## 実際の画面
+
+<iframe src="https://cf-seedling-computer-fs.watanabe3ti.workers.dev/" title="Computer FS のライブデモ" style="width:100%;height:520px;border:1px solid #ddd;border-radius:12px;background:#fff;" loading="lazy"></iframe>
+
+↑ 埋め込みが表示されない場合は [公開 URL](https://cf-seedling-computer-fs.watanabe3ti.workers.dev/) を直接開いてください。
+
+## 設定ファイル
+
+```ts
+import { defineConfig, exports } from "cf/config";
+import * as entrypoint from "./src/index.ts" with { type: "cf-worker" };
+
+export default defineConfig({
+  worker: {
+    name: "cf-seedling-computer-fs",
+    compatibilityDate: "2026-06-17",
+    compatibilityFlags: ["nodejs_compat"],
+    entrypoint,
+    exports: {
+      Agent: exports.durableObject({ storage: "sqlite" }),
+    },
+  },
+});
+```
+
+### 読むポイント
+
+- **`nodejs_compat` が必須です**: パッケージが Node 互換レイヤーを使います
+- **DO は `exports` で宣言します**: クラス名をキーに `exports.durableObject({ storage: "sqlite" })` を置きます
+- **バインディングは不要です**: 自分の Worker の export は `ctx.exports.Agent` から直接使えます（[DO Counter](../works/do-counter.qmd) と同じ形です）
+
+## Worker 側
+
+```ts
+import { getWorkspace, withWorkspace } from "@cloudflare/computer";
+import { DurableObject } from "cloudflare:workers";
+
+export class Agent extends withWorkspace(
+  class extends DurableObject<Env> {},
+  (self) => ({ storage: self.ctx.storage }),
+) {}
+
+export default {
+  async fetch(request: Request, env: Env, ctx: ExecutionContext): Promise<Response> {
+    const stub = ctx.exports.Agent.get(ctx.exports.Agent.idFromName("default-workspace"));
+    using ws = await getWorkspace(stub);
+    await ws.fs.writeFile("/notes.md", "- [ ] ship it\n");
+    const notes = await ws.fs.readFile("/notes.md", "utf8");
+    return new Response(notes);
+  },
+};
+```
+
+### 型でつまずいたこと（2件）
+
+1. **`env` バインディング経由だと型が合わない**: 名前指定のバインディングでは
+   生成型が `DurableObjectStub<undefined>` になり、`getWorkspace` へ渡せませんでした。
+   `ctx.exports.Agent` 経由に変えると、生成型とクラスがそろいます
+1. **`self.ctx` は protected**: コールバック内の `self.ctx.storage` は型チェックで弾かれます。
+   `unknown` 経由のキャストで `DurableObjectState` として扱います
+
+## API（実験の確認口）
+
+| メソッド | パス | 内容 |
+|---|---|---|
+| POST | `/api/files` | `{path, content}` を書き込みます |
+| GET | `/api/files?path=...` | ファイルを読み出します |
+| GET | `/api/files` | ルートの一覧を返します |
+| DELETE | `/api/files?path=...` | ファイルを消します |
+
+## 検証結果
+
+| 項目 | 結果 |
+|---|---|
+| `pnpm run check` | 成功（型の調整後） |
+| `cf build` | 成功（446.86 kB / gzip 100.80 kB） |
+| `cf dev`（ローカル） | 書き込み→読み出しを確認 |
+| `cf deploy` | 成功（Version ID `c8a47f45-73ed-415c-b8ec-8d3477edb4e3`） |
+| 本番 `POST /api/files` | `/notes.md` を保存 |
+| 本番 `GET /api/files?path=/notes.md` | 保存した内容をそのまま返す |
+
+## 次に読む
+
+- バックエンドの選び方 → [3つのバックエンドを選ぶ](02-backends.qmd)
+- 土台の理解 → [Gadget 37：Durable Objects 深掘り](../guides/37-durable-objects.qmd)
+- 公式の最小例 → [パッケージ README の Quick start](https://github.com/cloudflare/computer/blob/main/packages/computer/README.md)

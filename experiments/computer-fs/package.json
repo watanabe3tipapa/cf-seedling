@@ -1,0 +1,22 @@
+{
+  "name": "cf-seedling-computer-fs",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "description": "Cloudflare Computer のファイルシステム（execなし）を Durable Object で試す最小実験。",
+  "scripts": {
+    "dev": "cf dev",
+    "build": "cf build",
+    "deploy": "cf deploy",
+    "check": "cf workers types && tsc --noEmit"
+  },
+  "dependencies": {
+    "@cloudflare/computer": "^0.11.6"
+  },
+  "devDependencies": {
+    "@cloudflare/vite-plugin": "^2.0.1",
+    "cf": "^1.4.0",
+    "typescript": "^7.0.2",
+    "vite": "^8.4.2"
+  }
+}
