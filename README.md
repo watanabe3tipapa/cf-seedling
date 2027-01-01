@@ -29,6 +29,7 @@ Cloudflare OS を一通り動かすための入門チュートリアルを同居
 - **CLI 入門**: cf CLI 1.0 の導入から最初の Worker、デプロイ、CI・エージェント連携まで
 - **config.ts 特集**: `cloudflare.config.ts` の基本形、バインディング、モード分離、移行、レシピ
 - **Cloudflare 図鑑**: 全体像、リクエスト、Cloudflare OS、cf CLI、ライフサイクル、データを図で眺める
+- **Computer コーナー**: Durable Object 内の仮想ファイルシステムと実行バックエンドの実測
 - **冒険コーナー**: cf CLI で機能を実際に掘る探索記録（流量分割・AIモデル探し）
 - **実践例**: Cloudflare に実際に置いて動かした小さなプロダクト（最小の cf Worker、KV Counter、D1 Memo、プレビュー実験、ベンチマーク、DO Counter、R2 Files、Queue Jobs、Cron Ping、Assets Only、AI Chat、Workflow Hello、Carousel Navi）
 - **Gadget 63 本**: セットアップ、運用、障害対応、Cloudflare プラットフォーム、cf CLI 1.0、裏技
@@ -142,6 +143,7 @@ cf-seedling/
 │   ├── diagrams/                # archify が生成したインタラクティブ HTML
 │   └── specs/                   # 図の仕様 JSON
 ├── adventure/                   # 冒険コーナー（cf CLI の探索記録）
+├── computer/                    # Cloudflare Computer のコーナー
 ├── works/                       # 実践例（実際に Cloudflare へデプロイ）
 │   ├── index.qmd
 │   ├── hello-worker.qmd
