@@ -1,0 +1,57 @@
+---
+title: "Cloudflare Pay（Wallets と x402）"
+description: "cloudflare.pay のハンドル予約と Cloudflare Wallets、実働中の決済プロトコル x402 を掘るコーナー"
+---
+
+::: {.callout-note title="検証状態"}
+最終確認日: 2026-12-31 / 対象: cloudflare.pay、Cloudflare Wallets ドキュメント、x402（`x402-hono` 1.2.0）。
+ハンドル予約の受付は公式ドキュメントで確認し、x402 の課金ゲートはテストネットで実測しています。
+Wallets 本体の資金機能は未提供のため、提供状況は公式ドキュメントで都度確認してください。
+:::
+
+## このコーナーについて
+
+**cloudflare.pay** は、Cloudflare Wallets のハンドル（`HANDLE.cloudflare.pay`）を予約するサイトです。
+エージェント向けの支払い（Agentic Payments）という領域を掘るコーナーを設けます。
+
+このサイトの作者のハンドルは [`watanabe3tipapa`](https://watanabe3tipapa.cloudflare.pay) です。
+
+現在（2026-12-31 時点）の全体像は次のとおりです。
+
+| 項目 | 状態 |
+|---|---|
+| ハンドル予約（1アカウント1つ） | 提供中 |
+| 資金の入金・送金・保管（Wallets 本体） | 未提供（発表済み・順次提供予定） |
+| エージェント向け Virtual Wallet | 未提供（上限付きで委譲する設計が発表済み） |
+| x402 / MPP プロトコル（Agents SDK） | 利用可能（自分の鍵とウォレットで接続） |
+| Monetization Gateway（売り手側） | ウェイトリスト／クローズドベータ |
+
+## 2つのウォレット（発表済みの設計）
+
+- **Account Wallet**: 目的の所有者が資金を入れ、エージェントへ支出を委譲する
+- **Virtual Wallet**: エージェントが API キーで操作し、上限（口座側が設定）の範囲で払う
+
+ハンドルは「誰のものか」を名乗る識別子です。予約しただけでは送受金はできません。
+
+## ページ一覧
+
+| # | ページ | 内容 |
+|---|---|---|
+| 1 | [最初の402](01-first-402.qmd) | x402 の課金ゲートを立てて、402チャレンジを実測する |
+| 2 | [Wallets の現在地](02-wallets-landscape.qmd) | ハンドル・x402・MPP・Gateway の現在地と関わりを整理する |
+
+## 安全ルール
+
+- 実験はテストネット（`base-sepolia`）のみ。本番のお金は動かしません
+- 秘密鍵を扱う実験は一時鍵のみとし、リポジトリへ鍵をコミットしません
+- 支払い先アドレスは実験用ダミーを使い、ページにもその旨を明記します
+
+## 次に読む
+
+- 決済の土台 → [Gadget 61：Queues で非同期に処理する](../guides/61-queues.qmd)（非同期の型として）
+- エージェントの道具 → [実践例：AI Chat](../works/ai-chat.qmd)
+
+## 出典
+
+- Cloudflare Wallets ドキュメント: https://developers.cloudflare.com/wallets/
+- Agentic Payments（Agents SDK）: https://developers.cloudflare.com/agents/tools/payments/
