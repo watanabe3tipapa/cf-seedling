@@ -43,6 +43,7 @@ Cloudflare OS 側に `cf migrate` を適用しないでください。詳細は
 | cf CLI 1.0 を一通り試す | [CLI 入門](cli/index.qmd) |
 | 気になる機能を実際に掘る | [冒険コーナー](adventure/index.qmd) |
 | エージェントにコンピュータを渡す仕組みを知る | [Computer コーナー](computer/index.qmd) |
+| エージェントの支払い（x402）を知る | [Pay コーナー](pay/index.qmd) |
 | 設定ファイルを深く知る | [config.ts 特集](config/index.qmd) |
 | cf CLI 1.0 の全体像を知る | [Gadget 56：cf CLI 1.0 概要](guides/56-cf-cli-1.0.qmd) |
 | 壊しても戻せるようにする | [Gadget 08：バックアップと復元](guides/08-backup-restore.qmd) |
@@ -151,6 +152,15 @@ Durable Object 内の仮想ファイルシステムと実行バックエンド�
 |---|---|
 | [最初のワークスペース](computer/01-first-workspace.qmd) | fs のみで書き込み・読み出しをする最小実験 |
 | [3つのバックエンドを選ぶ](computer/02-backends.qmd) | Container / Isolate shell / Codemode の違いと選び方 |
+
+## Pay コーナー（2 本）
+
+cloudflare.pay のハンドル予約と、実働中の決済プロトコル x402 を掘るコーナーです。
+
+| ページ | 内容 |
+|---|---|
+| [最初の402](pay/01-first-402.qmd) | x402 の課金ゲートを立てて、402チャレンジを実測する |
+| [Wallets の現在地](pay/02-wallets-landscape.qmd) | ハンドル・x402・MPP・Gateway の現在地を整理する |
 
 ## Gadget 一覧（63 本）
 

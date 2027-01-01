@@ -26,6 +26,7 @@ TARGET_DIRS = [
     ROOT / "works",
     ROOT / "adventure",
     ROOT / "computer",
+    ROOT / "pay",
 ]
 SINGLE_FILES = [ROOT / "index.qmd"]
 

@@ -4,6 +4,7 @@ project:
     - index.qmd
     - adventure/*.qmd
     - computer/*.qmd
+    - pay/*.qmd
     - tutorials/*.qmd
     - cli/*.qmd
     - config/*.qmd
@@ -48,6 +49,8 @@ website:
         file: adventure/index.qmd
       - text: "Computer"
         file: computer/index.qmd
+      - text: "Pay"
+        file: pay/index.qmd
       - text: "cf CLI 1.0 リファレンス"
         file: guides/56-cf-cli-1.0.qmd
     right:
@@ -122,6 +125,11 @@ website:
           - computer/index.qmd
           - computer/01-first-workspace.qmd
           - computer/02-backends.qmd
+      - section: "Pay"
+        contents:
+          - pay/index.qmd
+          - pay/01-first-402.qmd
+          - pay/02-wallets-landscape.qmd
       - section: "基本セットアップ"
         contents:
           - guides/01-quickstart.qmd

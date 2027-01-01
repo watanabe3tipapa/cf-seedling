@@ -1,0 +1,71 @@
+---
+title: "Wallets の現在地（できること・できないこと）"
+description: "ハンドル予約・x402・MPP・Monetization Gateway の現在地を整理し、Wallets 本体との関わりを分けて見る"
+---
+
+::: {.callout-note title="検証状態"}
+最終確認日: 2026-12-31 / 対象: cloudflare.pay、Cloudflare Wallets ドキュメント、Agents SDK の Agentic Payments。
+状態の判断は公式ドキュメントと本コーナーの実測に基づきます。提供状況は変わりやすいため、実行前に公式で再確認してください。
+:::
+
+## 現在地の一覧（2026-12-31 時点）
+
+| 項目 | 状態 | 根拠 |
+|---|---|---|
+| ハンドル予約（`HANDLE.cloudflare.pay`） | 提供中（1アカウント1つ・無料） | cloudflare.pay |
+| 資金の入金・送金・保管（Wallets 本体） | 未提供（発表済み） | 公式 Wallets ドキュメント |
+| Virtual Wallet の発行と上限管理 | 未提供（発表済み） | 同上 |
+| x402（Agents SDK / ミドルウェア） | 利用可能 | [最初の402](01-first-402.qmd) で実測 |
+| MPP（Machine Payments Protocol） | 利用可能（SDKあり） | Agents SDK ドキュメント |
+| Monetization Gateway（売り手側） | ウェイトリスト／クローズドベータ | 公式案内 |
+
+混同しやすい点として、**ハンドル予約は「名前の確保」であり、資金機能ではありません**。
+予約しただけでは送受金できず、正式提供時の利用資格も保証されません。
+
+## 2つのプロトコル（x402 と MPP）
+
+| 観点 | x402 | MPP |
+|---|---|---|
+| 起源 | Coinbase が作成し、Cloudflare と共同で標準化を進めます | オープンな決済プロトコル |
+| ヘッダー | `PAYMENT-REQUIRED` / `PAYMENT-SIGNATURE` / `PAYMENT-RESPONSE` | `WWW-Authenticate: Payment` / `Authorization: Payment` |
+| 支払い手段 | 主に安定コイン（USDC 等） | カード（Stripe 経由）も安定コインも可 |
+| 方式 | `exact`（固定額）／`upto`（上限認可・消費分決済） | 一回・従量・定期を含む |
+| 相互性 | — | MPP クライアントは既存の x402 サービスも消費します |
+
+どちらも入口は HTTP 402 で、流れは「要求 → チャレンジ → 支払い認可 → 資源と領収証」です。
+
+## Wallets が来たときの接続点（発表ベース）
+
+- **Account Wallet**（人向け）: 資金を入れ、エージェントへ支出を委譲します
+- **Virtual Wallet**（エージェント向け）: API キーで操作し、上限・許可先などの条件の中で払います
+- 条件外の支払いはウォレット側で拒否されます。エージェント自身では上限を上げられません
+
+つまり Wallets は、現在は自分で持つ鍵と上限管理を、
+「アカウントが預かる条件付きの委譲」へ置き換える製品として位置づけられます。
+プロトコル（402 の往復）自体は変わらず、資金の置き場所と権限の形が変わります。
+
+## 身元（ハンドル）の意味
+
+ハンドルは診断名ではなく、表示名に近いものです。
+取引先はハンドルを見て「どの Cloudflare アカウントのエージェントか」を知れますが、
+それ自体が信用の保証ではありません。
+基盤には Web Bot Auth（鍵ペア署名で呼び出し元を示す仕組み）があり、
+ハンドルはその上に載る読みやすい名札として働きます。
+
+## 今つかえる形（まとめ）
+
+1. **売る側**: Worker に x402 ミドルウェアを置き、テストネットでチャレンジを返す（[最初の402](01-first-402.qmd)）
+1. **買う側**: Agents SDK のクライアント（`withX402Client`）で、確認コールバック付きの支払いを挟みます
+1. **名前**: 必要になったら cloudflare.pay でハンドルを1つ予約します（資金機能とは切り離して考えます）
+
+## 確認
+
+- [ ] ハンドル予約と資金機能を別々に説明できる
+- [ ] x402 と MPP のヘッダーと手段の違いを言える
+- [ ] 実験はテストネットに閉じ、本番課金に踏み出していないか確認した
+
+## 出典
+
+- Cloudflare Wallets: https://developers.cloudflare.com/wallets/
+- Agentic Payments: https://developers.cloudflare.com/agents/tools/payments/
+- x402: https://developers.cloudflare.com/agents/tools/payments/x402/
