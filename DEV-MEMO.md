@@ -799,3 +799,6 @@ v0.1.0 は公開プレビューとして公開済み。以下は v0.2.0 以降�
   - `images/readme/hero-pc.svg` / `hero-mobile.svg` の2種を用意し、`<picture>` で画面幅を切り替える。ライト／ダークは SVG 内部の `prefers-color-scheme` CSS で適応させ、ファイル数を抑えた
   - アニメーションは控えめに留めた（星の明滅・小さな上下動のみ）。`prefers-reduced-motion` 時は止まる
   - 本文のテキスト情報とリンクは Markdown のまま残し、画像化は見出しバナーに限る（検索性・コピー性を維持）
+- 2027-01-02: OGPテストを継承した（mercury-editor / cloudflare.pay のOGP整合テストの作法）。
+  - OGP画像を `images/og-image.jpg`（1200×630 JPEG・72KB）へ差し替え、幅・高さ・種別を明示した
+  - `scripts/check-ogp.py` を追加し、デプロイ前の検査に組み込んだ（必須メタ・画像の存在・寸法一致・1MB上限）
