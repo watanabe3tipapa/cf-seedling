@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 240" role="img" aria-label="cf-seedling — Cloudflare の使い方と付き合い方。直線の妖精センリと波うさぎの妖精ノンリ">
+  <style>
+    .bg { fill: #fdf6ec; }
+    .title { fill: #1c2447; font-family: sans-serif; font-weight: 700; }
+    .sub { fill: #6b5b4a; font-family: sans-serif; }
+    .deco { fill: #e8b04b; opacity: 0.55; }
+    .star { transform-box: fill-box; transform-origin: center; animation: pulse 3s ease-in-out infinite; }
+    .bob { animation: bob 2.4s ease-in-out infinite alternate; }
+    @keyframes pulse { 0%,100% { transform: scale(1); } 50% { transform: scale(1.15); } }
+    @keyframes bob { from { transform: translateY(0); } to { transform: translateY(-5px); } }
+    @media (prefers-color-scheme: dark) {
+      .bg { fill: #141a2e; }
+      .title { fill: #f5f7ff; }
+      .sub { fill: #c9d4f2; }
+      .deco { fill: #f2c14e; opacity: 0.7; }
+    }
+    @media (prefers-reduced-motion: reduce) { * { animation: none !important; } }
+  </style>
+  <rect class="bg" x="0" y="0" width="880" height="240" rx="24"/>
+  <circle class="deco" cx="52" cy="40" r="5"/>
+  <circle class="deco" cx="820" cy="52" r="6"/>
+  <circle class="deco" cx="470" cy="205" r="4"/>
+  <text class="title" x="44" y="108" font-size="62">cf-seedling</text>
+  <text class="sub" x="46" y="152" font-size="27">Cloudflare の使い方と付き合い方</text>
+  <text class="sub" x="46" y="188" font-size="18">実践ガイドと実験環境で育てる個人の知識ベース</text>
+
+  <!-- センリ（ミニ） -->
+  <g transform="translate(610,28) scale(0.62)">
+    <path d="M62 58 L178 58 L182 196 Q182 208 170 208 L70 208 Q58 208 58 196 Z" fill="#5b8fd6" stroke="#4a3428" stroke-width="5" stroke-linejoin="round"/>
+    <path d="M92 148 L148 148 L172 246 Q174 258 162 258 L78 258 Q66 258 68 246 Z" fill="#8fc1f0" stroke="#4a3428" stroke-width="5" stroke-linejoin="round"/>
+    <circle cx="120" cy="106" r="44" fill="#ffe9d6" stroke="#4a3428" stroke-width="5"/>
+    <path d="M76 102 Q76 58 120 58 Q164 58 164 102 L164 92 L76 92 Z" fill="#5b8fd6" stroke="#4a3428" stroke-width="5" stroke-linejoin="round"/>
+    <g transform="rotate(-8 92 74)">
+      <rect x="72" y="66" width="42" height="13" rx="3" fill="#ffd94d" stroke="#4a3428" stroke-width="3"/>
+      <path d="M82 66 L82 73 M92 66 L92 75 M102 66 L102 73" stroke="#4a3428" stroke-width="2.5"/>
+    </g>
+    <circle cx="103" cy="114" r="4.5" fill="#4a3428"/>
+    <circle cx="137" cy="114" r="4.5" fill="#4a3428"/>
+    <path d="M112 130 Q120 138 128 130" fill="none" stroke="#4a3428" stroke-width="3.5" stroke-linecap="round"/>
+    <ellipse cx="92" cy="126" rx="8" ry="5" fill="#ffb3ba" opacity="0.85"/>
+    <ellipse cx="148" cy="126" rx="8" ry="5" fill="#ffb3ba" opacity="0.85"/>
+    <line x1="186" y1="172" x2="202" y2="116" stroke="#8a5a33" stroke-width="7" stroke-linecap="round"/>
+    <path class="star" d="M202 84 L209 104 L230 104 L213 117 L219 138 L202 125 L185 138 L191 117 L174 104 L195 104 Z" fill="#ffd94d" stroke="#4a3428" stroke-width="4" stroke-linejoin="round"/>
+    <path d="M104 258 L104 276 M136 258 L136 276" stroke="#4a3428" stroke-width="9" stroke-linecap="round"/>
+    <ellipse cx="100" cy="282" rx="14" ry="7" fill="#35507a" stroke="#4a3428" stroke-width="3"/>
+    <ellipse cx="140" cy="282" rx="14" ry="7" fill="#35507a" stroke="#4a3428" stroke-width="3"/>
+  </g>
+
+  <!-- ノンリ（ミニ） -->
+  <g class="bob">
+    <g transform="translate(742,36) scale(0.58)">
+      <path d="M120 46 L110 34 L132 30 L116 16 L138 14" fill="none" stroke="#4a3428" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+      <circle cx="142" cy="15" r="9" fill="#ff8fb2" stroke="#4a3428" stroke-width="4"/>
+      <path d="M92 150 L148 150 L166 224 Q158 238 146 230 Q136 246 122 234 Q108 248 98 232 Q84 242 76 228 L74 222 Z" fill="#f6b26b" stroke="#4a3428" stroke-width="5" stroke-linejoin="round"/>
+      <circle cx="120" cy="108" r="44" fill="#ffe9d6" stroke="#4a3428" stroke-width="5"/>
+      <g fill="#c39bd8" stroke="#4a3428" stroke-width="5">
+        <circle cx="82" cy="82" r="21"/>
+        <circle cx="104" cy="66" r="22"/>
+        <circle cx="130" cy="64" r="22"/>
+        <circle cx="154" cy="80" r="20"/>
+        <circle cx="162" cy="104" r="16"/>
+        <circle cx="78" cy="106" r="16"/>
+      </g>
+      <path d="M84 104 Q120 82 156 104 L156 92 Q120 70 84 92 Z" fill="#ffe9d6"/>
+      <path d="M96 116 Q103 110 110 116" fill="none" stroke="#4a3428" stroke-width="4" stroke-linecap="round"/>
+      <circle cx="136" cy="115" r="5" fill="#4a3428"/>
+      <ellipse cx="120" cy="132" rx="6" ry="5" fill="#4a3428"/>
+      <ellipse cx="92" cy="128" rx="8" ry="5" fill="#ffb3ba" opacity="0.85"/>
+      <ellipse cx="148" cy="128" rx="8" ry="5" fill="#ffb3ba" opacity="0.85"/>
+      <path d="M188 124 Q198 108 190 94 Q182 80 194 66" fill="none" stroke="#8a5a33" stroke-width="7" stroke-linecap="round"/>
+      <path d="M194 38 L200 56 L219 56 L204 67 L210 86 L194 75 L178 86 L184 67 L169 56 L188 56 Z" fill="#ff8fb2" stroke="#4a3428" stroke-width="4" stroke-linejoin="round"/>
+      <path d="M104 242 L98 254 L110 262 L102 272" fill="none" stroke="#4a3428" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M136 242 L142 254 L130 262 L138 272" fill="none" stroke="#4a3428" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+      <ellipse cx="96" cy="280" rx="15" ry="7" fill="#b0512f" stroke="#4a3428" stroke-width="4"/>
+      <ellipse cx="144" cy="280" rx="15" ry="7" fill="#b0512f" stroke="#4a3428" stroke-width="4"/>
+    </g>
+  </g>
+</svg>
