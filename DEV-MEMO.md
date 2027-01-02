@@ -802,3 +802,4 @@ v0.1.0 は公開プレビューとして公開済み。以下は v0.2.0 以降�
 - 2027-01-02: OGPテストを継承した（mercury-editor / cloudflare.pay のOGP整合テストの作法）。
   - OGP画像を `images/og-image.jpg`（1200×630 JPEG・72KB）へ差し替え、幅・高さ・種別を明示した
   - `scripts/check-ogp.py` を追加し、デプロイ前の検査に組み込んだ（必須メタ・画像の存在・寸法一致・1MB上限）
+- 2027-01-02: Mercury専用CIのclone失敗を修正した。原因は mercury-editor が非公開リポジトリ（CIから読めない）こと。ワークフローのcloneに `MERCURY_TOKEN` シークレットを使う形へ変更（設定はユーザーのダッシュボード操作待ち）
