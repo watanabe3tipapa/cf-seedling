@@ -32,7 +32,8 @@ cf deploy vendor/mercury-editor/packages/editor/dist
 ```
 
 CI では専用ワークフロー（`.github/workflows/mercury-experiment.yml`）が
-同じ手順で clone・ビルド・dry-run を行います。
+同じ手順で clone・ビルド・dry-run を行います。mercury-editor は非公開リポジトリのため、
+CI の clone には `MERCURY_TOKEN` シークレット（対象リポジトリ読み取り専用のきめ細かいトークン）を使います。
 
 ## 注意
 
