@@ -111,7 +111,7 @@ Wrangler からの移行までを、専用コーナーで掘り下げます。
 | 7 | [プレビューとバージョンのライフサイクル](zukan/07-deploy-lifecycle.qmd) | ライフサイクル |
 | 8 | [保存先の使い分け](zukan/08-storage-selection.qmd) | データフロー |
 
-## 実践例（13 本）
+## 実践例（14 本）
 
 Cloudflare に実際に置いて動かした小さなプロダクトです。
 ガイドで扱った Workers、静的アセット、キャッシュ、外部 API 連携を、
@@ -131,6 +131,7 @@ Cloudflare に実際に置いて動かした小さなプロダクトです。
 | [Assets Only](works/assets-only.qmd) | コードなしで静的アセットだけを公開する最小構成 | [Workers](https://cf-seedling-assets-only.watanabe3ti.workers.dev/) |
 | [AI Chat](works/ai-chat.qmd) | Workers AI と KV 履歴の小さなチャット | [Workers](https://cf-seedling-ai-chat.watanabe3ti.workers.dev/) |
 | [Workflow Hello](works/workflow-hello.qmd) | Workflows のライフサイクル（queued→complete） | [Workers](https://cf-seedling-workflow-hello.watanabe3ti.workers.dev/) |
+| [Mercury Editor](works/mercury-editor.qmd) | Vite SPA を Workers Assets へ公開（vinext 診断つき） | [Workers](https://cf-seedling-mercury-editor.watanabe3ti.workers.dev/) |
 | [Carousel Navi](works/carousel-navi.qmd) | 国立国会図書館「リサーチ・ナビ」を carousel でめぐるビューア。Wrangler から cf 1.0 への移行記録も兼ねる | [Workers](https://cf-seedling-carousel-navi.watanabe3ti.workers.dev/) |
 
 ## 冒険コーナー（4 本）
@@ -162,7 +163,7 @@ cloudflare.pay のハンドル予約と、実働中の決済プロトコル x402
 | [最初の402](pay/01-first-402.qmd) | x402 の課金ゲートを立てて、402チャレンジを実測する |
 | [Wallets の現在地](pay/02-wallets-landscape.qmd) | ハンドル・x402・MPP・Gateway の現在地を整理する |
 
-## Gadget 一覧（63 本）
+## Gadget 一覧（64 本）
 
 「Gadget」は、ここでは 1 トピック 1 ページの実践ガイドを指します。
 すべてのページを同じテンプレート（目的 / 前提条件 / 手順 / よくある失敗 / 確認 / 次に読む）で揃えています。
@@ -263,6 +264,7 @@ cloudflare.pay のハンドル予約と、実働中の決済プロトコル x402
 | 58 | [58-cf-migrate-wrangler](guides/58-cf-migrate-wrangler.qmd) | 既存 Wrangler プロジェクトの移行 |
 | 59 | [59-cf-build-deploy-ci](guides/59-cf-build-deploy-ci.qmd) | ビルド・デプロイと CI |
 | 60 | [60-cf-for-agents](guides/60-cf-for-agents.qmd) | コーディングエージェントと cf |
+| 66 | [66-vinext](guides/66-vinext.qmd) | vinext とラチェット（Next アプリを Vite へ） |
 
 ### 裏技シリーズ（ギーク向け）
 

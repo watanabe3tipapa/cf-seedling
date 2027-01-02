@@ -33,7 +33,7 @@ Cloudflare OS を一通り動かすための入門チュートリアルを同居
 - **Computer コーナー**: Durable Object 内の仮想ファイルシステムと実行バックエンドの実測
 - **冒険コーナー**: cf CLI で機能を実際に掘る探索記録（流量分割・AIモデル探し）
 - **実践例**: Cloudflare に実際に置いて動かした小さなプロダクト（最小の cf Worker、KV Counter、D1 Memo、プレビュー実験、ベンチマーク、DO Counter、R2 Files、Queue Jobs、Cron Ping、Assets Only、AI Chat、Workflow Hello、Carousel Navi）
-- **Gadget 63 本**: セットアップ、運用、障害対応、Cloudflare プラットフォーム、cf CLI 1.0、裏技
+- **Gadget 64 本**: セットアップ、運用、障害対応、Cloudflare プラットフォーム、cf CLI 1.0、裏技
 - **experiments/**: cf 1.1 の最小 Worker から公開中の実践例プロジェクトまで
 - **scripts/**: リンク・frontmatter・画像 alt などのコンテンツ検査
 
@@ -161,7 +161,7 @@ cf-seedling/
 │   ├── ai-chat.qmd
 │   ├── workflow-hello.qmd
 │   └── carousel-navi.qmd
-├── guides/                      # Gadget 本体（62 本、01〜64・欠番2）
+├── guides/                      # Gadget 本体（64 本、01〜66・欠番2）
 ├── experiments/                 # 実験・公開プロジェクト
 │   ├── hello-worker/            # cf 1.1 の最小 Worker
 │   ├── kv-counter/              # bindings.kv() のカウンタ
