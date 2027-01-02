@@ -5,8 +5,7 @@ description: "Container（FUSE）・Isolate shell・Codemode の違いと、exec
 
 ::: {.callout-note title="検証状態"}
 最終確認日: 2026-12-31 / 対象: `@cloudflare/computer` 0.11.6 のパッケージ README とリポジトリ構成。
-バックエンドの実測は [最初のワークスペース](01-first-workspace.qmd)（fs のみ）までで、
-Container / Isolate shell / Codemode の実行はこのページでは未実施です。ステータスは公式READMEを基準にしています。
+Codemode はローカル（`cf dev`）で実行を確認し（`experiments/computer-codemode`）、本番デプロイは有料プラン要件（10195）で止まることを確認しています。Container / Isolate shell の実行は未実施です。ステータスは公式READMEを基準にしています。
 :::
 
 ## 考え方（正は1つ、入口は1つ）
@@ -82,6 +81,13 @@ import しないグループはバンドルから落ちます。
 | `tutorial` | レシピカードを書いて pandoc で PDF 化する一連の流れ |
 | `assets` | Workers AI で画像を作り、ワークスペースへ置いてリンクを返す |
 | `egress` | バックエンドごとの外向き通信ポリシー（none / all / custom） |
+
+## 実測メモ（Codemode、2026-12-31）
+
+- ローカルでは `runtime.exec()` が動き、結果は `{status, exitCode, value}` の形で返ります
+- 実行コードは default export 関数を持つモジュールとして書きます（トップレベルの `return` は使えません）
+- ファイル配置はルート `/workspace` の内側でそろえます（fs への書き込みとコード内の読み出しパスを一致させます）
+- 本番デプロイは `10195`（Dynamic Workers には有料プランが必要）で止まります。プラン変更後は同じ設定でデプロイします
 
 ## よくある失敗
 

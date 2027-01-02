@@ -17,6 +17,7 @@ Quarto のレンダリング対象には含めていません。
 | `workflow-hello/` | Workflows のライフサイクル（`exports.workflow`） |
 | `computer-fs/` | Cloudflare Computer の fs のみ実験（exec なし） |
 | `x402-gate/` | x402 課金ゲート（402チャレンジの実測） |
+| `computer-codemode/` | Codemode バックエンドの実験（ローカル検証済み・本番は有料プラン要） |
 | `carousel-navi/` | cf 1.0 + Vite で公開中の実践例。Wrangler からの移行記録も兼ねる |
 
 ## 動作確認済み環境と CI
