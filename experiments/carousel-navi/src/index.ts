@@ -3,6 +3,7 @@ import { XMLParser } from "fast-xml-parser";
 interface Env {
   ASSETS: Fetcher;
   FAVORITES: KVNamespace;
+  SUMMARIES: KVNamespace;
   AI: Ai;
   CRD_API_ORIGIN: string;
   NDL_LIB_ID: string;
@@ -225,6 +226,12 @@ async function handleFavorites(request: Request, env: Env): Promise<Response> {
   return json({ ok: false, error: "未対応のメソッドです。" }, 405);
 }
 
+async function summaryCacheKey(text: string): Promise<string> {
+  const digest = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(text));
+  const hex = [...new Uint8Array(digest)].map((b) => b.toString(16).padStart(2, "0")).join("");
+  return `summary:${hex}`;
+}
+
 async function handleSummarize(request: Request, env: Env): Promise<Response> {
   if (request.method === "OPTIONS") {
     return new Response(null, { status: 204, headers: corsHeaders() });
@@ -244,6 +251,12 @@ async function handleSummarize(request: Request, env: Env): Promise<Response> {
     return json({ ok: false, error: "要約するテキストを送ってください。" }, 400);
   }
 
+  const cacheKey = await summaryCacheKey(text);
+  const cached = await env.SUMMARIES.get(cacheKey);
+  if (cached) {
+    return json({ ok: true, summary: cached, model: AI_MODEL, cached: true });
+  }
+
   try {
     const result = (await env.AI.run(AI_MODEL, {
       messages: [
@@ -256,7 +269,8 @@ async function handleSummarize(request: Request, env: Env): Promise<Response> {
     })) as { response?: unknown };
     const summary = typeof result.response === "string" ? result.response.trim() : "";
     if (!summary) throw new Error("empty ai response");
-    return json({ ok: true, summary, model: AI_MODEL });
+    await env.SUMMARIES.put(cacheKey, summary, { expirationTtl: 7 * 24 * 60 * 60 });
+    return json({ ok: true, summary, model: AI_MODEL, cached: false });
   } catch (error) {
     console.error("ai summarize failed", error);
     return json({ ok: true, summary: null, note: "AI要約は現在利用できません。" });

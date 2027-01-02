@@ -284,7 +284,8 @@ pnpm run deploy         # cf deploy
 | `/api/search?q=地図&type=manual` | 411 件中 2 件を取得 |
 | `/api/search?q=文庫&type=collection` | 127 件中 2 件を取得 |
 | 同じ検索の 2 回目 | `cached: true` |
-| デプロイ | 成功（最新 Version ID `bb63a08b-6be2-47a4-86de-affd52aa69eb`、cf 1.4.0） |
+| デプロイ | 成功（最新 Version ID `de70db8b-fd40-4a9c-9a41-f0029272478c`、cf 1.4.0・要約キャッシュ追加） |
+| 要約キャッシュ（KV・SHA-256キー） | 2回目から `cached: true` を確認（TTL 7日） |
 | お気に入り KV 同期 `PUT/GET/DELETE /api/favorites` | 本番で往復を確認（namespace は自動プロビジョン） |
 | Workers AI 要約 `POST /api/summarize` | 本番で要約を取得（旧モデル廃止のため `@cf/mistral/mistral-7b-instruct-v0.1` へ差し替え）。モデルが使えない場合は要約なしで返すフォールバック |
 | 検索履歴チップ | 画面で「最近:」チップの表示を確認 |
