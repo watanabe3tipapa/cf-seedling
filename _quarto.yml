@@ -112,6 +112,7 @@ website:
           - works/assets-only.qmd
           - works/ai-chat.qmd
           - works/workflow-hello.qmd
+          - works/mercury-editor.qmd
           - works/carousel-navi.qmd
       - section: "冒険"
         contents:
@@ -200,6 +201,7 @@ website:
           - guides/58-cf-migrate-wrangler.qmd
           - guides/59-cf-build-deploy-ci.qmd
           - guides/60-cf-for-agents.qmd
+          - guides/66-vinext.qmd
       - section: "裏技シリーズ"
         contents:
           - guides/45-pro-tips-catalog.qmd

@@ -1,0 +1,125 @@
+---
+title: "Gadget 66：vinext とラチェット"
+description: "Next.js の API を Vite で再実装する vinext が、移行によって前方へ固定する仕組み（ラチェット）を整理する"
+---
+
+::: {.callout-note title="検証状態"}
+最終確認日: 2026-12-31 / 対象: vinext（公式 README とドキュメント）。
+`vinext check` を既存の Vite SPA（Mercury Editor）に対して実測した結果も含みます。
+vinext 自体での新規アプリのデプロイ実測は未実施です。
+:::
+
+**vinext** は、Next.js の API 表面を Vite 上に再実装するプラグインです。
+App Router／Pages Router、React Server Components、Server Actions、middleware、
+route handlers、ISR、静的エクスポートなどを扱い、Cloudflare Workers へのデプロイを主軸にしています。
+
+このページでは、その中でも語られにくい性質——**vinext がラチェットとして働くこと**——を中心に整理します。
+
+## 目的
+
+- vinext が何を置き換えるのかを説明できる
+- 「ラチェット」として前方へ固定する点と、その代償を判断します
+- 既存アプリで `vinext check` を先に当てる運用にできる
+
+## 前提条件
+
+- Next.js アプリの経験（App Router / Pages Router のどちらか）
+- Vite と Cloudflare Workers の基礎（[36](36-workers-basics.qmd)）
+- 実測の土台: [実践例：Mercury Editor を Cloudflare へ公開する](../works/mercury-editor.qmd)
+
+## vinext の入口（公式の流れ）
+
+```bash
+# 新規作成
+pnpm create vinext-app@latest my-app
+
+# 既存 Next アプリの移行（プロジェクト内で）
+npx vinext init
+
+# 公開（Cloudflare Workers）
+npx @vinext/cloudflare deploy
+```
+
+手動の場合は `vinext` パッケージと `@vitejs/plugin-react`（App Router では
+`react-server-dom-webpack` と `@vitejs/plugin-rsc`）を入れ、Vite 設定に `vinext()` を足します。
+既存の `app/`・`pages/`・`next.config.js`・`public/` はそのまま使います。
+
+## ラチェットとは（このページの比喩）
+
+ラチェットは、一方向にだけ回り、戻り止めで逆転を防ぐ歯車の機構です。
+vinext の導入がラチェットとして働くのは、次の3点が前方へ固定するためです。
+
+### 1. 移行の自動化が土台を書き換えます
+
+`vinext init` は依存関係、scripts、Vite 設定、デプロイ先の構成を自動で整えます。
+この書き換えが入ると、開発とビルドの前提は `next dev` / `next build` から
+Vite（`vite dev` / `vite build`）へ切り替わります。
+
+戻すには、置き換えた土台を元へ戻す再移行が必要です。
+「ちょっと試して戻す」という往復が前提ではなくなります。
+
+### 2. 実行基盤が固定されます
+
+公開経路の標準は `@vinext/cloudflare deploy` になり、
+Vite プラグインの生態系と Cloudflare の提供機能（バインディング、キャッシュアダプタ、画像最適化）に寄ります。
+
+Next 公式ランタイムにだけある前提（プラットフォーム固有APIの細部など）は、
+vinext の実装範囲に縛られます。追従先は Next 公式から vinext 側へ移ります。
+
+### 3. ゲートの順序が固定されます
+
+公式の推奨フローは `vinext check`（診断）→ `vinext init`（移行）→ デプロイ、の順序です。
+診断で互換性の問題があれば、その先へ進めない作りが「歯止め」として働きます。
+
+Mercury Editor への実測でも、診断結果（`app/`・`pages/` なし、50% compatible）が
+そのまま「進めない」判断材料になりました。
+
+## ラチェットの効用と代償
+
+| 効用 | 代償 |
+|---|---|
+| Vite のビルド速度と Cloudflare 統合を標準で受け取れます | 互換ギャップへの暴露（下記）を引き受けます |
+| 移行作業を自動化でき、手作業の書き換え漏れを減らせます | Next の新機能は vinext の追従待ちになります |
+| 診断ゲートで壊れた移行を早い段階で止められます | 戻すコスト（再移行）が発生します |
+
+既知のギャップ（公式 README の Known gaps より。一部）:
+
+- Cache Components と Partial Prerendering は部分実装です
+- ビルド時の画像・フォント最適化は完全には再現されません（画像はリクエスト時最適化、フォントはCDN読み込み）
+- `sharp` 等のネイティブモジュールは開発環境（RSC）で失敗することがあります
+- `preferredRegion` は無視されます
+
+## 使い分けの目安
+
+| 状況 | 選ぶもの |
+|---|---|
+| 既存の Next アプリを Vite / Cloudflare へ寄せたい | vinext（`check` → `init` の順） |
+| 新規に Next 形式で始めたい | `create-vinext-app` を比較対象に入れる |
+| 既存の Vite SPA（Mercury Editor のような形） | vinext 対象外。通常の Vite ビルド＋Workers Assets |
+| Next 公式の全機能が必須 | Next.js のまま（ラチェットを回さない） |
+
+## よくある失敗
+
+| 症状 | 原因 | 対処 |
+|---|---|---|
+| 診断で止まる | 対象外のプロジェクトに当てた | まず `vinext check` の結果を読み、Next アプリか確認します |
+| 移行後だけ動かない機能が出る | 互換ギャップ（上記） | ギャップ一覧と issues を確認し、代替実装を検討します |
+| 戻せなくなった | 土台の書き換えを戻していない | 移行前にブランチとバックアップを用意します |
+| デプロイ経路が合わない | vinext 用デプロイコマンドでない形を試した | `@vinext/cloudflare deploy` の標準形に合わせます |
+
+## 確認
+
+- [ ] `vinext check` を既存アプリで実行し、結果を記録した
+- [ ] 移行で固定する土台（scripts・設定・公開経路）を説明します
+- [ ] 互換ギャップのうち自分のアプリに触れる項目を確認した
+
+## 出典
+
+- vinext リポジトリ: https://github.com/cloudflare/vinext
+- vinext ドキュメント: https://vinext.dev/docs
+
+## 次に読む
+
+- 実測の記録 → [実践例：Mercury Editor を Cloudflare へ公開する](../works/mercury-editor.qmd)
+- Vite でアプリを公開する土台 → [Gadget 63：Pages と Workers Assets の使い分け](63-pages-vs-assets.qmd)
+- 設定の読み方 → [config.ts 特集：基本形を読む](../config/02-anatomy.qmd)

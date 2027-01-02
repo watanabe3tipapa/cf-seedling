@@ -261,6 +261,8 @@ archify の Viewer UI は英語のため、図鑑の入口にその旨を明記�
 | 61 | `62-cron-scheduled.qmd` | Cron で定期実行する |
 | 62 | `63-pages-vs-assets.qmd` | Pages と Workers Assets の使い分け |
 | 63 | `64-versions-and-rollback.qmd` | バージョンとロールバック |
+| 64 | `65-workflows-and-containers.qmd` | Workflows と Containers の概観 |
+| 65 | `66-vinext.qmd` | vinext とラチェット |
 
 ### 裏技シリーズ
 

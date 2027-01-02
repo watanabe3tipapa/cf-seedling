@@ -1,0 +1,16 @@
+{
+  "name": "cf-seedling-mercury-editor",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "description": "mercury-editor（Vite SPA）の dist を Cloudflare Workers Static Assets へ公開する実験。vinext 適用可否の判断も記録する。",
+  "scripts": {
+    "build": "node scripts/build-assets.mjs",
+    "deploy": "node scripts/build-assets.mjs && cf deploy vendor/mercury-editor/packages/editor/dist",
+    "check": "cf workers types && tsc --noEmit"
+  },
+  "devDependencies": {
+    "cf": "^1.4.0",
+    "typescript": "^7.0.2"
+  }
+}

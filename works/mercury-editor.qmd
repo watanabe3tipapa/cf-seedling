@@ -1,0 +1,129 @@
+---
+title: "実践例：Mercury Editor を Cloudflare へ公開する"
+description: "vinext の診断で「Next アプリではない」ことを確かめ、Vite SPA のまま Workers Static Assets へ公開した記録"
+---
+
+::: {.callout-note title="検証状態"}
+最終確認日: 2026-12-31 / 対象: mercury-editor 固定コミット `4a33abe`、`cf` 1.4.0。
+`npm run build`（editor 側）→ `cf deploy <dist>` を実機で実行し、公開 URL のトップ・`/editor`・PWA manifest・Service Worker の配信を確認済みです。
+mercury-editor リポジトリ側は無変更です。
+:::
+
+::: {.callout-tip title="公開中"}
+- ツール: <https://cf-seedling-mercury-editor.watanabe3ti.workers.dev/>
+- 実験コード: <https://github.com/watanabe3tipapa/cf-seedling/tree/main/experiments/mercury-editor>
+- 本体: <https://github.com/watanabe3tipapa/mercury-editor>
+:::
+
+## これは何か
+
+作者の執筆環境 **Mercury Editor**（Markdown とリッチテキストをひとつにしたローカルファーストのエディタ）を
+Cloudflare へ公開する実践例です。
+
+ポイントは、最初に [vinext](https://github.com/cloudflare/vinext) の診断を受けさせたことです。
+vinext は Next.js アプリを Vite で動かすための道具であり、Mercury Editor は Vite の SPA でした。
+「何が適用できて、何は通常の公開形を選ぶべきか」の判断まで含めて記録します。
+
+## 実際の画面
+
+<iframe src="https://cf-seedling-mercury-editor.watanabe3ti.workers.dev/" title="Mercury Editor のライブデモ" style="width:100%;height:640px;border:1px solid #ddd;border-radius:12px;background:#020617;" loading="lazy"></iframe>
+
+↑ 埋め込みが表示されない場合は [公開 URL](https://cf-seedling-mercury-editor.watanabe3ti.workers.dev/) を直接開いてください。
+
+## Step 0：vinext check の結果
+
+```bash
+npx vinext check   # packages/editor で実行
+```
+
+結果の要点（2026-12-31 時点の vinext）:
+
+```text
+Overall: 50% compatible (2 supported, 0 partial, 2 issues)
+✗ No pages/ or app/ directory found — vinext requires a pages/ or app/ directory
+✗ __dirname / __filename (CommonJS globals) — electron/main.ts
+✓ next.config — no config file found (defaults are fine)
+✓ tailwindcss
+```
+
+Next の `app/`／`pages/` が無いため、vinext の対象ではありません。
+診断自体は「進める前に止まる」ゲートとして働きました（[Gadget 66](../guides/66-vinext.qmd) のラチェット論を参照）。
+
+## 公開の形（assets-only）
+
+Mercury Editor は Vite の SPA で、サーバーコードを持ちません。
+そのため、[Assets Only](assets-only.qmd) と同じ「コードなしで静的アセットだけを公開する」形を選びました。
+
+```ts
+export default defineConfig({
+  worker: {
+    name: "cf-seedling-mercury-editor",
+    compatibilityDate: "2026-12-09",
+    assets: {
+      // /editor への直接アクセスを index.html へ戻す（SPA フォールバック）
+      notFoundHandling: "single-page-application",
+    },
+  },
+});
+```
+
+ビルドは mercury-editor 側の正規手順（`npm run build`）を使い、成果物 `dist` を
+`cf deploy <dist>` で公開します（位置引数で静的ディレクトリを渡す形）。
+
+## 成果物の内訳
+
+| 項目 | 実測 |
+|---|---|
+| ファイル数 | 288 |
+| 合計サイズ | 35.1 MB（sourcemap を含む） |
+| 最大ファイル | `assets/percentages-*.js.map` 2.62 MB |
+
+sourcemap を含むためサイズは大きめです。公開時の注意として記録します。
+
+## 検証結果
+
+| 項目 | 結果 |
+|---|---|
+| `vinext check` | 50% compatible／`app/`・`pages/` なしを指摘（対象外と判断） |
+| `npm run build`（editor） | 成功（PWA の Service Worker を生成） |
+| `cf deploy --dry-run` | 成功（290 ファイルを読む） |
+| `cf deploy` | 成功（Version ID `002c973e-54a8-4ddf-b1c2-a3597b2490ce`） |
+| 公開 URL `/` | 200、タイトル「Mercury Editor \| 思考を、書く・描く。」 |
+| 公開 URL `/editor` | 200（SPA フォールバック） |
+| `/manifest.webmanifest`・`/sw.js` | 200 |
+
+## Vercel版との違い
+
+公開先は [mercury-editor.vercel.app](https://mercury-editor.vercel.app)（既存）と
+この Cloudflare 版（`cf-seedling-mercury-editor.workers.dev`）を比べます。
+2027-01-02 に両方へ同じ確認リクエストを送った結果は次のとおりです。
+
+| 観点 | Vercel 版 | Cloudflare 版 |
+|---|---|---|
+| 配信 | Vercel の CDN | Workers Static Assets（エッジ配信） |
+| `/`・`/editor` | どちらも 200 | どちらも 200 |
+| SPA フォールバックの仕組み | `vercel.json` のリライト（`/(.*)` → `/index.html`） | アセット設定の `notFoundHandling: "single-page-application"` |
+| キャッシュ表示 | `Age` ヘッダー（キャッシュ経過秒） | `cf-cache-status: HIT` |
+| Cache-Control | `public, max-age=0, must-revalidate` | 同じ |
+| manifest / SW | 200（`application/javascript`） | 200（`text/javascript`） |
+| `POST /api/ollama` | 405 | 405（同じ） |
+| CORS ヘッダー | `Access-Control-Allow-Origin: *` を付与 | 付与なし（同一オリジン配信のため通常不要） |
+| 更新の流れ | git push で自動デプロイ | `cf deploy`（CI ではビルド確認まで自動化） |
+
+### 読むポイント
+
+- 画面と PWA の挙動はほぼ同じです。差が出るのは「配信の素性」（ヘッダーと更新経路）の方です
+- SPA フォールバックは、Vercel ではリライト設定、Cloudflare ではアセット設定と、置き場所が違います
+- 更新は Vercel の自動デプロイに対し、Cloudflare 版は `cf deploy` が入口です（再現性は専用CIで担保します）
+
+## 注意点（公開にあたって）
+
+- データはブラウザ内（IndexedDB）に保存するローカルファーストの設計です。サーバー側に秘密は持ちません
+- AI チャットのキーは利用者がブラウザに入力する形式で、サーバーへ保存しません
+- `/api/ollama` 前提のローカル連携機能は、本番配信ではそのままでは使えません（ページ内機能の制約として記録します）
+
+## 次に読む
+
+- vinext の全体像 → [Gadget 66：vinext とラチェット](../guides/66-vinext.qmd)
+- 静的だけ公開する形 → [実践例：Assets Only](assets-only.qmd)
+- API と同居させる形 → [実践例：Carousel Navi を cf 1.0 へ移行する](carousel-navi.qmd)
