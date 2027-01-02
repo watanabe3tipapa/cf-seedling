@@ -2,6 +2,11 @@
 
 **Cloudflare の使い方は、覚えるものではなく、付き合いながら育てるもの。**
 
+<picture>
+  <source media="(max-width: 640px)" srcset="images/readme/hero-mobile.svg">
+  <img src="images/readme/hero-pc.svg" alt="cf-seedling — Cloudflare の使い方と付き合い方。直線の妖精センリと波うさぎの妖精ノンリ">
+</picture>
+
 cf-seedling は、Cloudflare OS と Cloudflare プラットフォームの「使い方」「自分なりの付き合い方」を、
 実践ガイドと実験環境として育てていく個人の知識ベースです。
 公式ドキュメントの写経ではなく、実際に動かしたときに何が起きたかを残すことを大切にしています。

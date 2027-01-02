@@ -1,4 +1,10 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 300" role="img" aria-label="波うさぎの妖精ノンリ">
+  <style>
+    .bob { animation: bob 2.4s ease-in-out infinite alternate; }
+    @keyframes bob { from { transform: translateY(0); } to { transform: translateY(-5px); } }
+    @media (prefers-reduced-motion: reduce) { * { animation: none !important; } }
+  </style>
+  <g class="bob">
   <!-- ノンリ（波うさぎの妖精）: くるくる髪とばね、跳ねる案内役 -->
   <!-- ばねアンテナ -->
   <path d="M120 46 L110 34 L132 30 L116 16 L138 14" fill="none" stroke="#4a3428" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
@@ -39,4 +45,5 @@
   <path d="M136 242 L142 254 L130 262 L138 272" fill="none" stroke="#4a3428" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
   <ellipse cx="96" cy="280" rx="15" ry="7" fill="#b0512f" stroke="#4a3428" stroke-width="3"/>
   <ellipse cx="144" cy="280" rx="15" ry="7" fill="#b0512f" stroke="#4a3428" stroke-width="3"/>
+  </g>
 </svg>

@@ -795,3 +795,7 @@ v0.1.0 は公開プレビューとして公開済み。以下は v0.2.0 以降�
   - Computer: Codemode バックエンドをローカルで実測（default export 規約・`/workspace` ルート・結果の形を確認）。本番デプロイは10195（Dynamic Workersは有料プラン必須）で停止
   - Carousel Navi: 要約結果を KV（SHA-256キー・TTL 7日）にキャッシュし、2回目から `cached: true` を本番で確認
   - NAS-Be1（192.168.11.21）への搭載と R2 Files の本番デプロイは、ユーザーのダッシュボード操作待ちのため保留中
+- 2027-01-02: README をリッチ化し、マスコットへ控えめなアニメーションを付けた。
+  - `images/readme/hero-pc.svg` / `hero-mobile.svg` の2種を用意し、`<picture>` で画面幅を切り替える。ライト／ダークは SVG 内部の `prefers-color-scheme` CSS で適応させ、ファイル数を抑えた
+  - アニメーションは控えめに留めた（星の明滅・小さな上下動のみ）。`prefers-reduced-motion` 時は止まる
+  - 本文のテキスト情報とリンクは Markdown のまま残し、画像化は見出しバナーに限る（検索性・コピー性を維持）

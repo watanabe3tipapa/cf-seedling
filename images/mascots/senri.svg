@@ -1,4 +1,10 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 300" role="img" aria-label="直線の妖精センリ">
+  <style>
+    .star { transform-box: fill-box; transform-origin: center; animation: pulse 3s ease-in-out infinite; }
+    @keyframes pulse { 0%,100% { transform: scale(1); } 50% { transform: scale(1.12); } }
+    @media (prefers-reduced-motion: reduce) { * { animation: none !important; } }
+  </style>
+
   <!-- センリ（直線の妖精）: まっすぐなボブと定規の髪留め、星の杖を持つ案内役 -->
   <!-- 後ろ髪（まっすぐ） -->
   <path d="M62 58 L178 58 L182 196 Q182 208 170 208 L70 208 Q58 208 58 196 Z" fill="#5b8fd6" stroke="#4a3428" stroke-width="4" stroke-linejoin="round"/>
@@ -28,7 +34,7 @@
   <ellipse cx="148" cy="126" rx="8" ry="5" fill="#ffb3ba" opacity="0.85"/>
   <!-- 星の杖 -->
   <line x1="186" y1="172" x2="202" y2="116" stroke="#8a5a33" stroke-width="6" stroke-linecap="round"/>
-  <path d="M202 84 L209 104 L230 104 L213 117 L219 138 L202 125 L185 138 L191 117 L174 104 L195 104 Z" fill="#ffd94d" stroke="#4a3428" stroke-width="3.5" stroke-linejoin="round"/>
+  <path class="star" d="M202 84 L209 104 L230 104 L213 117 L219 138 L202 125 L185 138 L191 117 L174 104 L195 104 Z" fill="#ffd94d" stroke="#4a3428" stroke-width="3.5" stroke-linejoin="round"/>
   <!-- 脚と靴 -->
   <path d="M104 258 L104 276 M136 258 L136 276" stroke="#4a3428" stroke-width="8" stroke-linecap="round"/>
   <ellipse cx="100" cy="282" rx="14" ry="7" fill="#35507a" stroke="#4a3428" stroke-width="3"/>
