@@ -104,7 +104,7 @@ cf-seedling/
 │   ├── 06-data-services.qmd
 │   ├── diagrams/                 # archify 生成のインタラクティブ HTML
 │   └── specs/                    # 図の仕様 JSON
-├── guides/                      # Gadget 本体（62 本、01〜64・欠番2）
+├── guides/                      # Gadget 本体（64 本、01〜66・欠番2）
 ├── experiments/
 │   ├── README.md
 │   ├── hello-worker/            # cf 1.0 の最小 Worker
@@ -127,7 +127,7 @@ cf-seedling/
 └── LICENSE                      # CC BY 4.0（本文）＋ Apache-2.0（コード）
 ```
 
-## Gadget 一覧（62 本）
+## Gadget 一覧（64 本）
 
 ### Cloudflare OS 入門（tutorials）
 
@@ -791,7 +791,7 @@ v0.1.0 は公開プレビューとして公開済み。以下は v0.2.0 以降�
   - 実験 `experiments/x402-gate/` をテストネットでデプロイし、402チャレンジ発行と署名検証（残高不足エラー）まで確認（Version ID `51bd4ef2-4d2a-4db2-abfd-33b777067505`）。決済完了（settle）はテスト用USDC未調達のため未実施
   - クライアントはサーバーと世代をそろえる必要があることを記録（v2系では支払いペイロード作成に失敗し、v1系 `x402-fetch` で検証まで進行）
 - 2027-01-02: 残作業の再開（スナップショット・Codemode実測・要約キャッシュ）。
-  - スナップショット: cf 最新は1.4.0のまま。Cloudflare OS の pushes は2027-01-02まで進展（gatekeeper-confluence のテスト日付修正のみ大きくはなく、ガイド反映は不要と判断）
+  - スナップショット: cf 最新は1.4.0のまま。Cloudflare OS の pushes は2027-01-02まで進展（gatekeeper-confluence のテスト日付修正のみで、大きな変更ではなく、ガイド反映は不要と判断）
   - Computer: Codemode バックエンドをローカルで実測（default export 規約・`/workspace` ルート・結果の形を確認）。本番デプロイは10195（Dynamic Workersは有料プラン必須）で停止
   - Carousel Navi: 要約結果を KV（SHA-256キー・TTL 7日）にキャッシュし、2回目から `cached: true` を本番で確認
   - NAS-Be1（192.168.11.21）への搭載と R2 Files の本番デプロイは、ユーザーのダッシュボード操作待ちのため保留中
@@ -804,3 +804,6 @@ v0.1.0 は公開プレビューとして公開済み。以下は v0.2.0 以降�
   - `scripts/check-ogp.py` を追加し、デプロイ前の検査に組み込んだ（必須メタ・画像の存在・寸法一致・1MB上限）
 - 2027-01-02: Mercury専用CIのclone失敗を修正した。原因は mercury-editor が非公開リポジトリ（CIから読めない）こと。ワークフローのcloneに `MERCURY_TOKEN` シークレットを使う形へ変更（設定はユーザーのダッシュボード操作待ち）
 - 2027-01-02: OGPは前版（hero.svg方式）へ戻した。JPEG化と専用テストは取り下げ、OGPは従来の静的メタのみに戻す
+- 2027-01-02: 全体タイポチェックを実施した。
+  - 重複語・助詞、綴り変種、全角英字、固有名詞の表記ゆれを全141ファイルで走査し、実タイポはガイド49の「おおきな」→「大きな」の1件のみ（他は正常な語に対する誤検出を確認）
+  - DEV-MEMO の古い部数表記（62本・01〜64）を現行（64本・01〜66）へ修正

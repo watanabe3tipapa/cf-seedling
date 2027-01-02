@@ -40,7 +40,7 @@ find .wrangler -type f | head -50
 ### 1. 対象を特定する
 
 ```bash
-# サイズが大きいものを探す（＝おおきな状態）
+# サイズが大きいものを探す（＝大きな状態）
 find .wrangler -type f -size +1M -exec ls -lh {} \;
 ```
 
